@@ -579,12 +579,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-proc-intro + .pr-acts { padding-top: 14px; }
 .pr-act { display: flex; flex-direction: column; min-width: 0; }
 /* same timeline look as Our Process (.pr-steps .pr-step-num):
-   a round dot, the number, then a rule running on to the next column */
+   a round dot, the number, then a rule that ends with the column's
+   photos (every column the same, so the rules line up with the media) */
 .pr-act-k {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-right: calc(var(--act-col-gap, 16px) * -1);
   margin-bottom: 14px;
   font-family: var(--font-mono);
   font-weight: 600;
@@ -607,7 +607,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-left: 4px;
   background: var(--pr-line);
 }
-.pr-act:last-child .pr-act-k { margin-right: 0; }
 .pr-act-media {
   container-type: inline-size;
   display: grid;
@@ -661,8 +660,224 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-act-list li::marker { color: var(--pr-dim); }
 @media (max-width: 900px) {
   .pr-acts { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
-  .pr-act-k { margin-right: 0; }
   .pr-act-media > .pr-act-top { aspect-ratio: 4 / 3; }
+}
+
+/* ── Stages and rounds (.pr-stages > .pr-stage > .pr-rnd) ────────
+   From Practising Parity's Testing & Iteration, shared so other pages
+   can tell a sequence the same way. Each stage is a rail and a column:
+   the rail carries the stage name, set on its side and pinned under the
+   band while the stage scrolls past; the column holds that stage's
+   rounds. Each round reads: label, title, intro, media, then the
+   outcome blocks. Page-only variants (Practising Parity's --minor,
+   --pivot, --landmark, its figure panels and quote) stay on that page.
+   A gap above the stages, as the reference's: it collapses into the
+   intro's own 26px margin, leaving 32–48px. */
+.pr-stages {
+  --rail: 56px;
+  --rail-rule:  color-mix(in oklch, var(--text) 25%, transparent);
+  --stage-rule: var(--pr-line);   /* same faint line as between rounds */
+  --rnd-gap: 16px;   /* between paired images, and between the two text columns */
+}
+.pr-proc-intro + .pr-stages { margin-top: clamp(32px, 3.4vw, 48px); }
+
+/* stretch, so the sticky stage name has the whole stage to travel */
+.pr-stage {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+/* each stage is a segment of the rail: an accent dot, the stage name,
+   then a faint line running down to the next stage, which starts its
+   own segment after a short gap */
+.pr-stage-rail { position: relative; }
+.pr-stage-rail::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  translate: -50% 0;
+  background: var(--rail-rule);
+}
+
+/* clears the sticky band above it; its background masks the line
+   behind it, so the line reads as starting below the name */
+.pr-stage-k {
+  position: sticky;
+  z-index: 1;
+  top: calc(var(--pr-sticky) + 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-bottom: 12px;
+  background: var(--bg);
+}
+.pr-stage-k::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.pr-stage-k span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--cs-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.pr-stage-k small { font-size: inherit; }
+
+/* the stage rule starts at the rail, never across it */
+.pr-stage-body {
+  padding-left: clamp(16px, 3.4vw, 48px);
+  border-top: 1px solid var(--stage-rule);
+}
+.pr-stages-end {
+  margin-left: var(--rail);
+  border: 0;
+  border-top: 1px solid var(--stage-rule);
+}
+
+/* a round */
+.pr-rnd {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2vw, 28px);
+  padding-block: clamp(32px, 3.4vw, 48px);
+}
+.pr-rnd + .pr-rnd { border-top: 1px solid var(--pr-line); }
+
+.pr-rnd-head { display: flex; flex-direction: column; gap: clamp(12px, 1.1vw, 16px); }
+.pr-rnd-id   { display: flex; flex-direction: column; gap: 10px; }
+.pr-rnd-ks   { display: flex; align-items: center; gap: 12px; }
+.pr-rnd-k {
+  font-family: var(--font-mono);
+  font-size: var(--cs-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.pr-rnd-t {
+  font-family: var(--font-h);
+  font-size: var(--cs-subhead);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--pr-head);
+  text-wrap: pretty;
+}
+.pr-rnd-intro {
+  max-width: var(--pr-measure);
+  font-size: var(--cs-body);
+  line-height: 1.65;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.pr-rnd-intro b { font-weight: var(--weight-bold); color: var(--pr-head); }
+.pr-rnd-media { display: flex; flex-direction: column; gap: 10px; }
+
+/* the outcome blocks (what we learned / changed / observed): 40 : 60,
+   the same split as the image pairs */
+.pr-rnd-out {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px var(--rnd-gap);
+  align-items: start;
+}
+.pr-rnd-col { display: flex; flex-direction: column; gap: 20px; }
+.pr-rnd-blk { display: flex; flex-direction: column; gap: 8px; }
+/* discs with an accent marker, as everywhere else on the site */
+.pr-rnd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: var(--pr-measure);
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.pr-rnd-list li {
+  font-size: var(--cs-body);
+  line-height: 1.55;
+  color: var(--text);
+}
+.pr-rnd-list li::marker { color: var(--accent); }
+
+/* desktop: two columns, the head and outcome stacked on the left (40%),
+   the media on the right (60%) from the top of the round. A page can
+   place a pull quote in the "quote" area */
+@media (min-width: 1024px) {
+  .pr-rnd {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "head media" "out media" "quote media";
+    align-items: start;
+    gap: 0 clamp(24px, 2.4vw, 32px);
+    padding-block: clamp(20px, 1.8vw, 26px);
+  }
+  .pr-rnd > .pr-rnd-head  { grid-area: head; }
+  .pr-rnd > .pr-rnd-media { grid-area: media; container-type: inline-size; }
+  /* the outcome blocks read as one group, set a little further from the intro */
+  .pr-rnd > .pr-rnd-out {
+    grid-area: out;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: clamp(32px, 3vw, 44px);
+  }
+}
+@media (max-width: 900px) {
+  .pr-rnd-out { grid-template-columns: minmax(0, 1fr); }
+}
+/* photo rounds (.pr-rnd--photos): number, title and paragraph stacked,
+   then the photos at full width below, so a row of several photos is
+   shown large */
+@media (min-width: 1024px) {
+  .pr-rnd.pr-rnd--photos {
+    grid-template-rows: auto auto;
+    grid-template-areas: "head head" "media media";
+  }
+  .pr-rnd.pr-rnd--photos > .pr-rnd-media { margin-top: clamp(24px, 2.4vw, 36px); }
+}
+@media (max-width: 640px) {
+  .pr-stages { --rail: 28px; }
+  .pr-stage-k { top: calc(var(--pr-sticky) + 54px); margin-top: 20px; gap: 10px; padding-bottom: 10px; }
+  .pr-stage-rail::before { top: 24px; }
+  .pr-stage-k::before { width: 6px; height: 6px; }
+  .pr-stage-k span { font-size: var(--cs-label); }
+}
+
+/* motion: an element marked .fv-anim.fv-rise rises once as it arrives
+   (case-study.js adds .is-in) */
+.fv-anim.fv-rise       { opacity: 0; translate: 0 16px; transition: opacity 0.6s ease, translate 0.7s var(--spring); }
+.fv-anim.fv-rise.is-in { opacity: 1; translate: 0 0; }
+
+/* ── Photo row (.pr-photo-row of .pr-ph) ─────────────────────────
+   Photos side by side at one height, each in its own shape: every
+   .pr-ph carries its aspect-ratio inline, and --cols gives each column
+   that photo's width ÷ height in fr, so the heights match exactly and
+   nothing is cropped. Square corners, no panel. Below 1024px the
+   photos stack, full width, each keeping its ratio. */
+.pr-photo-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 8px;
+  align-items: start;
+}
+.pr-photo-row > .pr-ph { min-width: 0; padding: 0; }
+.pr-photo-row > .pr-ph > img { object-fit: cover; }
+@media (max-width: 1023px) {
+  .pr-photo-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ── Floating section nav (.pr-fnav) ──────────────────────────
@@ -1021,6 +1236,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   height: calc(100% - 16px);
   object-fit: contain;
 }
+/* photo steps (.pr-steps--photos): the photo fills its frame edge to edge */
+.pr-steps--photos .pr-step .pr-ph { padding: 0; }
+.pr-steps--photos .pr-step .pr-ph.is-loaded { background: none; }
+.pr-steps--photos .pr-step .pr-ph > img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pr-step:hover .pr-ph {
   transform: scale(1.04);
   border-color: var(--accent);

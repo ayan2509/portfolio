@@ -796,110 +796,11 @@
     .fv-test-intro { max-width: var(--pr-measure); }
     .fv-test-intro .pr-lead { text-wrap: pretty; }
 
-    .fv-stages {
-      --rail: 56px;
-      --rail-rule:  color-mix(in oklch, var(--text) 25%, transparent);
-      --stage-rule: var(--pr-line);   /* same faint line as between rounds */
-      --rnd-gap: 16px;   /* between paired images, and between the two text columns */
-    }
-
-    /* stretch, so the sticky stage name has the whole stage to travel */
-    .fv-stage {
-      display: grid;
-      grid-template-columns: var(--rail) minmax(0, 1fr);
-      align-items: stretch;
-    }
-
-    /* each stage is a segment of the rail: an accent dot, the stage name,
-       then a faint line running down to the next stage, which starts its
-       own segment after a short gap */
-    .fv-stage-rail { position: relative; }
-
-    .fv-stage-rail::before {
-      content: '';
-      position: absolute;
-      top: 32px;
-      bottom: 0;
-      left: 50%;
-      width: 1px;
-      translate: -50% 0;
-      background: var(--rail-rule);
-    }
-
-    /* clears the sticky band above it; its background masks the line
-       behind it, so the line reads as starting below the name */
-    .fv-stage-k {
-      position: sticky;
-      z-index: 1;
-      top: calc(var(--pr-sticky) + 64px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin-top: 28px;
-      padding-bottom: 12px;
-      background: var(--bg);
-    }
-
-    .fv-stage-k::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .fv-stage-k span {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      white-space: nowrap;
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      font-weight: var(--weight-medium);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-text);
-    }
-
-    .fv-stage-k small { font-size: inherit; }
-
-    /* the stage rule starts at the rail, never across it */
-    .fv-stage-body {
-      padding-left: clamp(16px, 3.4vw, 48px);
-      border-top: 1px solid var(--stage-rule);
-    }
-
-    .fv-stages-end {
-      margin-left: var(--rail);
-      border: 0;
-      border-top: 1px solid var(--stage-rule);
-    }
-
-    /* ── a round ── */
-    .fv-rnd {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(20px, 2vw, 28px);
-      padding-block: clamp(32px, 3.4vw, 48px);
-    }
-
-    .fv-rnd + .fv-rnd { border-top: 1px solid var(--pr-line); }
-    .fv-rnd--minor { padding-block: clamp(24px, 2vw, 28px); }
-    .fv-rnd--pivot,
-    .fv-rnd--landmark { padding-block: clamp(40px, 4.5vw, 64px); }
-
-    .fv-rnd-head { display: flex; flex-direction: column; gap: clamp(12px, 1.1vw, 16px); }
-    .fv-rnd-id   { display: flex; flex-direction: column; gap: 10px; }
-    .fv-rnd-ks   { display: flex; align-items: center; gap: 12px; }
-
-    .fv-rnd-k {
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      font-weight: var(--weight-medium);
-      letter-spacing: var(--tracking-caption);
-      text-transform: uppercase;
-      color: var(--accent-text);
-    }
+    /* the rail (.pr-stages, .pr-stage*) and the round (.pr-rnd*) are shared,
+       in case-study.css; the round variants and figures below are this page’s */
+    .pr-rnd--minor { padding-block: clamp(24px, 2vw, 28px); }
+    .pr-rnd--pivot,
+    .pr-rnd--landmark { padding-block: clamp(40px, 4.5vw, 64px); }
 
     .fv-rnd-tag {
       padding: 3px 7px;
@@ -912,30 +813,9 @@
     }
 
     /* the turning point reads largest, the quieter rounds smallest */
-    .fv-rnd-t {
-      font-family: var(--font-h);
-      font-size: var(--cs-subhead);
-      font-weight: var(--weight-bold);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      color: var(--pr-head);
-      text-wrap: pretty;
-    }
-
-    .fv-rnd--minor .fv-rnd-t { font-size: var(--cs-card-title); }
-    .fv-rnd--pivot .fv-rnd-t,
-    .fv-rnd--landmark .fv-rnd-t { font-size: var(--cs-subhead); }
-
-    /* who took part, in bold, then what was tested */
-    .fv-rnd-intro {
-      max-width: var(--pr-measure);
-      font-size: var(--cs-body);
-      line-height: 1.65;
-      color: var(--text);
-      text-wrap: pretty;
-    }
-
-    .fv-rnd-intro b { font-weight: var(--weight-bold); color: var(--pr-head); }
+    .pr-rnd--minor .pr-rnd-t { font-size: var(--cs-card-title); }
+    .pr-rnd--pivot .pr-rnd-t,
+    .pr-rnd--landmark .pr-rnd-t { font-size: var(--cs-subhead); }
 
     /* one frame for every round */
     .fv-rnd-fig { aspect-ratio: 21 / 9; }
@@ -952,7 +832,6 @@
     .fv-rnd-figs .fv-rnd-fig { aspect-ratio: var(--pair-ratio, 4 / 3); }   /* a pair can take its main image's ratio */
     .fv-rnd-figs .pr-ph > img { object-fit: contain; }
 
-    .fv-rnd-media { display: flex; flex-direction: column; gap: 10px; }
     .fv-rnd-cap   { color: var(--pr-dim); }   /* runs the full width of the images */
 
     /* screenshots on a white page: a white mat so the letterbox disappears
@@ -975,7 +854,7 @@
 
     /* transparent exports (rounds 2, 3 and 7): the frame takes the image's
        shape at every width and shows the page through it */
-    .fv-rnd-media > .fv-rnd-fig--clear { aspect-ratio: var(--fig-ratio, 3 / 2); }
+    .pr-rnd-media > .fv-rnd-fig--clear { aspect-ratio: var(--fig-ratio, 3 / 2); }
     .fv-rnd-fig--clear > img { object-fit: contain; }
     .fv-rnd-fig--clear.is-loaded { background: none; }
     .fv-rnd-fig--bare.is-loaded { background: none; }
@@ -1018,40 +897,22 @@
        what we learned / changed and any pull quote stacked on the left
        (40%), the images on the right (60%) from the top of the round ── */
     @media (min-width: 1024px) {
-      .fv-rnd,
-      .fv-rnd--minor,
-      .fv-rnd--pivot,
-      .fv-rnd--landmark {
-        display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-        grid-template-rows: auto auto 1fr;
-        grid-template-areas: "head media" "out media" "quote media";
-        align-items: start;
-        gap: 0 clamp(24px, 2.4vw, 32px);
-        padding-block: clamp(20px, 1.8vw, 26px);
-      }
+      /* the shared round grid is in case-study.css; the variants keep its padding */
+      .pr-rnd--minor,
+      .pr-rnd--pivot,
+      .pr-rnd--landmark { padding-block: clamp(20px, 1.8vw, 26px); }
 
       /* the turning point and the landmark read at the same size as the rest */
-      .fv-rnd--pivot .fv-rnd-t,
-      .fv-rnd--landmark .fv-rnd-t { font-size: var(--cs-subhead); }
+      .pr-rnd--pivot .pr-rnd-t,
+      .pr-rnd--landmark .pr-rnd-t { font-size: var(--cs-subhead); }
 
-      .fv-rnd > .fv-rnd-head  { grid-area: head; }
-      .fv-rnd > .fv-rnd-media { grid-area: media; container-type: inline-size; }
-      .fv-rnd > .fv-rnd-quote { grid-area: quote; margin-top: 22px; }
-      /* what we learned and what we changed read as one group, set a
-         little further from the intro */
-      .fv-rnd > .fv-rnd-out {
-        grid-area: out;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-        margin-top: clamp(32px, 3vw, 44px);
-      }
+      .pr-rnd > .fv-rnd-quote { grid-area: quote; margin-top: 22px; }
 
       /* every image on one 3 : 2 panel, the raised surface of On the
          floor: the whole column wide, the same height in every round, the
          caption straight under its edge. The image fits inside, whole */
-      .fv-rnd-media > .fv-rnd-fig,
-      .fv-rnd-media > .fv-rnd-figs {
+      .pr-rnd-media > .fv-rnd-fig,
+      .pr-rnd-media > .fv-rnd-figs {
         --pp: clamp(14px, 1.6vw, 22px);
         aspect-ratio: 3 / 2;
         padding: var(--pp);
@@ -1060,9 +921,9 @@
         border-radius: 4px;
       }
 
-      .fv-rnd-media > .pr-ph.is-loaded { background: var(--surface); border-color: var(--pr-line); }
+      .pr-rnd-media > .pr-ph.is-loaded { background: var(--surface); border-color: var(--pr-line); }
 
-      .fv-rnd-media > .pr-ph > img {
+      .pr-rnd-media > .pr-ph > img {
         inset: var(--pp);
         width: calc(100% - 2 * var(--pp));
         height: calc(100% - 2 * var(--pp));
@@ -1318,21 +1179,8 @@
 
     .fv-chat-foot { margin-top: auto; padding-top: 2.4cqi; font-size: max(var(--cs-label), 3.2cqi); text-align: center; color: #6b7380; }
 
-    /* the same two columns and gap as an image pair, so "Considerations"
-       starts where the second image does; the text measure keeps the left
-       column clear of it */
-    /* 40 : 60, the same split as the image pairs, so what we changed starts
-       where the larger figure does and sits close to what we learned */
-    .fv-rnd-out {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: 20px var(--rnd-gap);
-      align-items: start;
-    }
-
-    .fv-rnd-col { display: flex; flex-direction: column; gap: 20px; }
-    .fv-rnd-blk { display: flex; flex-direction: column; gap: 8px; }
-    .fv-rnd-blk .fv-acc { color: var(--accent-text); }
+    /* what we learned / changed: .pr-rnd-out, -col, -blk and -list are shared, in case-study.css */
+    .pr-rnd-blk .fv-acc { color: var(--accent-text); }
 
     .fv-rnd-p {
       max-width: var(--pr-measure);
@@ -1341,24 +1189,6 @@
       color: var(--text);
       text-wrap: pretty;
     }
-
-    /* discs with an accent marker, as everywhere else on the site */
-    .fv-rnd-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-width: var(--pr-measure);
-      padding-left: 1.1em;
-      list-style: disc;
-    }
-
-    .fv-rnd-list li {
-      font-size: var(--cs-body);
-      line-height: 1.55;
-      color: var(--text);
-    }
-
-    .fv-rnd-list li::marker { color: var(--accent); }
 
     .fv-rnd-note {
       max-width: var(--pr-measure);
@@ -1520,23 +1350,15 @@
       text-wrap: pretty;
     }
 
-    /* ── Motion: each round, the scorecard title and the close rise once as they arrive; the cards follow one another ── */
-    .fv-anim.fv-rise          { opacity: 0; translate: 0 16px; transition: opacity 0.6s ease, translate 0.7s var(--spring); }
-    .fv-anim.fv-rise.is-in    { opacity: 1; translate: 0 0; }
+    /* ── Motion: the scorecard cards follow one another (the rise of each round, the scorecard title and the close, .fv-rise, is shared in case-study.css) ── */
     .fv-anim .fv-score-card   { opacity: 0; translate: 0 16px; transition: opacity 0.6s ease, translate 0.7s var(--spring); transition-delay: calc(var(--i) * 0.11s); }
     .fv-anim.is-in .fv-score-card { opacity: 1; translate: 0 0; }
 
     @media (max-width: 900px) {
-      .fv-rnd-out { grid-template-columns: minmax(0, 1fr); }
       .fv-score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
-      .fv-stages { --rail: 28px; }
-      .fv-stage-k { top: calc(var(--pr-sticky) + 54px); margin-top: 20px; gap: 10px; padding-bottom: 10px; }
-      .fv-stage-rail::before { top: 24px; }
-      .fv-stage-k::before { width: 6px; height: 6px; }
-      .fv-stage-k span { font-size: var(--cs-label); }
       .fv-rnd-fig { aspect-ratio: 4 / 3; }
       .fv-rnd-figs { grid-template-columns: minmax(0, 1fr); }
       .fv-rnd-figs .fv-phone-stage { aspect-ratio: auto; height: min(120vw, 520px); max-width: 100%; }
@@ -3876,43 +3698,43 @@
       </div>
 
       <!-- Placeholders: ../images/projects/frontline-voices/testing/round-01.jpg … round-07.jpg -->
-      <div class="fv-stages">
+      <div class="pr-stages">
 
         <!-- At a distance · R1–R2 -->
-        <div class="fv-stage">
-          <div class="fv-stage-rail">
-            <div class="fv-stage-k"><span>At a distance <small>· R1–R2</small></span></div>
+        <div class="pr-stage">
+          <div class="pr-stage-rail">
+            <div class="pr-stage-k"><span>At a distance <small>· R1–R2</small></span></div>
           </div>
-          <div class="fv-stage-body">
-            <article class="fv-rnd fv-rnd--minor fv-anim fv-rise">
-              <div class="fv-rnd-head">
-                <div class="fv-rnd-id">
-                  <div class="fv-rnd-ks"><span class="fv-rnd-k">Round 01</span></div>
-                  <h3 class="fv-rnd-t">Digital outreach</h3>
+          <div class="pr-stage-body">
+            <article class="pr-rnd pr-rnd--minor fv-anim fv-rise">
+              <div class="pr-rnd-head">
+                <div class="pr-rnd-id">
+                  <div class="pr-rnd-ks"><span class="pr-rnd-k">Round 01</span></div>
+                  <h3 class="pr-rnd-t">Digital outreach</h3>
                 </div>
-                <p class="fv-rnd-intro">Before we’d spoken to anyone, we sent a digital survey through employer channels and posted a call for interviews on Reddit. The survey came back empty; moderators took the post down.</p>
+                <p class="pr-rnd-intro">Before we’d spoken to anyone, we sent a digital survey through employer channels and posted a call for interviews on Reddit. The survey came back empty; moderators took the post down.</p>
               </div>
-              <figure class="fv-rnd-media">
+              <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--fit pr-zoom" style="--fig-ratio: 1056 / 464" role="button" tabindex="0" data-zoom-label="Reddit outreach screenshot" aria-label="Zoom: the Reddit post">
                   <img src="../images/projects/frontline-voices/testing/round-01a.jpg" alt="A Reddit post recruiting scale 1–6 employees for the research" />
                   <span class="pr-ph-label">Fig 9 · Reddit outreach screenshot<br />testing/round-01a.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Our call for interviews, before moderators took it down.</figcaption>
               </figure>
-              <div class="fv-rnd-out">
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+              <div class="pr-rnd-out">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow">What we learned</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>The barrier was access, not willingness</li>
                       <li>It confirmed the mismatch: the channels were built for the assumed desk worker, not the actual frontline worker</li>
                     </ul>
                   </div>
                 </div>
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow fv-acc">What we changed</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Moved the starting point from online to the physical workplace</li>
                       <li>Kept digital, but as a supporting route (a QR code on a poster), not the way in</li>
                     </ul>
@@ -3921,35 +3743,35 @@
               </div>
             </article>
 
-            <article class="fv-rnd fv-anim fv-rise">
-              <div class="fv-rnd-head">
-                <div class="fv-rnd-id">
-                  <div class="fv-rnd-ks"><span class="fv-rnd-k">Round 02</span></div>
-                  <h3 class="fv-rnd-t">Physical channels</h3>
+            <article class="pr-rnd fv-anim fv-rise">
+              <div class="pr-rnd-head">
+                <div class="pr-rnd-id">
+                  <div class="pr-rnd-ks"><span class="pr-rnd-k">Round 02</span></div>
+                  <h3 class="pr-rnd-t">Physical channels</h3>
                 </div>
-                <p class="fv-rnd-intro">So we started where people actually work: outreach posters for locker rooms and canteens, an anonymous feedback box, and a QR dashboard grouping input into themes.</p>
+                <p class="pr-rnd-intro">So we started where people actually work: outreach posters for locker rooms and canteens, an anonymous feedback box, and a QR dashboard grouping input into themes.</p>
               </div>
-              <figure class="fv-rnd-media">
+              <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 16 / 10" role="button" tabindex="0" data-zoom-label="Early posters and dashboard" aria-label="Zoom: the early posters and dashboard">
                   <img src="../images/projects/frontline-voices/testing/round-02a.jpg" alt="Early outreach posters and the first feedback dashboard" />
                   <span class="pr-ph-label">Fig 11 · Early posters and dashboard<br />testing/round-02a.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Early outreach posters and the first dashboard.</figcaption>
               </figure>
-              <div class="fv-rnd-out">
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+              <div class="pr-rnd-out">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow">What we learned</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>These were separate touchpoints, not a system</li>
                       <li>The box asked what the survey asked: write your concern down yourself, and trust where it goes</li>
                     </ul>
                   </div>
                 </div>
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow fv-acc">What we changed</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Stopped asking people to write, and looked for a way to let them talk instead</li>
                       <li>With government frontline staff still out of reach, turned to people in similar roles at TU Delft to test with</li>
                     </ul>
@@ -3961,41 +3783,41 @@
         </div>
 
         <!-- On campus · R3–R4 -->
-        <div class="fv-stage">
-          <div class="fv-stage-rail">
-            <div class="fv-stage-k"><span>On campus <small>· R3–R4</small></span></div>
+        <div class="pr-stage">
+          <div class="pr-stage-rail">
+            <div class="pr-stage-k"><span>On campus <small>· R3–R4</small></span></div>
           </div>
-          <div class="fv-stage-body">
-            <article class="fv-rnd fv-rnd--pivot fv-anim fv-rise">
-              <div class="fv-rnd-head">
-                <div class="fv-rnd-id">
-                  <div class="fv-rnd-ks"><span class="fv-rnd-k">Round 03</span><span class="fv-rnd-tag">Turning point</span></div>
-                  <h3 class="fv-rnd-t">On campus: the human pivot</h3>
+          <div class="pr-stage-body">
+            <article class="pr-rnd pr-rnd--pivot fv-anim fv-rise">
+              <div class="pr-rnd-head">
+                <div class="pr-rnd-id">
+                  <div class="pr-rnd-ks"><span class="pr-rnd-k">Round 03</span><span class="fv-rnd-tag">Turning point</span></div>
+                  <h3 class="pr-rnd-t">On campus: the human pivot</h3>
                 </div>
-                <p class="fv-rnd-intro">We tested these concepts with four TU Delft frontline staff: cafeteria staff, receptionists and bike management.</p>
+                <p class="pr-rnd-intro">We tested these concepts with four TU Delft frontline staff: cafeteria staff, receptionists and bike management.</p>
               </div>
-              <figure class="fv-rnd-media">
+              <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 3 / 2" role="button" tabindex="0" data-zoom-label="System overview" aria-label="Zoom: the system overview">
                   <img src="../images/projects/frontline-voices/testing/round-03.jpg" alt="Overview of the feedback system and its touchpoints" />
                   <span class="pr-ph-label">Fig 12 · System overview<br />testing/round-03.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Overview of the feedback system, making it accessible, visible, and actionable.</figcaption>
               </figure>
-              <div class="fv-rnd-out">
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+              <div class="pr-rnd-out">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow">What we learned</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Nobody wanted a better form</li>
                       <li>They wanted someone outside HR to talk to</li>
                       <li>Concerns go through the direct supervisor, so one bad supervisor can silence a team</li>
                     </ul>
                   </div>
                 </div>
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow fv-acc">What we changed</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Introduced the werkcoach (work coach): a person on the floor who collects concerns in conversation</li>
                       <li>Added ping-pong-ball voting and quarterly sessions to close the loop</li>
                       <li>For the first time, the touchpoints worked as one system: accessible, visible, actionable</li>
@@ -4005,15 +3827,15 @@
               </div>
             </article>
 
-            <article class="fv-rnd fv-anim fv-rise">
-              <div class="fv-rnd-head">
-                <div class="fv-rnd-id">
-                  <div class="fv-rnd-ks"><span class="fv-rnd-k">Round 04</span></div>
-                  <h3 class="fv-rnd-t">On campus: trust and anonymity</h3>
+            <article class="pr-rnd fv-anim fv-rise">
+              <div class="pr-rnd-head">
+                <div class="pr-rnd-id">
+                  <div class="pr-rnd-ks"><span class="pr-rnd-k">Round 04</span></div>
+                  <h3 class="pr-rnd-t">On campus: trust and anonymity</h3>
                 </div>
-                <p class="fv-rnd-intro">We went back to <b>TU Delft frontline staff</b> with the whole system, including an AI chatbot and a working dashboard that showed votes as they came in.</p>
+                <p class="pr-rnd-intro">We went back to <b>TU Delft frontline staff</b> with the whole system, including an AI chatbot and a working dashboard that showed votes as they came in.</p>
               </div>
-              <figure class="fv-rnd-media">
+              <figure class="pr-rnd-media">
                 <div class="fv-rnd-figs fv-rnd-figs--tv fv-rnd-figs--phone" style="--pair-ratio: 2502 / 1602; --tv-ratio: 2502 / 1602">
                   <!-- the chatbot, rebuilt as a live screen inside a phone (from the round-04b.jpg prototype screenshot) -->
                   <div class="fv-rnd-fig fv-phone-stage">
@@ -4076,21 +3898,21 @@
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">The AI chatbot, and the working dashboard prototype built in Google AI Studio.</figcaption>
               </figure>
-              <div class="fv-rnd-out">
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+              <div class="pr-rnd-out">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow">What we learned</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>The chatbot felt too impersonal for sensitive concerns</li>
                       <li>“Werkcoach” sounded too formal</li>
                       <li>Live vote counts made people fear being judged</li>
                     </ul>
                   </div>
                 </div>
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow fv-acc">What we changed</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Delayed vote counts by 30 minutes</li>
                       <li>Decided the werkcoach needed a new name: less formal, and further from HR</li>
                       <li>Looked beyond the vote: people needed to see what happened to their feedback next</li>
@@ -4104,39 +3926,39 @@
         </div>
 
         <!-- Refining · R5 -->
-        <div class="fv-stage">
-          <div class="fv-stage-rail">
-            <div class="fv-stage-k"><span>Refining <small>· R5</small></span></div>
+        <div class="pr-stage">
+          <div class="pr-stage-rail">
+            <div class="pr-stage-k"><span>Refining <small>· R5</small></span></div>
           </div>
-          <div class="fv-stage-body">
-            <article class="fv-rnd fv-rnd--minor fv-anim fv-rise">
-              <div class="fv-rnd-head">
-                <div class="fv-rnd-id">
-                  <div class="fv-rnd-ks"><span class="fv-rnd-k">Round 05</span></div>
-                  <h3 class="fv-rnd-t">Refining the system</h3>
+          <div class="pr-stage-body">
+            <article class="pr-rnd pr-rnd--minor fv-anim fv-rise">
+              <div class="pr-rnd-head">
+                <div class="pr-rnd-id">
+                  <div class="pr-rnd-ks"><span class="pr-rnd-k">Round 05</span></div>
+                  <h3 class="pr-rnd-t">Refining the system</h3>
                 </div>
-                <p class="fv-rnd-intro">Back at the desk, the werkcoach became the People Partner, a name with more distance from HR. We also mapped the full quarterly cycle, from outreach and collection to publishing results and following up.</p>
+                <p class="pr-rnd-intro">Back at the desk, the werkcoach became the People Partner, a name with more distance from HR. We also mapped the full quarterly cycle, from outreach and collection to publishing results and following up.</p>
               </div>
-              <figure class="fv-rnd-media">
+              <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 16 / 10" role="button" tabindex="0" data-zoom-label="Refined posters and dashboard with timeline" aria-label="Zoom: the refined posters and dashboard">
                   <img src="../images/projects/frontline-voices/testing/round-05.png" alt="The refined poster with the People Partner name, and the dashboard showing what is being done about each issue, and by when" />
                   <span class="pr-ph-label">Fig 13 · Refined posters and dashboard with timeline<br />testing/round-05.png</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">The new name on the poster, and the dashboard showing what happens to each issue, and when.</figcaption>
               </figure>
-              <div class="fv-rnd-out">
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+              <div class="pr-rnd-out">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow">What we learned</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>A vote shows what matters to people. It doesn’t show them that anything happened next.</li>
                     </ul>
                   </div>
                 </div>
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow fv-acc">What we changed</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Turned the most-voted issues into action items on the same dashboard</li>
                       <li>Gave each one a realistic timeline and a status: In progress, Resolved &amp; active, or Under policy review</li>
                     </ul>
@@ -4148,20 +3970,20 @@
         </div>
 
         <!-- The ministry floor · R6–R7 -->
-        <div class="fv-stage">
-          <div class="fv-stage-rail">
-            <div class="fv-stage-k"><span>The ministry floor <small>· R6–R7</small></span></div>
+        <div class="pr-stage">
+          <div class="pr-stage-rail">
+            <div class="pr-stage-k"><span>The ministry floor <small>· R6–R7</small></span></div>
           </div>
-          <div class="fv-stage-body">
-            <article class="fv-rnd fv-anim fv-rise">
-              <div class="fv-rnd-head">
-                <div class="fv-rnd-id">
-                  <div class="fv-rnd-ks"><span class="fv-rnd-k">Round 06</span></div>
-                  <h3 class="fv-rnd-t">The ministry floor: security and transport</h3>
+          <div class="pr-stage-body">
+            <article class="pr-rnd fv-anim fv-rise">
+              <div class="pr-rnd-head">
+                <div class="pr-rnd-id">
+                  <div class="pr-rnd-ks"><span class="pr-rnd-k">Round 06</span></div>
+                  <h3 class="pr-rnd-t">The ministry floor: security and transport</h3>
                 </div>
-                <p class="fv-rnd-intro">With the system refined, we left campus. For the first time, we tested with scale 1–6 Rijksoverheid employees: security and transport staff.</p>
+                <p class="pr-rnd-intro">With the system refined, we left campus. For the first time, we tested with scale 1–6 Rijksoverheid employees: security and transport staff.</p>
               </div>
-              <figure class="fv-rnd-media">
+              <figure class="pr-rnd-media">
                 <div class="fv-rnd-figs fv-rnd-figs--quote">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--bare fv-rnd-fig--flyer pr-zoom" role="button" tabindex="0" data-zoom-label="Results flyer" aria-label="Zoom: the results flyer">
                   <img src="../images/projects/frontline-voices/testing/round-06.jpg" alt="The printed results flyer" />
@@ -4175,21 +3997,21 @@
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">The results flyer.</figcaption>
               </figure>
-              <div class="fv-rnd-out">
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+              <div class="pr-rnd-out">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow">What we learned</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>The People Partner held up</li>
                       <li>The chatbot split opinion</li>
                       <li>Most would rather read a short printed summary than attend the quarterly session</li>
                     </ul>
                   </div>
                 </div>
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow fv-acc">What we changed</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Made the chatbot optional rather than primary</li>
                       <li>Added the results flyer: the same action items and statuses as the dashboard, printed in plain Dutch</li>
                     </ul>
@@ -4198,35 +4020,35 @@
               </div>
             </article>
 
-            <article class="fv-rnd fv-rnd--landmark fv-anim fv-rise">
-              <div class="fv-rnd-head">
-                <div class="fv-rnd-id">
-                  <div class="fv-rnd-ks"><span class="fv-rnd-k">Round 07</span></div>
-                  <h3 class="fv-rnd-t">The ministry floor: cleaning staff</h3>
+            <article class="pr-rnd pr-rnd--landmark fv-anim fv-rise">
+              <div class="pr-rnd-head">
+                <div class="pr-rnd-id">
+                  <div class="pr-rnd-ks"><span class="pr-rnd-k">Round 07</span></div>
+                  <h3 class="pr-rnd-t">The ministry floor: cleaning staff</h3>
                 </div>
-                <p class="fv-rnd-intro">A final round with cleaning staff tested the whole system, flyer included. The People Partner, voting station and posters all held up.</p>
+                <p class="pr-rnd-intro">A final round with cleaning staff tested the whole system, flyer included. The People Partner, voting station and posters all held up.</p>
               </div>
-              <figure class="fv-rnd-media">
+              <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 3 / 2" role="button" tabindex="0" data-zoom-label="Evolution of the system" aria-label="Zoom: the evolution of the system">
                   <img src="../images/projects/frontline-voices/testing/round-07a.jpg" alt="The final system: a conversation with the People Partner, the ping-pong voting station, and the results flyer." />
                   <span class="pr-ph-label">Fig 15 · Evolution of the system<br />testing/round-07a.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Where the system landed after seven rounds.</figcaption>
               </figure>
-              <div class="fv-rnd-out">
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+              <div class="pr-rnd-out">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow">What we learned</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Unlike security and transport staff, cleaning staff valued the quarterly session</li>
                       <li>For those whose first language isn’t Dutch, saying something out loud is easier than writing it down</li>
                     </ul>
                   </div>
                 </div>
-                <div class="fv-rnd-col">
-                  <div class="fv-rnd-blk">
+                <div class="pr-rnd-col">
+                  <div class="pr-rnd-blk">
                     <span class="pr-eyebrow fv-acc">What we changed</span>
-                    <ul class="fv-rnd-list">
+                    <ul class="pr-rnd-list">
                       <li>Kept the flyer, for those who’d rather read</li>
                       <li>Kept the session, for those who’d rather speak</li>
                     </ul>
@@ -4237,7 +4059,7 @@
           </div>
         </div>
 
-        <hr class="fv-stages-end" />
+        <hr class="pr-stages-end" />
       </div>
 
       <!-- What 12 scale 1–6 employees told us -->
@@ -5170,10 +4992,10 @@
        changes size; below 1024px the rounds keep their own heights.
        ═══════════════════════════════════════════════════════════ */
     (() => {
-      const stages = document.querySelector('#fv-testing .fv-stages');
+      const stages = document.querySelector('#fv-testing .pr-stages');
       if (!stages || !('ResizeObserver' in window)) return;
 
-      const rounds = [...stages.querySelectorAll('.fv-rnd')];
+      const rounds = [...stages.querySelectorAll('.pr-rnd')];
       const wide   = window.matchMedia('(min-width: 1024px)');
 
       const even = () => {
