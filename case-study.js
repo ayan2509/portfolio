@@ -78,3 +78,11 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+/* Photo rows: turn each "Nfr" in --cols into minmax(0, Nfr), so a
+   wide image can't push its column past its share and every photo in
+   the row ends up exactly the same height. */
+document.querySelectorAll('.pr-photo-row').forEach((row) => {
+  const cols = row.style.getPropertyValue('--cols');
+  if (cols) row.style.setProperty('--cols-safe', cols.replace(/([\d.]+fr)/g, 'minmax(0, $1)'));
+});

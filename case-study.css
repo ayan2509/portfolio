@@ -737,11 +737,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pr-stage-k small { font-size: inherit; }
 
-/* the stage rule starts at the rail, never across it */
-.pr-stage-body {
-  padding-left: clamp(16px, 3.4vw, 48px);
-  border-top: 1px solid var(--stage-rule);
-}
+/* every rule (stage, round, end) starts at the rail and runs to the
+   right edge, so they all share one start and one length; the inset
+   sits on the rounds themselves, not on the stage body */
+.pr-stages { --stage-pad: clamp(16px, 3.4vw, 48px); }
+.pr-stage-body { border-top: 1px solid var(--stage-rule); }
+.pr-stage-body > .pr-rnd { padding-left: var(--stage-pad); }
 .pr-stages-end {
   margin-left: var(--rail);
   border: 0;
@@ -757,8 +758,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pr-rnd + .pr-rnd { border-top: 1px solid var(--pr-line); }
 
-.pr-rnd-head { display: flex; flex-direction: column; gap: clamp(12px, 1.1vw, 16px); }
-.pr-rnd-id   { display: flex; flex-direction: column; gap: 10px; }
+/* the number is a label set a little apart; the title and its
+   paragraph read as one group (6px + the paragraph's leading ≈ 11px) */
+.pr-rnd-head { display: flex; flex-direction: column; gap: 6px; }
+.pr-rnd-id   { display: flex; flex-direction: column; gap: 14px; }
 .pr-rnd-ks   { display: flex; align-items: center; gap: 12px; }
 .pr-rnd-k {
   font-family: var(--font-mono);
@@ -780,7 +783,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-rnd-intro {
   max-width: var(--pr-measure);
   font-size: var(--cs-body);
-  line-height: 1.65;
+  line-height: 1.75;   /* same as .pr-p */
   color: var(--text);
   text-wrap: pretty;
 }
@@ -870,15 +873,65 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    photos stack, full width, each keeping its ratio. */
 .pr-photo-row {
   display: grid;
-  grid-template-columns: var(--cols);
+  grid-template-columns: var(--cols-safe, var(--cols));
   gap: 8px;
   align-items: start;
 }
 .pr-photo-row > .pr-ph { min-width: 0; padding: 0; }
+.pr-photo-row > .pr-ph > img { min-width: 0; max-width: 100%; }
 .pr-photo-row > .pr-ph > img { object-fit: cover; }
 @media (max-width: 1023px) {
   .pr-photo-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ── Outcome cards (.pr-outs of .pr-out) ──────────────────────────
+   The closing band's cards, shared: surface, 1px line, a tinted icon
+   circle, title, text. Sizes inside the closing band come from the
+   .pr-sec--close rules above. */
+.pr-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--pr-line);
+}
+.pr-out-h { display: flex; align-items: center; gap: 12px; }
+.pr-out-ico {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pr-head);
+  background: color-mix(in srgb, var(--pr-head) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pr-head) 45%, transparent);
+}
+.pr-out-ico svg { width: 17px; height: 17px; }
+.pr-out-t { font-family: var(--font-h); font-weight: var(--weight-bold); color: var(--pr-head); }
+.pr-out-p { color: var(--text); }
+
+/* the closing photo fills the left column (tablet/phone: 4:3) */
+.pr-sec--close .pr-col-l > .pr-fig { display: flex; flex-direction: column; }
+.pr-sec--close .pr-col-l > .pr-fig > .pr-ph { flex: 1; height: 100%; min-height: 0; padding: 0; }
+@media (max-width: 900px) {
+  .pr-sec--close .pr-col-l > .pr-fig > .pr-ph { flex: none; height: auto; aspect-ratio: 4 / 3; }
+}
+/* an optional short reflection under the outcome cards */
+.pr-sec--close .pr-col-r > .pr-lookback { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.pr-lookback .pr-p { font-size: var(--cs-body-s); line-height: 1.6; color: var(--text); }
+.pr-lookback .pr-p strong { font-weight: 600; color: var(--pr-head); }
+/* the collaboration credit: underlined link, as on every closing band */
+.pr-sec--close .pr-cap a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.pr-sec--close .pr-cap a:hover { color: var(--accent-text); }
 
 /* ── Floating section nav (.pr-fnav) ──────────────────────────
    Shared copy of the picker on the older pages (their own page copies
