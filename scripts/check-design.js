@@ -11,6 +11,12 @@
    2. No raw colour (hex, rgb, hsl, oklch) in color, fill or stroke.
       Text and diagram marks take colours from tokens/colors.css.
    3. No font-size set in an inline style="" attribute.
+   4. No faint text at label size. A rule that colours its text with
+      --text-faint or --pr-faint and also sets a label-size font
+      (--cs-label, --cs-index, --cs-ref, --type-caption) or the mono
+      family fails: faint is about 3:1 on paper, too low for text a reader
+      needs. Use --text-muted / --pr-dim. Faint is still fine for rules,
+      borders and decorative marks (background, border, stroke).
 
    Exceptions:
    - Rules inside an embedded product mockup (MOCKUPS below) are skipped:
@@ -45,8 +51,8 @@ function cssBlocks(file, text) {
 
 // Walk CSS keeping a stack of selectors so each declaration knows its rule.
 function* declarations(css) {
-  const stack = [];
-  let buf = '', line = 1, startLine = 1;
+  const stack = [], ids = [];
+  let buf = '', line = 1, startLine = 1, nextId = 0;
   for (let i = 0; i < css.length; i++) {
     const c = css[i];
     if (c === '/' && css[i + 1] === '*') {          // keep comments with the declaration text
@@ -55,16 +61,16 @@ function* declarations(css) {
       buf += chunk; line += (chunk.match(/\n/g) || []).length; i = end + 1; continue;
     }
     if (c === '\n') line++;
-    if (c === '{') { stack.push(buf.replace(/\/\*[\s\S]*?\*\//g, '').trim()); buf = ''; startLine = line; continue; }
+    if (c === '{') { stack.push(buf.replace(/\/\*[\s\S]*?\*\//g, '').trim()); ids.push(nextId++); buf = ''; startLine = line; continue; }
     if (c === ';' || c === '}') {
       const decl = buf.trim();
       if (decl.includes(':') && stack.length) {
         const declLine = line - (buf.match(/\n/g) || []).length + (buf.match(/^\s*\n/) ? 1 : 0);
         const after = css.slice(i + 1, css.indexOf('\n', i + 1) === -1 ? css.length : css.indexOf('\n', i + 1));
-        yield { selector: stack[stack.length - 1], stack: [...stack], text: decl, trailing: after, line: declLine };
+        yield { selector: stack[stack.length - 1], stack: [...stack], rule: ids[ids.length - 1], text: decl, trailing: after, line: declLine };
       }
       buf = '';
-      if (c === '}') stack.pop();
+      if (c === '}') { stack.pop(); ids.pop(); }
       continue;
     }
     buf += c;
@@ -78,6 +84,7 @@ for (const file of walk(ROOT)) {
   const caseStudy = rel.startsWith('projects/') || rel === 'case-study.css';
 
   for (const { css, offset } of cssBlocks(file, text)) {
+    const rules = new Map();   // rule id → what check 4 needs to know
     for (const d of declarations(css)) {
       const clean = d.text.replace(/\/\*[\s\S]*?\*\//g, '').trim();
       const prop = clean.slice(0, clean.indexOf(':')).trim().toLowerCase();
@@ -96,6 +103,15 @@ for (const file of walk(ROOT)) {
       if ((prop === 'color' || prop === 'fill' || prop === 'stroke') && RAW_COLOUR.test(value) && !/^#(fff|ffffff|000|000000)$/i.test(value)) {
         problems.push(`${where}\n    ${prop}: ${value}  → use a token from tokens/colors.css`);
       }
+
+      const r = rules.get(d.rule) || { faint: null, small: false };
+      if (prop === 'color' && /var\(--(text|pr)-faint\)/.test(value)) r.faint = { where, value };
+      if ((prop === 'font-size' && /var\(--(cs-label|cs-index|cs-ref|type-caption)\)/.test(value)) ||
+          (prop === 'font-family' && /var\(--font-mono\)/.test(value))) r.small = true;
+      rules.set(d.rule, r);
+    }
+    for (const r of rules.values()) {
+      if (r.faint && r.small) problems.push(`${r.faint.where}\n    color: ${r.faint.value} on label-size text  → use --text-muted (or --pr-dim)`);
     }
   }
   if (file.endsWith('.html')) {
@@ -109,4 +125,4 @@ if (problems.length) {
   console.log(problems.join('\n\n'));
   process.exit(1);
 }
-console.log('✓ Type sizes and colours all come from the tokens.');
+console.log('✓ Type sizes and colours all come from the tokens, and no label-size text is faint.');

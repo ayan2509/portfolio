@@ -9,6 +9,7 @@
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -545,38 +546,8 @@
       padding-inline: clamp(18px, 2vw, 24px);
     }
 
-    .fv-comb-quote blockquote { position: relative; display: flex; flex-direction: column; gap: 8px; }
-
-    /* the quote mark hangs in the gutter, so the words stay flush with
-       the card text above */
-    .fv-comb-quote blockquote::before {
-      content: '\201C';
-      position: absolute;
-      right: 100%;
-      top: -0.06em;
-      margin-right: 5px;
-      font-family: var(--font-h);
-      font-size: var(--cs-stat);
-      font-weight: 700;
-      line-height: 1;
-      color: var(--accent);
-    }
-
-    .fv-quote-nl {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: var(--cs-quote);
-      font-weight: 400;
-      line-height: var(--cs-leading-lead);
-      color: var(--pr-head);
-    }
-
-    .fv-quote-en {
-      font-size: var(--cs-body-s);
-      font-style: italic;
-      line-height: 1.55;
-      color: var(--pr-dim);
-    }
+    /* the quote type is the shared .pr-quote; its mark hangs in the
+       padding, so the words stay flush with the card text above */
 
     .fv-comb-quote figcaption { text-transform: uppercase; color: var(--accent-text); }
     /* who we spoke to: sans, at the size of the English quotes beside it */
@@ -728,15 +699,6 @@
 
 
 
-    .fv-dir-t {
-      font-family: var(--font-h);
-      font-size: var(--cs-subhead);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-      color: var(--pr-head);
-      text-wrap: balance;
-    }
 
     .fv-dir-d { color: var(--pr-dim); text-wrap: pretty; }
 
@@ -886,7 +848,11 @@
     /* an image and a quote split the same 40 : 60; the image sets the row
        height, the quote stretches to it */
     .fv-rnd-figs--quote { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-    .fv-rnd-figs--quote > .fv-fig-quote { aspect-ratio: auto; }
+    .fv-rnd-figs--quote > .pr-quote {
+      aspect-ratio: auto;
+      justify-content: center;
+      padding-left: clamp(20px, 2.8vw, 44px);   /* room for the hanging mark */
+    }
 
     /* round 6's flyer, shown whole, with its quote to the right */
     .fv-rnd-fig--flyer { aspect-ratio: 4 / 3; }
@@ -932,9 +898,7 @@
       /* the flyer, the panel's full inner height on the left, the quote
          centred in the rest */
       .fv-rnd-figs--quote { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-      .fv-rnd-figs--quote .fv-fig-quote { padding-left: clamp(16px, 2vw, 28px); }
-      .fv-rnd-figs--quote .fv-fig-quote::before { font-size: var(--cs-statement); }
-      .fv-rnd-figs--quote .fv-fig-quote .fv-say { font-size: var(--cs-quote); }
+      .fv-rnd-figs--quote > .pr-quote { padding-left: clamp(16px, 2vw, 28px); }
 
       .fv-rnd-figs > .fv-rnd-fig--flyer {
         --flyer-h: calc(100cqw / 1.5 - 2 * var(--pp) - 2px);
@@ -1197,81 +1161,9 @@
       text-wrap: pretty;
     }
 
-    /* the Dutch original in the note voice, the translation under it */
-    /* a quote standing in for the second image of a pair: same frame, set
-       large and centred in the height, under an oversized accent opening
-       mark; the closing mark trails the Dutch line, the translation sits
-       beneath behind a short accent rule */
-    .fv-fig-quote {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(14px, 1.4vw, 20px);
-      padding-left: clamp(20px, 2.8vw, 44px);
-    }
-
-    .fv-fig-quote::before {
-      content: '\201C';
-      height: 0.5em;
-      margin-bottom: 0.08em;
-      font-family: var(--font-serif);
-      font-size: var(--cs-title);
-      line-height: 0.9;
-      color: var(--accent);
-    }
-
-    .fv-fig-quote .fv-say {
-      font-size: var(--cs-statement);
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
-
-    /* a longer quote steps down a size so it stays inside its frame */
-    .fv-fig-quote--long .fv-say { font-size: var(--cs-quote); line-height: 1.15; }
-
-    .fv-fig-quote .fv-say::after { content: '\201D'; color: var(--accent); }
-
-    .fv-fig-quote .fv-say-en {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: var(--cs-body);
-    }
-
-    .fv-fig-quote .fv-say-en::before {
-      content: '';
-      flex: none;
-      width: 24px;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    .fv-say {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: var(--cs-quote);
-      line-height: 1.3;
-      color: var(--pr-head);
-    }
-
-    .fv-say-en {
-      font-size: var(--cs-body-s);
-      line-height: 1.5;
-      color: var(--pr-dim);
-    }
-
     /* ── the scorecard ── */
     .fv-score { display: flex; flex-direction: column; gap: 24px; }
 
-    .fv-score-t {
-      font-family: var(--font-h);
-      font-size: var(--cs-subhead);
-      font-weight: var(--weight-bold);
-      line-height: 1.2;
-      color: var(--pr-head);
-    }
 
     .fv-score-grid {
       display: grid;
@@ -1338,11 +1230,6 @@
       border-top: 1px solid var(--pr-rule);
     }
 
-    .fv-score-foot .fv-say { font-size: var(--cs-quote); line-height: 1.35; }
-
-    /* English under the Dutch, italic as in the COM-B quotes */
-    .fv-score-foot .fv-say-en { font-style: italic; line-height: 1.55; }
-
     /* the section's last word */
     .fv-test-close {
       max-width: var(--pr-measure);
@@ -1362,7 +1249,7 @@
       .fv-rnd-figs { grid-template-columns: minmax(0, 1fr); }
       .fv-rnd-figs .fv-phone-stage { aspect-ratio: auto; height: min(120vw, 520px); max-width: 100%; }
       .fv-rnd-figs--tv > .fv-rnd-fig:not(.fv-tv-stage) { aspect-ratio: var(--pair-ratio, 4 / 3); }
-      .fv-rnd-figs .fv-fig-quote { aspect-ratio: auto; padding-block: 8px; }
+      .fv-rnd-figs .pr-quote { aspect-ratio: auto; padding-block: 8px; }
       .fv-score-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
@@ -3582,10 +3469,10 @@
           <span class="pr-eyebrow">Capability</span>
           <p class="pr-p">The channels <b>don't fit the working day</b>, the device or the language.</p>
         </div>
-        <figure class="fv-comb-quote" style="--c:1; --i:0">
+        <figure class="fv-comb-quote pr-quote" style="--c:1; --i:0">
           <blockquote>
-            <p class="fv-quote-nl" lang="nl">Ik kan me echt niet herinneren dat ik ooit zo'n vragenlijst heb ingevuld.</p>
-            <p class="fv-quote-en">“I can't recall whether I ever filled in such a survey.”</p>
+            <p class="pr-quote-text" lang="nl">Ik kan me echt niet herinneren dat ik ooit zo'n vragenlijst heb ingevuld.</p>
+            <p class="pr-quote-en">“I can't recall whether I ever filled in such a survey.”</p>
           </blockquote>
           <figcaption class="pr-cap pr-cap--label">Scale 1 employee, Rijksschoonmaakorganisatie (RSO)</figcaption>
         </figure>
@@ -3594,10 +3481,10 @@
           <span class="pr-eyebrow">Opportunity</span>
           <p class="pr-p">Input is only possible <b>once every 18 months</b>, while problems come up all year.</p>
         </div>
-        <figure class="fv-comb-quote" style="--c:3; --i:1">
+        <figure class="fv-comb-quote pr-quote" style="--c:3; --i:1">
           <blockquote>
-            <p class="fv-quote-nl" lang="nl">Ik krijg probleem dan kom ik X of Y (collega's).</p>
-            <p class="fv-quote-en">“When I get a problem, then I go to X or Y” (co-workers).</p>
+            <p class="pr-quote-text" lang="nl">Ik krijg probleem dan kom ik X of Y (collega's).</p>
+            <p class="pr-quote-en">“When I get a problem, then I go to X or Y” (co-workers).</p>
           </blockquote>
           <figcaption class="pr-cap pr-cap--label">Scale 1 employee, Rijksschoonmaakorganisatie (RSO)</figcaption>
         </figure>
@@ -3606,10 +3493,10 @@
           <span class="pr-eyebrow">Motivation</span>
           <p class="pr-p">Work feels <b>transactional</b>, and nothing visibly changes when people speak up.</p>
         </div>
-        <figure class="fv-comb-quote" style="--c:5; --i:2">
+        <figure class="fv-comb-quote pr-quote" style="--c:5; --i:2">
           <blockquote>
-            <p class="fv-quote-nl" lang="nl">Ze zeggen het is anoniem maar dan sturen ze toch een vervolg email van vul het eens in. Dan denk ik van hè: er klopt hier iets niet.</p>
-            <p class="fv-quote-en">“They say that it's anonymous, but then you receive a follow-up email reminding you to ‘fill in the survey’. That's where I think: something's not right here.”</p>
+            <p class="pr-quote-text" lang="nl">Ze zeggen het is anoniem maar dan sturen ze toch een vervolg email van vul het eens in. Dan denk ik van hè: er klopt hier iets niet.</p>
+            <p class="pr-quote-en">“They say that it's anonymous, but then you receive a follow-up email reminding you to ‘fill in the survey’. That's where I think: something's not right here.”</p>
           </blockquote>
           <figcaption class="pr-cap pr-cap--label">Scale 3 employee, Rijksschoonmaakorganisatie (RSO)</figcaption>
         </figure>
@@ -3644,7 +3531,7 @@
       <ol class="fv-dirs fv-anim">
         <li class="fv-dir" style="--i:0">
           <span class="fv-dir-k">01. Work Floor</span>
-          <h3 class="fv-dir-t">Rebuild the feedback experience</h3>
+          <h3 class="pr-subhead">Rebuild the feedback experience</h3>
           <p class="pr-p fv-dir-d">Rebuild the way employees give feedback.</p>
           <ul class="fv-dir-tags">
             <li>Participation without union membership</li>
@@ -3656,7 +3543,7 @@
 
         <li class="fv-dir" style="--i:1">
           <span class="fv-dir-k">02. Discussion Table</span>
-          <h3 class="fv-dir-t">Manage and apply feedback in a new discussion format</h3>
+          <h3 class="pr-subhead">Manage and apply feedback in a new discussion format</h3>
           <p class="pr-p fv-dir-d">Design beyond gathering data: shape how feedback is used at the discussion table.</p>
           <ul class="fv-dir-tags">
             <li>Community-validated feedback data</li>
@@ -3667,7 +3554,7 @@
 
         <li class="fv-dir" style="--i:2">
           <span class="fv-dir-k">03. Ministry Communication</span>
-          <h3 class="fv-dir-t">Ministry ↔ employee communication</h3>
+          <h3 class="pr-subhead">Ministry ↔ employee communication</h3>
           <p class="pr-p fv-dir-d">Build the shared institutional voice that doesn't exist yet.</p>
           <ul class="fv-dir-tags">
             <li>Close the loop with transparency for all</li>
@@ -3989,9 +3876,9 @@
                   <span class="pr-ph-label">Fig 14 · Results flyer<br />testing/round-06.jpg</span>
                 </div>
                 <!-- the quote, to the right of the flyer -->
-                <blockquote class="fv-rnd-fig fv-fig-quote">
-                  <p class="fv-say" lang="nl">Een flyer is lekker makkelijk.</p>
-                  <p class="fv-say-en">A flyer is nice and easy.</p>
+                <blockquote class="fv-rnd-fig pr-quote">
+                  <p class="pr-quote-text" lang="nl">Een flyer is lekker makkelijk.</p>
+                  <p class="pr-quote-en">A flyer is nice and easy.</p>
                 </blockquote>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">The results flyer.</figcaption>
@@ -4063,7 +3950,7 @@
 
       <!-- What 12 scale 1–6 employees told us -->
       <div class="fv-score">
-        <h3 class="fv-score-t fv-anim fv-rise">What 12 scale 1–6 employees told us</h3>
+        <h3 class="pr-subhead fv-anim fv-rise">What 12 scale 1–6 employees told us</h3>
         <div class="fv-score-grid fv-anim">
           <div class="fv-score-card" style="--i:0">
             <span class="fv-score-k">
@@ -4094,9 +3981,9 @@
             </span>
             <span class="fv-score-n"><b>10</b><span>/12</span></span>
             <p class="fv-score-d">would vote on the board</p>
-            <blockquote class="fv-score-foot">
-              <p class="fv-say" lang="nl">“Je krijgt wel het idee van wat ik gezegd heb is in ieder geval gehoord.”</p>
-              <p class="fv-say-en">“You get the idea that what I said has at least been heard.”</p>
+            <blockquote class="fv-score-foot pr-quote">
+              <p class="pr-quote-text" lang="nl">Je krijgt wel het idee van wat ik gezegd heb is in ieder geval gehoord.</p>
+              <p class="pr-quote-en">“You get the idea that what I said has at least been heard.”</p>
             </blockquote>
           </div>
           <div class="fv-score-card" style="--i:3">
@@ -4106,9 +3993,9 @@
             </span>
             <span class="fv-score-n"><b>4</b><span>/12</span></span>
             <p class="fv-score-d">prefer a session over a flyer</p>
-            <blockquote class="fv-score-foot">
-              <p class="fv-say" lang="nl">“Één keer per kwartaal zou ik er wel voor over hebben.”</p>
-              <p class="fv-say-en">“I'd be willing to do it once a quarter.”</p>
+            <blockquote class="fv-score-foot pr-quote">
+              <p class="pr-quote-text" lang="nl">Één keer per kwartaal zou ik er wel voor over hebben.</p>
+              <p class="pr-quote-en">“I'd be willing to do it once a quarter.”</p>
             </blockquote>
           </div>
         </div>

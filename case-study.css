@@ -201,14 +201,92 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pr-lead {
   font-family: var(--font-h);
-  font-weight: 300;
+  font-weight: var(--weight-regular);
   font-size: var(--cs-lead);
-  letter-spacing: -0.02em;
-  line-height: 1.35;
+  letter-spacing: var(--tracking-lead);
+  line-height: var(--cs-leading-lead);
   color: var(--pr-head);
 }
-.pr-lead strong { font-weight: 600; color: var(--accent-text); }  /* bold phrases in a lead are pink */
-.pr-lead b      { font-weight: 600; }
+/* bold phrases in a lead are pink: the same values as .ds-phrase */
+.pr-lead strong { font-weight: var(--weight-emphasis); color: var(--accent-text); }
+.pr-lead b      { font-weight: var(--weight-emphasis); }
+
+/* Subhead: the same size as the lead (never smaller), set 700 at regular
+   width so the two never read as one voice. .pr-rnd-t and .pr-next-v are
+   subheads too. */
+.pr-subhead,
+.pr-rnd-t,
+.pr-next-v {
+  font-family: var(--font-h);
+  font-size: var(--cs-subhead);
+  font-weight: var(--weight-bold);
+  font-stretch: var(--cs-subhead-stretch);
+  line-height: var(--cs-leading-head);
+  letter-spacing: var(--cs-tracking-head);
+  color: var(--pr-head);
+  text-wrap: balance;
+}
+
+/* ── Quote (.pr-quote) ───────────────────────────────────────────
+   Someone else's words, the only serif on a case study. One style at
+   every size: Fraunces italic 400, start-aligned, a pink serif mark
+   hanging in the margin so the words stay flush with the text around
+   them, and the closing mark in pink. A translation sits under the
+   original in roman sans (.pr-quote-en). --feature is the same quote
+   at the statement size.
+
+   <figure class="pr-quote">
+     <blockquote>
+       <p class="pr-quote-text" lang="nl">…</p>
+       <p class="pr-quote-en">…</p>
+     </blockquote>
+     <figcaption class="pr-cap">…</figcaption>
+   </figure>
+   The blockquote can also carry .pr-quote itself when there is no
+   caption. The marks are drawn, so the words go in without them. */
+.pr-quote {
+  max-width: var(--pr-measure);   /* no quote runs past the reading measure */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: start;
+}
+.pr-quote blockquote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pr-quote-text {
+  position: relative;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--cs-quote);
+  font-weight: var(--weight-regular);
+  line-height: var(--cs-leading-quote);
+  letter-spacing: var(--cs-tracking-head);
+  color: var(--pr-head);
+  text-wrap: balance;
+}
+.pr-quote-text::before {
+  content: '\201C';
+  position: absolute;
+  right: 100%;
+  top: 0;
+  padding-right: 0.08em;
+  color: var(--accent);
+}
+.pr-quote-text::after { content: '\201D'; color: var(--accent); }
+.pr-quote-en {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: var(--cs-body-s);
+  line-height: var(--cs-leading-body-s);
+  color: var(--pr-dim);
+  text-wrap: pretty;
+}
+.pr-quote--feature .pr-quote-text { font-size: var(--cs-statement); }
 .pr-lead--lg {
   font-size: var(--cs-lead);
   max-width: 36ch;
@@ -245,7 +323,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   line-height: 1.6;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--pr-faint);
+  color: var(--pr-dim);  /* faint is below readable contrast at this size */
   transition: opacity 0.3s ease;
 }
 .pr-ph > img {
@@ -523,22 +601,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .pr-pr-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ── Question line ───────────────────────────────────────────────
-   A research question set apart in serif italic, in the type of
-   Practising Parity's participant quotes, at the lead's measure. */
-.pr-question {
-  max-width: var(--pr-measure);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: var(--cs-quote);
-  font-weight: 400;
-  line-height: var(--cs-leading-lead);
-  color: var(--pr-head);
-  text-wrap: pretty;
-}
-/* the line that introduces it sits just above */
-.pr-p + .pr-question { margin-top: 8px; }
-
 /* ── Bullet list (.pr-bullets) ───────────────────────────────────
    A plain list under a lead, at the lead's measure, in body text.
    Each item can open with a bold run-in title in the text colour
@@ -771,15 +833,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   text-transform: uppercase;
   color: var(--accent-text);
 }
-.pr-rnd-t {
-  font-family: var(--font-h);
-  font-size: var(--cs-subhead);
-  font-weight: var(--weight-bold);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--pr-head);
-  text-wrap: pretty;
-}
+/* .pr-rnd-t: type comes from the shared subhead rule */
 .pr-rnd-intro {
   max-width: var(--pr-measure);
   font-size: var(--cs-body);
@@ -1092,11 +1146,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--pr-dim);
 }
 .pr-next-v {
-  display: inline-block;
-  font-family: var(--font-h);
-  font-size: var(--cs-subhead);
-  font-weight: 700;
-  color: var(--pr-head);
+  display: inline-block;  /* type comes from the shared subhead rule */
   transition: color 0.2s ease, transform 0.35s var(--spring);
 }
 .pr-next-link:hover .pr-next-v {

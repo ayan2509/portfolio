@@ -9,6 +9,7 @@
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -165,41 +166,6 @@
       .ea-pn-next { margin-left: 0; text-align: left; }
     }
 
-    /* the Minister's words, the Dutch original first with the English under it */
-    .ea-quote {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
-      padding-inline: 0;
-      text-align: center;
-    }
-
-    .ea-quote blockquote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: var(--cs-quote);
-      font-weight: 400;
-      line-height: var(--cs-leading-display);
-      letter-spacing: var(--cs-tracking-head);
-      color: var(--pr-head);
-      text-wrap: balance;
-    }
-
-    .ea-quote-en {
-      font-family: var(--font-sans);
-      font-style: normal;
-      font-size: var(--cs-body);
-      line-height: var(--cs-leading-body-s);
-      color: var(--pr-dim);
-      text-wrap: balance;
-    }
-
-    #ea-context .ea-quote { flex: 1; justify-content: flex-start; }
-
-    /* the source sits at the very bottom of the column */
-    .ea-quote-src { margin-top: auto; padding-top: 8px; }
 
     .pr-cap a,
     .pr-ref a {
@@ -307,7 +273,7 @@
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
-      color: var(--pr-faint);
+      color: var(--pr-dim);  /* faint is below readable contrast at label size */
     }
 
     .ea-legend span { display: inline-flex; align-items: center; gap: 8px; }
@@ -374,7 +340,7 @@
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
-      color: var(--pr-faint);
+      color: var(--pr-dim);  /* faint is below readable contrast at label size */
     }
 
     .ea-card-vs::before,
@@ -484,7 +450,7 @@
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
-      color: var(--pr-faint);
+      color: var(--pr-dim);  /* faint is below readable contrast at label size */
     }
 
     /* dot types, shared by every visual and legend */
@@ -512,7 +478,7 @@
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
-      color: var(--pr-faint);
+      color: var(--pr-dim);  /* faint is below readable contrast at label size */
     }
 
     .ea-net-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -523,12 +489,6 @@
       flex-direction: column;
       gap: 12px;
       margin-top: 22px;
-    }
-
-    .ea-net-copy h3 {
-      font-size: var(--cs-subhead);
-      font-weight: 600;
-      color: var(--pr-head);
     }
 
     .ea-net-copy p {
@@ -886,7 +846,7 @@
       font-family: var(--font-mono);
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
-      color: var(--pr-faint);
+      color: var(--pr-dim);  /* faint is below readable contrast at label size */
     }
 
     /* The artwork carries its own horizon labels, so on desktop the HTML labels
@@ -907,19 +867,19 @@
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
-      color: #F1A25C;
+      color: var(--data-2-text);
     }
     .ea-rm-ov-yr {
       margin-left: auto;
       font-family: var(--font-mono);
       font-size: var(--cs-label);
-      color: var(--pr-faint);
+      color: var(--pr-dim);  /* faint is below readable contrast at label size */
     }
     .ea-rm-ov-focus { font-size: var(--cs-body); line-height: 1.45; color: var(--text); }
     .ea-rm-ov-focus b { font-weight: 600; }
     .ea-rm-ov-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 2px 0 0; }
     .ea-rm-ov-tags li {
-      font-size: 13px;
+      font-size: var(--cs-ref);
       line-height: 1;
       padding: 6px 9px;
       border: 1px solid var(--pr-line);
@@ -1229,31 +1189,15 @@
     .ea-sub-rule { margin-block: clamp(40px, 5vw, 64px); margin-inline: calc(-1 * var(--pr-gut)); }
     .ea-rm-sublead--tac { margin-top: clamp(56px, 7vw, 96px); }
     .ea-rm-desc { margin-top: 12px; }
-    .ea-rm-h {
-      margin-bottom: clamp(20px, 3vw, 32px);
-      font-size: var(--cs-subhead);
-      font-weight: 600;
-      line-height: var(--cs-leading-head);
-      letter-spacing: var(--cs-tracking-head);
-      color: var(--pr-head);
-    }
+    .ea-rm-h { margin-bottom: clamp(20px, 3vw, 32px); }  /* type: .pr-subhead */
     .ea-rm-vis-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 55%;
       gap: clamp(28px, 4vw, 64px);
       align-items: start;
     }
-    .ea-rm-statement {
-      font-family: var(--font-sans);
-      font-size: var(--cs-quote);
-      font-weight: 300;
-      line-height: var(--cs-leading-lead);
-      letter-spacing: var(--cs-tracking-head);
-      color: var(--pr-head);
-      text-wrap: pretty;
-    }
+    /* the 2040 statement is a .pr-lead; only its paragraph spacing is its own */
     .ea-rm-statement p + p { margin-top: 0.75em; }
-    .ea-rm-statement strong { font-weight: 600; color: var(--accent-text); }
     .ea-rm-film { margin: 0; }
     .ea-rm-video {
       aspect-ratio: 16 / 9;
@@ -1324,8 +1268,6 @@
         border-left: 0;
         border-top: 1px solid var(--pr-line);
       }
-
-      .ea-quote { position: static; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1476,12 +1418,12 @@
           </li>
         </ul>
 
-        <figure class="ea-quote">
+        <figure class="pr-quote">
           <blockquote lang="nl">
-            <p>“We leven in Nederland niet in oorlog, maar ook niet meer in vrede. […] In tijden van vrede is de vraag wat Defensie kan doen voor de samenleving, maar nu vragen we ook wat de samenleving kan doen voor Defensie.”</p>
+            <p class="pr-quote-text">We leven in Nederland niet in oorlog, maar ook niet meer in vrede. […] In tijden van vrede is de vraag wat Defensie kan doen voor de samenleving, maar nu vragen we ook wat de samenleving kan doen voor Defensie.</p>
           </blockquote>
-          <p class="ea-quote-en">“In the Netherlands, we are not at war, but we are no longer at peace either. […] In peacetime, the question is what Defence can do for society. Now we are also asking what society can do for Defence.”</p>
-          <figcaption class="pr-cap ea-quote-src">
+          <p class="pr-quote-en">“In the Netherlands, we are not at war, but we are no longer at peace either. […] In peacetime, the question is what Defence can do for society. Now we are also asking what society can do for Defence.”</p>
+          <figcaption class="pr-cap">
             — Ruben Brekelmans, Minister of Defence
             <span class="pr-cap-src">Source: <a href="https://www.rijksoverheid.nl/actueel/nieuws/2024/12/06/kabinet-werkt-aan-verhogen-weerbaarheid-tegen-militaire-en-hybride-dreigingen" target="_blank" rel="noopener">Rijksoverheid, 6 December 2024 ↗</a></span>
           </figcaption>
@@ -1595,7 +1537,7 @@
             <span><svg viewBox="0 0 12 12"><circle class="ea-dot--cit" cx="6" cy="6" r="3"/></svg>Citizen</span>
           </div>
           <div class="ea-net-copy">
-            <h3>Every cohort counts</h3>
+            <h3 class="pr-subhead">Every cohort counts</h3>
             <p>Each graduating cohort adds to the network, and each new alumnus extends its reach.</p>
             <p class="ea-net-gain"><b>Benefit for Defence:</b> A trained reserve that grows in every region, with every cohort.</p>
           </div>
@@ -1611,7 +1553,7 @@
             <span><svg viewBox="0 0 12 12"><circle class="ea-dot--cit" cx="6" cy="6" r="3"/></svg>Citizen</span>
           </div>
           <div class="ea-net-copy">
-            <h3>Skills spread through people</h3>
+            <h3 class="pr-subhead">Skills spread through people</h3>
             <p><b>Learn.</b> Alumni keep developing through further NWT courses, which keeps them engaged after graduating.</p>
             <p><b>Share.</b> They pass what they know, like first aid, CPR, blackout preparation and emergency drills, to the people around them: friends and family first, then their neighbourhood. Seeing a peer do this motivates others to join the NWT.</p>
             <p class="ea-net-gain"><b>Benefit for the NWT programme:</b> Continued learning keeps alumni engaged, and their example draws in new recruits.</p>
@@ -1627,7 +1569,7 @@
             <span><svg viewBox="0 0 12 12"><circle class="ea-ring--key" cx="6" cy="6" r="5"/></svg>Shared by several alumni</span>
           </div>
           <div class="ea-net-copy">
-            <h3>Help is already close by</h3>
+            <h3 class="pr-subhead">Help is already close by</h3>
             <p><b>Look after.</b> Alumni make sure friends, family and neighbours are safe and taken care of until emergency services arrive.</p>
             <p class="ea-net-gain"><b>Benefit for citizens:</b> Practical help from someone they know, close by when it matters.</p>
           </div>
@@ -1778,8 +1720,8 @@
       <div class="ea-rm-vis">
         <div class="ea-rm-vis-grid">
           <div class="ea-rm-vis-text">
-          <h3 class="ea-rm-h">The NWT in 2040</h3>
-          <div class="ea-rm-statement">
+          <h3 class="pr-subhead ea-rm-h">The NWT in 2040</h3>
+          <div class="pr-lead ea-rm-statement">
             <p>By 2040, the NWT empowers alumni to become <strong class="cs-key">vital connectors</strong> between citizens and the Ministry of Defence.</p>
             <p>Anchored in <strong class="cs-key">safety-region hubs</strong> and enhanced through <strong class="cs-key">holographic wearables</strong>, they orchestrate <strong class="cs-key">coordinated crisis responses</strong> with <strong class="cs-key">precision and trust</strong>.</p>
             <p>Together, they form a <strong class="cs-key">decentralised network</strong> where <strong class="cs-key">human resilience and intelligent technology intertwine</strong>, creating a nation that stands prepared, adaptive and united in both peacetime and crisis.</p>

@@ -9,6 +9,7 @@
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 
   <style>
@@ -131,7 +132,6 @@
     .loader-typed {
       font-family: var(--font-h);
       font-size: clamp(3rem, 9vw, 8rem); /* ds-ignore: loader animation */
-      font-weight: 300;
       letter-spacing: -0.03em;
       line-height: 1;
       color: var(--text);
@@ -140,7 +140,6 @@
     .loader-cursor {
       font-family: var(--font-h);
       font-size: clamp(3rem, 9vw, 8rem); /* ds-ignore: loader animation */
-      font-weight: 300;
       line-height: 1;
       color: var(--text);
       opacity: 0;
@@ -268,7 +267,6 @@
     .hero-name-offset { position: absolute; left: var(--name-offset); top: var(--name-offset); color: var(--accent); }
     .hero-name-ink { position: relative; color: var(--text); }
     .hero-body { margin: 64px 0 0; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); color: var(--text); max-width: 520px; text-wrap: pretty; }
-    .hero-body span { color: var(--accent-body); }
     .hero-cta { margin-top: 36px; align-self: flex-start; font-size: var(--type-button); font-weight: 600; padding-bottom: 4px; border-bottom: var(--border-width) solid var(--accent); }
     .hero-cta:hover { color: var(--accent); }
     @media (max-width: 1100px) {
@@ -292,7 +290,7 @@
     /* Loader — original behaviour, design-system colours and type */
     .loader { background: var(--bg); }
     .loader-bar { background: var(--accent); }
-    .loader-typed, .loader-cursor { font-family: var(--font-serif); font-style: italic; font-weight: var(--weight-regular); letter-spacing: var(--tracking-statement); color: var(--text); }
+    .loader-typed, .loader-cursor { font-family: var(--font-serif); font-style: italic; font-weight: var(--weight-regular); letter-spacing: var(--tracking-display); color: var(--text); }
 
     /* ═══════════════════════════════════════════════════════════════
        PLACEHOLDER — next section divider
@@ -580,7 +578,9 @@
       padding-bottom: 0;
     }
 
-    /* ── Three columns: copy · portrait · copy. Sticky below the label bar ── */
+    /* ── Three columns: copy · portrait · copy. Sticky below the label bar.
+       The original layout widths: a 560px portrait column between two
+       equal copy columns. The figure is scaled to fit its column whole ── */
     .about-body {
       position: sticky;
       top: var(--sidebar-top, 168px);
@@ -595,15 +595,31 @@
       overflow: hidden;
     }
     .about-grid { position: absolute; inset: 0; background-image: var(--stud-pattern); background-size: var(--stud-size) var(--stud-size); -webkit-mask-image: radial-gradient(ellipse 50% 90% at 50% 55%, #000 22%, rgba(0,0,0,0.32) 58%, rgba(0,0,0,0.1) 85%, transparent 100%); mask-image: radial-gradient(ellipse 50% 90% at 50% 55%, #000 22%, rgba(0,0,0,0.32) 58%, rgba(0,0,0,0.1) 85%, transparent 100%); pointer-events: none; }
-    .about-photo { position: relative; }
+    .about-photo { position: relative; container-type: inline-size; }
     .about-photo img { position: absolute; left: 0; top: 40px; width: 100%; height: calc(100% - 40px); object-fit: cover; object-position: center top; display: block; }
     .about-copy { position: relative; display: flex; flex-direction: column; gap: 32px; }
     .about-copy--lead { padding: 48px 40px 40px 0; }
     .about-copy--end { padding: 48px 0 40px 40px; justify-content: flex-end; align-items: flex-start; }
     .about-copy p { margin: 0; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); color: var(--text); text-wrap: pretty; }
-    .about-copy p span { color: var(--accent-body); }
     .about-link { font-size: var(--type-button); font-weight: 600; padding-bottom: 4px; border-bottom: var(--border-width) solid var(--accent); }
     .about-link:hover { color: var(--accent); }
+
+    /* The figure fills only the middle 36% of the portrait's 16:9 frame:
+       on desktop the image is sized so the figure is exactly as wide as
+       its column at most, anchored to the bottom, never cropped */
+    @media (min-width: 1101px) {
+      .about-photo img {
+        top: auto; bottom: 0; left: 50%;
+        width: auto; height: min(calc(100% - 40px), 158cqw);   /* 1080 / 683: figure width = column width */
+        aspect-ratio: 16 / 9; translate: -50% 0;
+        object-fit: contain; object-position: center bottom;
+        pointer-events: none;
+      }
+    }
+    /* below 1440px the copy steps down to 22px */
+    @media (min-width: 1101px) and (max-width: 1439px) {
+      .about-copy p { font-size: var(--type-lead-s); }
+    }
 
     /* ── Tablet / mobile: stack lead copy, portrait, closing copy ── */
     @media (max-width: 1100px) {
@@ -637,7 +653,6 @@
     .contact-body { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: calc(100vh - var(--sidebar-top, 168px) - var(--footer-h, 82px)); }
     .contact-lead { width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 48px var(--page-gutter); }
     .contact-lead p { margin: 0; max-width: 24em; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); color: var(--text); text-wrap: pretty; }
-    .contact-lead p span { color: var(--accent-body); }
     .contact-links { position: relative; flex: 1; display: flex; border-top: 1px solid var(--border); }
     .contact-list { list-style: none; flex: 1; width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     /* three equal boxes across the full width; the page gutter sits inside each */
@@ -784,7 +799,7 @@
             <div class="hero-face" data-face="3"><span class="hero-word" data-word><span class="hero-name-offset" data-off>INNOVATOR</span><span class="hero-name-ink">INNOVATOR</span></span></div>
           </div>
         </h1>
-        <p class="hero-body">I enjoy working where <span>complex problems meet ambitious ideas</span>, questioning assumptions and connecting the dots.</p>
+        <p class="hero-body">I enjoy working where <span class="ds-phrase">complex problems meet ambitious ideas</span>, questioning assumptions and connecting the dots.</p>
         <a class="hero-cta" href="#work">See my work ↓</a>
       </div>
     </div>
@@ -995,7 +1010,7 @@
 
       <!-- Left: lead copy -->
       <div class="about-copy about-copy--lead">
-        <p>Based in Rotterdam/NL. 5 years of experience across UX Design and Research, Project Management, and Systems Thinking – I move between <span>the finer details and the bigger picture.</span></p>
+        <p>Based in Rotterdam/NL. 5 years of experience across UX Design and Research, Project Management, and Systems Thinking – I move between <span class="ds-phrase">the finer details and the bigger picture.</span></p>
       </div>
 
       <!-- Centre: portrait over the stud field -->
@@ -1022,7 +1037,7 @@
 
       <!-- Top: the invitation -->
       <div class="contact-lead">
-        <p>Got an idea or a project that you'd like to discuss over a coffee? <span>I'd love to hear about it</span></p>
+        <p>Got an idea or a project that you'd like to discuss over a coffee? <span class="ds-phrase">I'd love to hear about it</span></p>
       </div>
 
       <!-- Below: three columns, label at the top, link at the foot -->
