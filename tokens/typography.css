@@ -2,7 +2,10 @@
 :root {
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  /* Labels: Instrument Sans 600, uppercase, --cs-tracking-label, tabular figures.
+     One style for eyebrows, meta keys, chips, legends, indices and years. */
+  --font-label: var(--font-sans);
+  --weight-label: var(--weight-semibold);
   /* Name only — the one deliberate deviation. Big Shoulders Display 900 with a pink offset copy. */
   --font-name: 'Big Shoulders Display', 'Instrument Sans', sans-serif;
   --type-name: 236px;
@@ -44,9 +47,8 @@
   --type-button: 14px;  /* 600 */
   --leading-body: 1.6;
 
-  /* Mono — short uppercase labels and metadata (captions are sans, see --cs-ref) */
+  /* Label size on the landing and work pages (the same 11px as --cs-label) */
   --type-caption: 11px;
-  --tracking-caption: 0.12em;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -79,8 +81,8 @@
    cs-body            17       16    Sans 400 (emphasis 600)
    cs-body-s          15       15    Sans 400
    cs-ref             13       13    Sans 400
-   cs-index           12       12    Mono 600, accent
-   cs-label           11       11    Mono 400, uppercase
+   cs-index           12       12    Sans 600 label, tabular, accent
+   cs-label           11       11    Sans 600 label, uppercase, tabular
    ───────────────────────────────────────────────────────────── */
 :root {
   --cs-title:      clamp(2.75rem, 6vw, 4.5rem);        /* 44 → 72 */
@@ -101,17 +103,16 @@
   /* Line height */
   --cs-leading-title:   0.95;
   --cs-leading-display: 1.1;    /* statement, stat, section */
-  --cs-leading-lead:    1.35;   /* lead */
+  --cs-leading-lead:    1.3;    /* lead */
   --cs-leading-quote:   1.3;    /* .pr-quote, at every size */
   --cs-leading-head:    1.25;   /* subhead, card title */
-  --cs-leading-body:    1.75;   /* body */
-  --cs-leading-body-s:  1.6;    /* small body, ref, intro */
+  --cs-leading-body:    1.6;    /* body */
+  --cs-leading-body-s:  1.5;    /* small body, captions (ref), intro */
 
   /* Tracking */
   --cs-tracking-display: -0.02em;  /* title, statement, section (lead uses --tracking-lead) */
   --cs-tracking-head:    -0.01em;  /* stat, subhead, quote */
-  --cs-tracking-label:   0.12em;   /* every mono uppercase label */
-  --cs-tracking-index:   0.08em;
+  --cs-tracking-label:   0.1em;    /* every label: eyebrows, keys, chips, legends, indices, years */
 
   /* Subhead: the same size as the lead, told apart by weight (700),
      at regular width */

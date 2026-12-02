@@ -9,7 +9,7 @@
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -180,7 +180,11 @@
       padding-bottom: 6px;
       border-radius: 2px 2px 0 0;
       background: color-mix(in oklch, var(--text) 16%, transparent);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       line-height: 1;
       color: var(--pr-dim);
@@ -310,10 +314,12 @@
 
     .fv-dd-end {
       align-self: center;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       line-height: 1.5;
-      letter-spacing: 0.14em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-head);
     }
@@ -402,10 +408,12 @@
     }
 
     .fv-cap-num {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-index);
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
       color: var(--accent-text);
     }
 
@@ -418,7 +426,7 @@
       color: var(--pr-head);
     }
 
-    .fv-cap .pr-p { font-size: var(--cs-body-s); line-height: 1.65; color: var(--pr-dim); }
+    .fv-cap .pr-p { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--pr-dim); }
 
     .fv-dd-key {
       display: flex;
@@ -477,9 +485,6 @@
     .pr-vs-card--hl .pr-vs-ico { color: var(--accent); }
 
     /* ── The COM-B model ───────────────────────────── */
-    /* subsection rules run the full width of the page, like the section
-       bands above them, out through the body's gutters */
-    .fv-sub-rule { margin-block: clamp(40px, 5vw, 64px); margin-inline: calc(-1 * var(--pr-gut)); }
 
     .fv-comb-intro { max-width: var(--pr-measure); margin-bottom: clamp(24px, 3vw, 32px); }
 
@@ -505,7 +510,7 @@
     }
 
     .fv-comb-card .pr-eyebrow { color: var(--accent-text); }
-    .fv-comb-card .pr-p { font-size: var(--cs-body); line-height: 1.65; }
+    .fv-comb-card .pr-p { font-size: var(--cs-body); line-height: var(--cs-leading-body); }
 
     /* the outcome: the neutral box, not one of the barriers */
     .fv-comb-beh {
@@ -526,7 +531,7 @@
 
     .fv-comb-op {
       align-self: center;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: var(--cs-intro);
       line-height: 1;
       color: var(--pr-dim);
@@ -554,7 +559,7 @@
     .fv-comb-note .pr-cap {
       font-family: var(--font-sans);
       font-size: var(--cs-body-s);
-      line-height: 1.55;
+      line-height: var(--cs-leading-body-s);
       letter-spacing: 0;
       color: var(--pr-dim);
     }
@@ -612,7 +617,7 @@
 
     .fv-result-d {
       font-size: var(--cs-body);
-      line-height: 1.55;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -634,7 +639,7 @@
     /* the next beat opens with the same breathing room as a sub-rule */
     /* the rule at the foot of field research sets the gap; the mismatch starts right under it */
     .fv-field + .fv-who { padding-top: 0; }
-    .fv-field .fv-sub-rule { margin-bottom: 0; }
+    .fv-field .pr-sub-rule { margin-bottom: 0; }
     .fv-field + .fv-who > :first-child { margin-top: clamp(40px, 5vw, 64px); }
 
     .fv-anim .fv-result       { opacity: 0; translate: 0 14px; transition: opacity 0.6s ease, translate 0.7s var(--spring); transition-delay: calc(var(--i) * 0.15s); }
@@ -681,10 +686,12 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-index);
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
       color: var(--accent-text);
     }
 
@@ -718,7 +725,7 @@
       border: 1px solid color-mix(in oklch, var(--text) 30%, transparent);
       border-radius: 3px;
       font-size: var(--cs-body-s);
-      line-height: 1.4;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-head);
     }
 
@@ -730,7 +737,7 @@
       text-wrap: pretty;   /* fills the measure, but never leaves one word alone on the last line */
       padding-top: 16px;
       font-size: var(--cs-body);
-      line-height: 1.55;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -767,9 +774,11 @@
     .fv-rnd-tag {
       padding: 3px 7px;
       border: 1px solid var(--accent);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: var(--tracking-caption);
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-head);
     }
@@ -1148,7 +1157,7 @@
     .fv-rnd-p {
       max-width: var(--pr-measure);
       font-size: var(--cs-body);
-      line-height: 1.65;
+      line-height: var(--cs-leading-body);
       color: var(--text);
       text-wrap: pretty;
     }
@@ -1156,7 +1165,7 @@
     .fv-rnd-note {
       max-width: var(--pr-measure);
       font-size: var(--cs-body-s);
-      line-height: 1.65;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
       text-wrap: pretty;
     }
@@ -1218,7 +1227,7 @@
 
     .fv-score-d {
       font-size: var(--cs-body);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -1277,10 +1286,12 @@
     .fv-loop-chip {
       display: inline-block;
       padding: 2px 5px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      font-weight: 500;
-      letter-spacing: 0.06em;
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
       line-height: 1.3;
       text-decoration: none;
       color: var(--pr-head);
@@ -1323,15 +1334,16 @@
     .fv-loop-row-k { width: calc(186 * var(--u)); display: flex; flex-direction: column; gap: 4px; }
 
     .fv-loop-row-k b {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      font-weight: 400;
-      letter-spacing: 0.12em;
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-head);
     }
 
-    .fv-loop-row-k p { font-size: var(--cs-body-s); line-height: 1.5; color: var(--pr-dim); text-wrap: pretty; }
+    .fv-loop-row-k p { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--pr-dim); text-wrap: pretty; }
 
     .fv-loop-track {
       width: calc(880 * var(--u));
@@ -1385,10 +1397,11 @@
     .fv-loop-q b {
       position: absolute;
       top: calc(100% + 8 * var(--u));
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      font-weight: 400;
-      letter-spacing: 0.12em;
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -1444,9 +1457,11 @@
       gap: calc(8 * var(--u));
       padding-left: calc(12 * var(--u));
       border-left: calc(3 * var(--u)) solid var(--accent);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       line-height: 1.4;
       text-transform: uppercase;
       color: var(--pr-dim);
@@ -1472,9 +1487,12 @@
     .fv-loop-lead circle { fill: var(--pr-head); }
 
     .fv-loop-arc-label {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: calc(var(--cs-label) * max(1, var(--svg-k, 1)));
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
     }
 
     .fv-loop-n {
@@ -1489,9 +1507,12 @@
       border-radius: 50%;
       background: var(--bg);
       border: 2px solid var(--c);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      letter-spacing: var(--cs-tracking-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-index);
-      font-weight: 500;
+      font-weight: var(--weight-label);
       color: var(--pr-head);
     }
 
@@ -1504,9 +1525,11 @@
       justify-content: center;
       gap: calc(8 * var(--u));
       text-align: center;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -1545,7 +1568,7 @@
 
     .fv-loop-step-who { display: flex; flex-wrap: wrap; gap: 6px 4px; }
 
-    .fv-loop-step p { font-size: var(--cs-body); line-height: 1.55; color: var(--fl-copy); text-wrap: pretty; }
+    .fv-loop-step p { font-size: var(--cs-body); line-height: var(--cs-leading-body); color: var(--fl-copy); text-wrap: pretty; }
 
     .fv-loop-status {
       display: flex;
@@ -1561,9 +1584,11 @@
       padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--fl-line);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.08em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-head);
     }
@@ -1588,9 +1613,11 @@
       align-items: center;
       gap: 10px 20px;
       list-style: none;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -1710,9 +1737,11 @@
     .fi-yr-h { display: flex; flex-direction: column; gap: 8px; }
 
     .fi-yr-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -1730,7 +1759,7 @@
     .fi-yr-d {
       margin-top: 4px;
       font-size: var(--cs-body);
-      line-height: 1.55;
+      line-height: var(--cs-leading-body);
       color: var(--fi-copy);
       text-wrap: pretty;
     }
@@ -1741,7 +1770,7 @@
       align-items: center;
       gap: 8px;
       font-size: var(--cs-body-s);
-      line-height: 1.45;
+      line-height: var(--cs-leading-body-s);
       color: var(--fi-copy);
     }
 
@@ -1759,9 +1788,11 @@
     .fi-yr--1 .fi-yr-n b { color: var(--accent-text); }
 
     .fi-yr-n span {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.1em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -1775,7 +1806,7 @@
       padding: var(--fi-pad) 18px;
       border-bottom: 1px solid var(--pr-line);
       font-size: var(--cs-body);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body);
       color: var(--pr-head);
       text-wrap: pretty;
     }
@@ -1835,10 +1866,12 @@
     .fi-mo-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--accent); }
 
     .fi-mo-m {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-index);
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
       white-space: nowrap;
       color: var(--accent-text);
     }
@@ -1860,7 +1893,7 @@
       display: grid;
       grid-template-columns: 12px minmax(0, 1fr);
       font-size: var(--cs-body);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body);
       color: var(--fi-copy);
       text-wrap: pretty;
     }
@@ -1871,7 +1904,7 @@
 
     .fi-chip--you { background: var(--accent); border-color: var(--accent); color: var(--text-on-ink); }
 
-    .fi-mo-note { font-size: var(--cs-body-s); line-height: 1.45; color: var(--fi-copy); }
+    .fi-mo-note { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--fi-copy); }
 
     .fi-pilot-f {
       display: flex;
@@ -1888,12 +1921,15 @@
       align-items: center;
       gap: 8px;
       font-size: var(--cs-body-s);
-      line-height: 1.45;
+      line-height: var(--cs-leading-body-s);
       color: var(--fi-copy);
     }
 
     /* ── what the pilot has to prove ── */
-    .fi-proof { display: flex; flex-direction: column; gap: clamp(40px, 4.4vw, 56px); }
+    .fi-proof { --fi-proof-gap: clamp(40px, 4.4vw, 56px); display: flex; flex-direction: column; gap: var(--fi-proof-gap); }
+    /* the line between the pilot and Beyond the pilot sits in the middle of
+       the gap that was already there, so it adds no space */
+    .fi-proof > .pr-sub-rule { margin-block: calc(var(--fi-proof-gap) / -2); }
 
     .fi-prove { display: flex; flex-direction: column; gap: 16px; }
     .fi-prove .pr-lead { text-wrap: pretty; }
@@ -1917,22 +1953,20 @@
       place-items: center;
       border-radius: 50%;
       border: 1px solid var(--accent);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-index);
       color: var(--accent-text);
     }
 
-    .fi-ck-rule { flex: 1; height: 1px; background: var(--fl-line); }
+    /* the line between two steps stops 10px short of the next circle,
+       the same gap it keeps from its own circle */
+    .fi-ck-rule { flex: 1; height: 1px; margin-right: 10px; background: var(--fl-line); }
 
-    .fi-ck-arrow {
-      padding-right: 10px;
-      font-family: var(--font-mono);
-      font-size: var(--cs-body-s);
-      color: var(--accent-text);
-    }
-
-    .fi-ck:nth-child(5) .fi-ck-rule,
-    .fi-ck:nth-child(5) .fi-ck-arrow { visibility: hidden; }
+    .fi-ck:nth-child(5) .fi-ck-rule { visibility: hidden; }
 
     .fi-ck-t {
       font-family: var(--font-h);
@@ -1942,7 +1976,7 @@
       color: var(--pr-head);
     }
 
-    .fi-ck-d { font-size: var(--cs-body); line-height: 1.55; color: var(--fi-copy); text-wrap: pretty; }
+    .fi-ck-d { font-size: var(--cs-body); line-height: var(--cs-leading-body); color: var(--fi-copy); text-wrap: pretty; }
 
     /* the return, from check 5 back to check 1: two fixed corners
        either side of a line that stretches with the row, so the corners
@@ -1969,7 +2003,7 @@
     .fi-long {
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      grid-template-rows: auto auto 1fr;
+      grid-template-rows: auto 1fr;   /* the lead, then before/after level with the tree */
       column-gap: clamp(32px, 5vw, 96px);
       row-gap: 16px;
       align-items: start;
@@ -1990,7 +2024,7 @@
        (no column gap, so each column's centre lands there) */
     .fi-tree {
       --node: clamp(40px, 3.4vw, 48px);
-      grid-row: 2 / -1;
+      grid-row: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2097,7 +2131,6 @@
       display: flex;
       flex-direction: column;
       gap: var(--fi-vs-gap);
-      margin-top: clamp(40px, 5vw, 64px);
       padding-left: 26px;
     }
 
@@ -2106,7 +2139,9 @@
     .fi-vs-h { height: 20px; display: flex; align-items: center; }
 
     .fi-vs-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -2143,7 +2178,7 @@
       max-width: var(--pr-measure);
       font-size: var(--cs-body);
       line-height: var(--cs-leading-body-s);
-      color: var(--pr-dim);
+      color: var(--pr-head);
       text-wrap: pretty;
     }
 
@@ -2264,9 +2299,10 @@
 
     .flg-k {
       margin-top: 14px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      font-weight: 400;
+      font-weight: var(--weight-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       line-height: 1.3;
@@ -2287,18 +2323,20 @@
 
     .flg-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 
+    /* a legal reference is a sentence: caption type in the chip outline.
+       The article reference never breaks: the chip can only wrap before it,
+       so the cards keep their equal widths */
     .flg-chip {
       display: inline-block;
       padding: 2px 6px;
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      line-height: 1.35;
-      text-transform: uppercase;
+      font-family: var(--font-sans);
+      font-size: var(--cs-ref);
+      line-height: var(--cs-leading-body-s);
       color: var(--accent-text);
       border: 1px solid currentColor;
     }
+
+    .flg-ref { white-space: nowrap; }
 
     .flg-item p {
       font-size: var(--cs-body-s);
@@ -2446,8 +2484,7 @@
       .fi-ck { grid-column: 2; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; padding-right: 0; }
       .fi-ck-h { display: contents; }
       .fi-ck-n { grid-row: 1 / span 2; }
-      .fi-ck-rule,
-      .fi-ck-arrow { display: none; }
+      .fi-ck-rule { display: none; }
       .fi-ck-t { padding-top: 3px; }
 
       /* the return, from the fifth circle back up to the first */
@@ -2517,7 +2554,7 @@
         border-top: 1px dashed var(--fl-line);
       }
 
-      .fi-pilot-k { padding-top: 8px; font-size: var(--cs-label); }
+      .fi-pilot-k { padding-top: 8px; }
 
       .fi-gate { order: 3; margin: 16px 0; padding: 0; }
       .fi-yr--2 { order: 4; padding: 16px 0; margin-top: 0; }
@@ -2616,7 +2653,6 @@
     .flf-head .pr-lead { text-wrap: pretty; }
 
     /* the eyebrow, with the counter at the right end on desktop */
-    .flf-head-k { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 
     .flf-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
@@ -2698,8 +2734,11 @@
 
     .flf-n,
     .flf-tag {
-      font-family: var(--font-mono);
-      letter-spacing: 0.12em;
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--cs-tracking-label);
       color: var(--pr-dim);
       transition: color 0.25s ease;
     }
@@ -2759,7 +2798,7 @@
 
     .flf-bullets li {
       font-size: var(--cs-body-s);
-      line-height: 1.55;
+      line-height: var(--cs-leading-body-s);
       color: var(--text);
       text-wrap: pretty;
     }
@@ -2783,7 +2822,7 @@
     .flf-skills li {
       padding: 3px 10px;
       font-size: var(--cs-ref);
-      line-height: 1.4;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-head);
       border: 1px solid var(--fl-line);
       border-radius: 999px;
@@ -2877,7 +2916,11 @@
         flex-direction: column;
         justify-content: flex-end;
         gap: 9px;
-        font-family: var(--font-mono);
+        font-family: var(--font-label);
+        font-weight: var(--weight-label);
+        letter-spacing: var(--cs-tracking-label);
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
         font-size: var(--cs-label);
         text-align: center;
         color: var(--pr-dim);
@@ -2939,22 +2982,6 @@
 
     .pr-fnav.is-on { opacity: 1; transform: none; pointer-events: auto; }
 
-    .pr-fnav-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--pr-line);
-      background: var(--pr-head);
-      color: var(--bg);
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-    }
 
     .pr-fnav-btn svg { width: 15px; height: 15px; }
     .pr-fnav-btn:focus-visible,
@@ -3044,7 +3071,7 @@
       line-height: 1.2;
       color: var(--pr-head);
     }
-    .fvi-op-p { font-size: var(--cs-body-s); line-height: 1.6; color: var(--text); }
+    .fvi-op-p { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--text); }
     .fvi-collab { margin-top: auto; padding-top: 14px; }
 
     .fv-anim .fvi-op { opacity: 0; translate: 0 12px; transition: opacity 0.7s ease, translate 0.7s var(--spring); transition-delay: calc(0.2s + var(--i) * 0.18s); }
@@ -3376,13 +3403,12 @@
         </figure>
       </div>
 
-      <hr class="pr-hr fv-sub-rule" />
+      <hr class="pr-hr pr-sub-rule" />
     </div>
 
-    <div class="pr-body fv-who">
+    <div class="pr-body fv-who" data-sub="The mismatch">
       <div class="pr-split">
         <div class="pr-col-l pr-stack">
-          <span class="pr-eyebrow">The mismatch</span>
           <p class="pr-lead">The feedback system was designed for an employee who <strong>doesn't exist on the work floor</strong>.</p>
           <p class="pr-p">Scales 1–6 are <b>cleaners, security staff, transport workers and facility staff</b>, and most of them are out in the field rather than at a desk.</p>
           <p class="pr-cap">Source: <a href="https://www.functiegebouwrijksoverheid.nl/functiegebouw" target="_blank" rel="noopener">Functiegebouw Rijksoverheid ↗</a></p>
@@ -3456,11 +3482,10 @@
         </div>
       </div>
 
-      <hr class="pr-hr fv-sub-rule" />
+      <hr class="pr-hr pr-sub-rule" />
 
       <!-- The COM-B model -->
-      <div class="pr-stack fv-comb-intro">
-        <span class="pr-eyebrow">The COM-B model</span>
+      <div class="pr-stack fv-comb-intro" data-sub="The COM-B model">
         <p class="pr-lead">Access is only the first barrier. We used the <strong>COM-B model</strong> to ask why scale 1–6 employees don't take part, and found all three barriers sit in <strong>the process, not the people</strong>.</p>
       </div>
 
@@ -4017,7 +4042,6 @@
       <!-- Six quarters, one loop: the lead, then the 18-month timeline,
            with Q1 opening into the eight steps of one quarter -->
       <div class="pr-stack fv-loop-head">
-        <span class="pr-eyebrow">Six quarters, one loop</span>
         <p class="pr-lead">Problems at work <strong>come up all year</strong>. The CLA is negotiated roughly every 18 months, and input is only gathered in <strong>a short window</strong> before talks begin.</p>
       </div>
 
@@ -4205,21 +4229,18 @@
         </ul>
       </figure>
 
-      <hr class="pr-hr fv-sub-rule" />
+      <hr class="pr-hr pr-sub-rule" />
 
       <!-- On the floor: the loop as the people inside it meet it. On
            desktop the stage, lead included, pins while the triggers
            behind it scroll past -->
-      <div class="flf-scroll">
+      <div class="flf-scroll" data-sub="On the floor">
         <div class="flf-triggers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
         <div class="flf-pin">
           <div class="flf-stage">
             <div class="flf-side">
             <div class="pr-stack flf-head">
-              <div class="flf-head-k">
-                <span class="pr-eyebrow">On the floor</span>
-              </div>
               <p class="pr-lead">What the loop looks like to <strong class="cs-key">the people inside it</strong>, from the first poster to the printed flyer.</p>
             </div>
 
@@ -4369,11 +4390,10 @@
         </div>
       </div>
 
-      <hr class="pr-hr fv-sub-rule" />
+      <hr class="pr-hr pr-sub-rule" />
 
-      <div class="pr-principles">
+      <div class="pr-principles" data-sub="What sets it apart">
         <div class="pr-stack flf-apart">
-          <span class="pr-eyebrow">What sets it apart</span>
           <p class="pr-lead">BZK’s annual engagement survey takes a snapshot. This loop keeps going, shifting the process from <strong class="cs-key">reactive to proactive</strong>.</p>
           <p class="pr-p">It is <b>continuous</b> rather than periodic, <b>embedded in the workplace</b> rather than digital-first, and it <b>closes the loop visibly</b> instead of leaving outcomes unreported.</p>
         </div>
@@ -4441,7 +4461,7 @@
 
       <!-- Five years, Year 1 widening into the six months of the pilot -->
       <figure class="fv-anim">
-        <span class="pr-eyebrow fi-k">Five years</span>
+        <span class="pr-eyebrow fi-k">The Rollout</span>
         <div class="fi-roll">
           <div class="fi-yr fi-yr--1">
             <div class="fi-yr-b">
@@ -4558,38 +4578,37 @@
         </div>
       </figure>
 
-      <hr class="pr-hr fv-sub-rule" />
+      <hr class="pr-hr pr-sub-rule" />
 
-      <div class="fi-proof">
+      <div class="fi-proof" data-sub="What the pilot has to prove">
         <!-- What the pilot has to prove: five checks in a chain that
              loops back from the fifth to the first -->
         <div class="fi-prove fv-anim">
-          <span class="pr-eyebrow">What the pilot has to prove</span>
           <p class="pr-lead">The dashboard needs voices before people trust it, and people need to trust it before they speak. <strong>The People Partner’s conversations have to come first.</strong></p>
           <div>
             <ol class="fi-chain">
               <li class="fi-ck" style="--i:0">
-                <span class="fi-ck-h"><span class="fi-ck-n">1</span><span class="fi-ck-rule"></span><span class="fi-ck-arrow" aria-hidden="true">→</span></span>
+                <span class="fi-ck-h"><span class="fi-ck-n">1</span><span class="fi-ck-rule"></span></span>
                 <span class="fi-ck-t">Reach</span>
                 <span class="fi-ck-d">The outreach posters and manager encouragement translates into meetings with the People Partner.</span>
               </li>
               <li class="fi-ck" style="--i:1">
-                <span class="fi-ck-h"><span class="fi-ck-n">2</span><span class="fi-ck-rule"></span><span class="fi-ck-arrow" aria-hidden="true">→</span></span>
+                <span class="fi-ck-h"><span class="fi-ck-n">2</span><span class="fi-ck-rule"></span></span>
                 <span class="fi-ck-t">Use</span>
                 <span class="fi-ck-d">The voting channels are used freely, anonymously, and without fear of retribution- signalling what matters to people the most.</span>
               </li>
               <li class="fi-ck" style="--i:2">
-                <span class="fi-ck-h"><span class="fi-ck-n">3</span><span class="fi-ck-rule"></span><span class="fi-ck-arrow" aria-hidden="true">→</span></span>
+                <span class="fi-ck-h"><span class="fi-ck-n">3</span><span class="fi-ck-rule"></span></span>
                 <span class="fi-ck-t">Accuracy</span>
                 <span class="fi-ck-d">The themes generated by the AI are accurate and reflect the true concerns of the workforce.</span>
               </li>
               <li class="fi-ck" style="--i:3">
-                <span class="fi-ck-h"><span class="fi-ck-n">4</span><span class="fi-ck-rule"></span><span class="fi-ck-arrow" aria-hidden="true">→</span></span>
+                <span class="fi-ck-h"><span class="fi-ck-n">4</span><span class="fi-ck-rule"></span></span>
                 <span class="fi-ck-t">Change</span>
                 <span class="fi-ck-d">At least one issue is tracked and resolved and communicated through the flyer or dashboard with clear status updates.</span>
               </li>
               <li class="fi-ck" style="--i:4">
-                <span class="fi-ck-h"><span class="fi-ck-n">5</span><span class="fi-ck-rule"></span><span class="fi-ck-arrow" aria-hidden="true">→</span></span>
+                <span class="fi-ck-h"><span class="fi-ck-n">5</span><span class="fi-ck-rule"></span></span>
                 <span class="fi-ck-t">Trust</span>
                 <span class="fi-ck-d">An anonymous pulse check to gauge if employees felt it was separate from HR.</span>
               </li>
@@ -4603,13 +4622,13 @@
           </div>
         </div>
 
-        <!-- What success looks like five years on: the lead and the
-             before → after on the left; on the right, the feedback
-             process branching into three outcomes (no numbers, so it
-             reads as a state to reach) -->
-        <div class="fi-long fv-anim">
+        <hr class="pr-hr pr-sub-rule" />
+
+        <!-- Beyond the pilot: the lead and the before → after on the
+             left; on the right, the feedback process branching into
+             three outcomes (no numbers, so it reads as a state to reach) -->
+        <div class="fi-long fv-anim" data-sub="Beyond the pilot">
           <div class="fi-long-l">
-            <span class="pr-eyebrow">What success looks like, five years on</span>
             <p class="pr-lead">The pilot proves it works in one building. Long-term success is when it <strong>runs without anyone pushing it</strong>.</p>
 
             <dl class="fi-vs fv-anim fv-rise">
@@ -4675,11 +4694,11 @@
             <h3 class="flg-k">Note / Chat</h3>
             <div class="flg-card">
               <div class="flg-item">
-                <span class="flg-chip">GDPR · Data minimisation (Art. 5)</span>
+                <span class="flg-chip">GDPR · Data minimisation <span class="flg-ref">(Art. 5)</span></span>
                 <p>Names are never collected. Mentions of health, religion or union membership are removed as soon as a note is received.</p>
               </div>
               <div class="flg-item">
-                <span class="flg-chip">AI Act · Transparency (Art. 50)</span>
+                <span class="flg-chip">AI Act · Transparency <span class="flg-ref">(Art. 50)</span></span>
                 <p>Alex, the chatbot, clearly identifies itself as AI. The People Partner and managers do the same.</p>
               </div>
               <div class="flg-item">
@@ -4694,7 +4713,7 @@
             <h3 class="flg-k">Rep check</h3>
             <div class="flg-card">
               <div class="flg-item">
-                <span class="flg-chip">GDPR · No automated decisions (Art. 22)</span>
+                <span class="flg-chip">GDPR · No automated decisions <span class="flg-ref">(Art. 22)</span></span>
                 <p>An employee representative reviews every note before AI processing. Nothing reaches the board without human sign-off.</p>
               </div>
             </div>
@@ -4705,7 +4724,7 @@
             <h3 class="flg-k">Read</h3>
             <div class="flg-card">
               <div class="flg-item">
-                <span class="flg-chip">GDPR · Storage limitation (Art. 5)</span>
+                <span class="flg-chip">GDPR · Storage limitation <span class="flg-ref">(Art. 5)</span></span>
                 <p>Handwritten notes are converted into text, then their photos are deleted to prevent identification through handwriting.</p>
               </div>
             </div>
@@ -4716,11 +4735,11 @@
             <h3 class="flg-k">Themes</h3>
             <div class="flg-card">
               <div class="flg-item">
-                <span class="flg-chip">AI Act · Not high-risk (Art. 6(3))</span>
+                <span class="flg-chip">AI Act · Not high-risk <span class="flg-ref">(Art. 6(3))</span></span>
                 <p>AI groups notes into shared themes, such as break-room seating. It never scores, ranks or profiles individual employees.</p>
               </div>
               <div class="flg-item">
-                <span class="flg-chip">AI Act · No emotion recognition (Art. 5)</span>
+                <span class="flg-chip">AI Act · No emotion recognition <span class="flg-ref">(Art. 5)</span></span>
                 <p>AI doesn’t assess how someone feels. Its themes are only drafts, checked by representatives against the original notes.</p>
               </div>
             </div>
@@ -4731,11 +4750,11 @@
             <h3 class="flg-k">Public board</h3>
             <div class="flg-card">
               <div class="flg-item">
-                <span class="flg-chip">GDPR · Identifiability (Recital 26)</span>
+                <span class="flg-chip">GDPR · Identifiability <span class="flg-ref">(Recital 26)</span></span>
                 <p>Vote counts update every 30 minutes, not live, preventing colleagues in small teams from identifying individual votes. Added after Round 4.</p>
               </div>
               <div class="flg-item">
-                <span class="flg-chip">GDPR · Storage limitation (Art. 5)</span>
+                <span class="flg-chip">GDPR · Storage limitation <span class="flg-ref">(Art. 5)</span></span>
                 <p>Themes are deleted after one complete CLA cycle.</p>
               </div>
             </div>
@@ -4774,7 +4793,6 @@
       </div>
 
       <div class="pr-col-r pr-stack">
-        <span class="pr-eyebrow fv-anim fv-rise">Our recommendation</span>
         <p class="pr-lead fvi-lead fv-anim fv-rise">Scale 1–6 employees need <strong class="cs-key">a trusted contact independent of HR</strong> to feel safe speaking up, and proof that their voices are <strong>represented at the negotiation table</strong>.</p>
 
         <div class="fvi-ops fv-anim">

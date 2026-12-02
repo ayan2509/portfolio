@@ -9,7 +9,7 @@
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -147,7 +147,7 @@
       line-height: 1.2;
       color: var(--pr-head);
     }
-    .ea-refl-p { font-size: var(--cs-body-s); line-height: 1.6; color: var(--text); }
+    .ea-refl-p { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--text); }
     @media (max-width: 900px) {
       .ea-refl-split { grid-template-columns: 1fr; }
       .ea-refl-fig img { height: auto; }
@@ -197,22 +197,6 @@
 
     .pr-fnav.is-on { opacity: 1; transform: none; pointer-events: auto; }
 
-    .pr-fnav-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--pr-line);
-      background: var(--pr-head);
-      color: var(--bg);
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-    }
 
     .pr-fnav-btn svg { width: 15px; height: 15px; }
     .pr-fnav-btn:focus-visible,
@@ -269,7 +253,9 @@
       flex-wrap: wrap;
       gap: 10px 28px;
       margin-top: 22px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -313,9 +299,10 @@
       padding: 6px 12px;
       border: 1px solid var(--pr-line);
       border-radius: 999px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      font-weight: 400;
+      font-weight: var(--weight-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-head);
@@ -336,7 +323,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -358,7 +347,7 @@
       padding: 12px 0 0 14px;
       border-top: 1px solid var(--pr-line);
       font-size: var(--cs-body);
-      line-height: 1.45;
+      line-height: var(--cs-leading-body);
       color: var(--pr-head);
     }
 
@@ -408,9 +397,11 @@
 
     .ea-net-head {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;   /* the number and its title sit together in every panel */
       gap: 12px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -446,7 +437,9 @@
     .ea-net-cohort svg { display: block; flex: 1 1 0; min-height: 0; width: 100%; }
 
     .ea-net-cohort span {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -474,7 +467,9 @@
       flex-wrap: wrap;
       gap: 8px 14px;
       margin-top: 24px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -571,9 +566,11 @@
     }
 
     .ea-map-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -605,7 +602,7 @@
     .ea-map-nwt p {
       margin-top: 4px;
       font-size: var(--cs-body-s);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body-s);
       color: var(--text);
     }
 
@@ -695,7 +692,7 @@
       padding: 10px 12px;
       border: 1px solid var(--accent);
       font-size: var(--cs-body-s);
-      line-height: 1.45;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-head);
       text-wrap: pretty;
     }
@@ -710,7 +707,7 @@
     }
     .ea-map-out li {
       font-size: var(--cs-body-s);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body-s);
       color: var(--text);
       text-wrap: pretty;
     }
@@ -768,9 +765,12 @@
     .ea-rm-lead + .ea-rm-desc { margin-top: 12px; }
 
     .ea-rm-years {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-ref);
-      letter-spacing: var(--cs-tracking-index);
+      letter-spacing: var(--cs-tracking-label);
       color: var(--rm-orange-text);
     }
 
@@ -843,7 +843,9 @@
     .ea-rm-ov-art.is-missing img { display: none; }
     .ea-rm-ov-art.is-missing .ea-rm-ov-ph {
       display: block;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       color: var(--pr-dim);  /* faint is below readable contrast at label size */
@@ -863,7 +865,9 @@
     .ea-rm-ov-label { display: flex; flex-direction: column; gap: 8px; }
     .ea-rm-ov-hd { display: flex; align-items: baseline; gap: 10px; }
     .ea-rm-ov-sub {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -871,11 +875,15 @@
     }
     .ea-rm-ov-yr {
       margin-left: auto;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       color: var(--pr-dim);  /* faint is below readable contrast at label size */
     }
-    .ea-rm-ov-focus { font-size: var(--cs-body); line-height: 1.45; color: var(--text); }
+    .ea-rm-ov-focus { font-size: var(--cs-body); line-height: var(--cs-leading-body); color: var(--text); }
     .ea-rm-ov-focus b { font-weight: 600; }
     .ea-rm-ov-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 2px 0 0; }
     .ea-rm-ov-tags li {
@@ -886,7 +894,7 @@
       border-radius: 999px;
       color: var(--pr-dim);
     }
-    .ea-rm-ov-note { font-size: 14px; line-height: 1.5; color: var(--pr-dim); }
+    .ea-rm-ov-note { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--pr-dim); }
 
     .ea-rm-name {
       font-size: var(--cs-card-title);
@@ -898,7 +906,7 @@
     .ea-rm-ov-label .ea-rm-focus {
       margin-top: 2px;
       font-size: var(--cs-body);
-      line-height: 1.45;
+      line-height: var(--cs-leading-body);
       color: var(--pr-dim);
     }
 
@@ -955,9 +963,12 @@
       left: var(--x);
       padding-top: 9px;
       transform: translateX(-50%);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: var(--cs-tracking-index);
+      letter-spacing: var(--cs-tracking-label);
       color: var(--pr-dim);
     }
     .ea-rm-tick::before {
@@ -981,7 +992,9 @@
       gap: 8px 20px;
       padding: 14px 16px 0;
       border-top: 1px solid var(--pr-line);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -1004,7 +1017,9 @@
 
     .ea-rm-lab {
       padding: 14px 16px 14px 0;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       line-height: 1.6;
       letter-spacing: var(--cs-tracking-label);
@@ -1072,7 +1087,7 @@
     .ea-rm-core .ea-rm-focus {
       max-width: 26ch;
       font-size: var(--cs-body);
-      line-height: 1.45;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
     .ea-rm-num {
@@ -1103,7 +1118,7 @@
       position: relative;
       padding-left: 14px;
       font-size: var(--cs-body-s);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body-s);
       color: var(--text);
     }
     .ea-rm-list li::before {
@@ -1141,7 +1156,7 @@
     .ea-rm-grps { display: flex; flex-direction: column; gap: 10px; }
     .ea-rm-grp {
       font-size: var(--cs-body-s);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body-s);
     }
     .ea-rm-grp p:first-child { color: var(--pr-dim); }
     .ea-rm-grp p + p { margin-top: 2px; color: var(--text); }
@@ -1161,9 +1176,10 @@
     .ea-rm-card .ea-rm-core { margin-top: 14px; }
     .ea-rm-k {
       margin: 22px 0 10px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      font-weight: 400;
+      font-weight: var(--weight-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
@@ -1179,17 +1195,13 @@
     .ea-rm-pill {
       padding: 4px 10px 4px 12px;
       font-size: var(--cs-ref);
-      line-height: 1.4;
+      line-height: var(--cs-leading-body-s);
     }
     .ea-rm-pill small { font-size: inherit; color: var(--pr-dim); }
 
-    /* future vision 2040 */
-    /* a full-width rule closes the tactical roadmap before the 2040 vision,
-       the same as Practising Parity's .fv-sub-rule */
-    .ea-sub-rule { margin-block: clamp(40px, 5vw, 64px); margin-inline: calc(-1 * var(--pr-gut)); }
+    /* future vision 2040 (after the shared .pr-sub-rule) */
     .ea-rm-sublead--tac { margin-top: clamp(56px, 7vw, 96px); }
     .ea-rm-desc { margin-top: 12px; }
-    .ea-rm-h { margin-bottom: clamp(20px, 3vw, 32px); }  /* type: .pr-subhead */
     .ea-rm-vis-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 55%;
@@ -1714,13 +1726,12 @@
       <div class="ea-rm-cards" id="eaRmCards"></div>
       <p class="pr-cap ea-rm-cap">Partner logos are shown for the purposes of this speculative roadmap only and do not imply any involvement or endorsement.</p>
 
-      <hr class="pr-hr ea-sub-rule" />
+      <hr class="pr-hr pr-sub-rule" />
 
       <!-- Future vision 2040 -->
-      <div class="ea-rm-vis">
+      <div class="ea-rm-vis" data-sub="Vision 2040">
         <div class="ea-rm-vis-grid">
           <div class="ea-rm-vis-text">
-          <h3 class="pr-subhead ea-rm-h">The NWT in 2040</h3>
           <div class="pr-lead ea-rm-statement">
             <p>By 2040, the NWT empowers alumni to become <strong class="cs-key">vital connectors</strong> between citizens and the Ministry of Defence.</p>
             <p>Anchored in <strong class="cs-key">safety-region hubs</strong> and enhanced through <strong class="cs-key">holographic wearables</strong>, they orchestrate <strong class="cs-key">coordinated crisis responses</strong> with <strong class="cs-key">precision and trust</strong>.</p>
@@ -1759,7 +1770,6 @@
       </div>
 
       <div class="pr-col-r ea-refl-r">
-        <span class="pr-eyebrow">Our vision</span>
         <p class="pr-lead ea-refl-lead">By 2040, today's Gen Z will be the ones who need to step up in a crisis, so <strong class="cs-key">their values shaped the vision</strong>. People want to feel connected; the technology just helps them do it better.</p>
 
         <div class="ea-refl">

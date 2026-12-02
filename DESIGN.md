@@ -114,27 +114,29 @@ typography:
     fontFamily: "'Instrument Sans', system-ui, sans-serif"
     fontSize: "clamp(1rem, 1.417vw, 1.0625rem)"
     fontWeight: 400
-    lineHeight: 1.75
+    lineHeight: 1.6
   cs-body-s:
     fontFamily: "'Instrument Sans', system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.5
   cs-ref:
     fontFamily: "'Instrument Sans', system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.5
   cs-index:
-    fontFamily: "'IBM Plex Mono', ui-monospace, monospace"
+    fontFamily: "'Instrument Sans', system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
-    letterSpacing: "0.08em"
+    letterSpacing: "0.1em"
+    fontFeature: "'tnum'"
   cs-label:
-    fontFamily: "'IBM Plex Mono', ui-monospace, monospace"
+    fontFamily: "'Instrument Sans', system-ui, sans-serif"
     fontSize: "0.6875rem"
-    fontWeight: 400
-    letterSpacing: "0.12em"
+    fontWeight: 600
+    letterSpacing: "0.1em"
+    fontFeature: "'tnum'"
 rounded:
   none: "0"
   s: "4px"
@@ -200,11 +202,11 @@ components:
 
 The site is a LEGO mosaic seen from straight above. Studs are drawn as flat outline circles, bricks as coloured strokes, and the hero portrait as a grid of flat tonal tiles. No faces of bricks are shown, and nothing is lit like a toy photograph. The material comes from the warm paper ground, the hairline rules and the square stud grid, never from bevels, gloss or perspective. The playfulness lives in a few places (the loader, the hero mosaic, the brick strokes on the Work shelf). Everything people read is quiet and editorial, so the case studies read as serious work.
 
-The palette is warm paper and ink in light mode, night and bone in dark mode, and one pink accent. Type does the hierarchy. Condensed Instrument Sans carries the headings, regular Instrument Sans with pink 600 phrases carries the leads, Fraunces italic is reserved for other people's voices, and IBM Plex Mono is used only for short labels.
+The palette is warm paper and ink in light mode, night and bone in dark mode, and one pink accent. Type does the hierarchy. Condensed Instrument Sans carries the headings, regular Instrument Sans with pink 600 phrases carries the leads, Fraunces italic is reserved for other people's voices, and short labels are uppercase Instrument Sans 600.
 
 All values live in `tokens/` (`colors.css`, `typography.css`, `spacing.css`, `motion.css`, `effects.css`, `base.css`), loaded through `styles.css`. Case studies add `case-study.css` and `case-study.js`.
 
-**The code and this file are the source of truth.** The "Ayan Portfolio Type & Colour" design-system artifact in Claude Design is out of date. It still says case-study titles are pink (they are in the text colour) and that captions are mono `cs-label` (they are Instrument Sans at 13px, dimmed). Where it disagrees with the code or this file, ignore it.
+**The code and this file are the source of truth.** The "Ayan Portfolio Type & Colour" design-system artifact in Claude Design is out of date. It still says case-study titles are pink (they are in the text colour) and that captions and labels are mono (there is no mono on the site: captions are Instrument Sans at 13px, dimmed, and labels are uppercase Instrument Sans 600). Where it disagrees with the code or this file, ignore it.
 
 **Key Characteristics:**
 - Flat LEGO: outline studs, brick-coloured strokes, tonal mosaic tiles. No 3D bricks, isometric shading or toy-photo lighting in UI chrome.
@@ -243,12 +245,13 @@ Warm, low-chroma neutrals carry almost everything. One saturated pink does the p
 
 **Display / Body Font:** Instrument Sans (variable width 75–100, weight 400–700), with `system-ui` as fallback.
 **Voice Font:** Fraunces, italic 400 only (optical size 9–144), with Georgia as fallback.
-**Label Font:** IBM Plex Mono (400, 500), with `ui-monospace` as fallback.
 **Name Font:** Big Shoulders Display 900. It is used for the hero name only, and it is the one deliberate deviation.
 
-All four come from Google Fonts through one `<link rel="stylesheet">` in each page's `<head>` (no `@import` chain, so they load in parallel with `styles.css`). The URL and the loaded axes are recorded in `tokens/fonts.css`; change the link on every page at once. Only loaded weights may be used: Instrument Sans 400–700 (no 300), Fraunces italic 400, Plex Mono 400 and 500. The embedded Practising Parity chat mockup uses `system-ui` as that product's own UI font.
+**Three families, no mono.** Big Shoulders Display for the name only, Instrument Sans for everything Ayan says (titles, leads, body, captions, labels and numbers), Fraunces italic for other people's voices. IBM Plex Mono was removed in December 2026; labels and indices moved to Instrument Sans.
 
-**Character:** one sans family does almost all the work and changes register through width and weight: condensed 700 (80% width, `--stretch-condensed`) for display titles, 700 at regular width for subheads, 400 for leads with pink 600 phrases, 400 for body. Fraunces italic is used only when someone other than Ayan is speaking. Mono is for short labels.
+All three come from Google Fonts through one `<link rel="stylesheet">` in each page's `<head>` (no `@import` chain, so they load in parallel with `styles.css`). The URL and the loaded axes are recorded in `tokens/fonts.css`; change the link on every page at once. Only loaded weights may be used: Instrument Sans 400–700 (no 300), Fraunces italic 400. The embedded Practising Parity chat mockup uses `system-ui` as that product's own UI font, and the Battery Planner mockup keeps a monospace look through its own system stack (`--bp-mono`), not a webfont.
+
+**Character:** one sans family does almost all the work and changes register through width and weight: condensed 700 (80% width, `--stretch-condensed`) for display titles, 700 at regular width for subheads, 400 for leads with pink 600 phrases, 400 for body. Fraunces italic is used only when someone other than Ayan is speaking. Labels are the same sans at 600, uppercase and tracked.
 
 *Decision (typography critique, December 2026): Instrument Sans is kept. The lead is set at 400, the weight that actually renders; there is no 300.*
 
@@ -257,13 +260,14 @@ All four come from Google Fonts through one `<link rel="stylesheet">` in each pa
 - **Statement** (700, 44 → 28px, 1.1): a pull statement closing an argument. At most one per section.
 - **Section** (700, condensed, uppercase, 32 → 22px): the sticky section band title.
 - **Stat** (700, 28 → 22px): a headline number or range, with units.
-- **Lead** (`.pr-lead`: 400, emphasis 600 in pink, **24 → 21px**, 1.35, −0.015em): the opening paragraph of a section, about 36ch wide.
+- **Lead** (`.pr-lead`: 400, emphasis 600 in pink, **24 → 21px**, 1.3, −0.015em): the opening paragraph of a section, about 36ch wide.
 - **Subhead** (`.pr-subhead`: 700, **regular width**, 24 → 21px, 1.25) and **Quote** (`.pr-quote`: Fraunces italic 400, 24 → 20px, 1.3): the subhead is never smaller than the lead at any width; the three are told apart by weight and family. `.pr-rnd-t` and `.pr-next-v` share the subhead rule. Never put two of them side by side.
 - **Intro** (400, 20 → 17px): the hero subtitle. **Card title** (700, 18 → 16px).
-- **Body** (400, **17 → 16px**, 1.75, measure about 36rem). **Small body** (400, 15px, 1.6): card descriptions, lists, table cells, quote translations.
-- **Reference** (Instrument Sans 400, 13px, 1.6, `--text-muted`): captions, sources, references, credits and links. They are sentences, so they are set in sans, small and dimmed.
-- **Index** (Mono 600, 12px, pink): step, round and year numbers. *600 isn't loaded, so it renders as a faked bold; the mono and labels batch moves it to 500.*
-- **Label** (Mono 400, 11px, uppercase, 0.12em): eyebrows, meta keys and tags of five words or fewer. 11px is the floor everywhere, inside SVG diagrams too.
+- **Body** (`.pr-p`: 400, **17 → 16px**, 1.6, `max-width: var(--pr-measure)` (36rem) in the shared layer). **Small body** (400, 15px, 1.5): card descriptions, lists, table cells, quote translations.
+- **Reference** (Instrument Sans 400, 13px, 1.5, `--text-muted`): captions, sources, references, credits and links. They are sentences, so they are set in sans, small and dimmed.
+- **Label** (Instrument Sans 600, 11px, uppercase, `--cs-tracking-label` 0.1em, tabular figures): eyebrows, meta keys, legends, chips, tags, years and the shelf's "Project themes": anything that heads a figure, card row or list (see the Sentence/Label Rule). One style everywhere, set through `--font-label`, `--weight-label` and `--cs-tracking-label`. 11px is the floor everywhere, inside SVG diagrams too.
+- **Index** (the label style at 12px, pink, tabular figures): step, round and card numbers, so digits line up in a column.
+- **Line height, one per role** (`--cs-leading-*`): body 1.6, small body and captions 1.5, lead and quote 1.3, subhead 1.25, display 1.1, title 0.95. A raw value is kept only for a one-line chip or badge on a fixed height (line-height 1–1.35).
 
 ### Hierarchy (landing and work pages: `--type-*`)
 - **Hero name** (Big Shoulders Display 900, 236px; 150px on phones; 120px on short tablet screens). It has a pink copy offset by 7px and sits on a cube that cycles Ayan / Designer / Strategist / Innovator.
@@ -271,7 +275,7 @@ All four come from Google Fonts through one `<link rel="stylesheet">` in each pa
 - **Spine number / spine title**: derived from the spine width (76% and 16.5% of `--spine-w`), checked to fit every spine at 80% width with at least 2px to spare at 1280px.
 - **Landing lead** (400, 26px, stepping down to 22 / 20 / 18, −0.015em): the hero body, About copy and contact rows. The pink phrase is `<span class="ds-phrase">` (600, `--accent-text`), the same values as `<strong>` in a case-study lead. The About section uses its original layout widths: a 560px portrait column between two equal copy columns. The copy is 26px from 1440px up and `--type-lead-s` (22px) from 1101 to 1439px; the portrait is scaled so the whole figure fits its column, never cropped.
 - **Note** (Fraunces italic, 22px): the aside beside the section label.
-- **Body L** 17px, **Body** 15px, **Button** 14px/600, **Caption** 11px mono uppercase.
+- **Body L** 17px, **Body** 15px, **Button** 14px/600, **Label** 11px (`--type-caption`) in the shared label style. The footer line is a sentence, so it is a 13px caption.
 
 ### Named Rules
 **The Other Voices Rule.** Serif italic means someone else is speaking: participant quotes (`.pr-quote`), the landing note and the loader's greeting. It is never used for headings, research questions or emphasis.
@@ -280,9 +284,9 @@ All four come from Google Fonts through one `<link rel="stylesheet">` in each pa
 
 **The Scale-Only Rule.** Every `font-size` is a token (`--cs-*` on case studies, `--type-*` elsewhere). Don't add a size; use the nearest role. `scripts/check-design.js` enforces this, and a genuine exception carries a `ds-ignore: <reason>` comment.
 
-**The Sentence/Label Rule.** A sentence (caption, source, credit, link) is Instrument Sans at 13px and dimmed. Mono is only for short uppercase labels; a label that takes the caption slot adds `.pr-cap--label`.
+**The Sentence/Label Rule.** A label heads something: a short line above a figure group, a card row, a list or a column is a label (`.pr-eyebrow`: uppercase Instrument Sans 600) whatever its length, e.g. "↓ Zoom: Year 1 · The pilot · 6 months" or "Design challenges when building a keyboard layout". A caption describes something: a sentence that explains an image or figure, its source, credit or link, is Instrument Sans at 13px, sentence case and dimmed (`.pr-cap`). The legal references on Practising Parity are caption type inside their chip outline, and never break inside the chip. A label that takes the caption slot adds `.pr-cap--label`.
 
-**The Faint-Is-Not-Text Rule.** `--text-faint` (about 3:1 on paper, 3.8:1 on night) is never the colour of text a reader needs: legends, cohort labels, placeholders' file names, years and every other label use `--text-muted` (`--pr-dim`). Faint stays for hairlines, borders, fills and purely decorative marks. `scripts/check-design.js` fails any rule that colours label-size or mono text with `--text-faint` / `--pr-faint`.
+**The Faint-Is-Not-Text Rule.** `--text-faint` (about 3:1 on paper, 3.8:1 on night) is never the colour of text a reader needs: legends, cohort labels, placeholders' file names, years and every other label use `--text-muted` (`--pr-dim`). Faint stays for hairlines, borders, fills and purely decorative marks. `scripts/check-design.js` fails any rule that colours label-size text or the label font with `--text-faint` / `--pr-faint`.
 
 ## Layout
 
@@ -320,7 +324,7 @@ Decorative shadows are not allowed. The scrolled header shadow and the hover sha
 
 ### Work shelf (landing page, 1280px and up)
 The signature component: a row of five book-like **brick spines**, driven by scroll, with exactly one open at a time.
-- **Closed spine:** `--spine-w` wide (`clamp(96px, 8.5vw, 132px)`) on `--surface`, with a 2px stroke in that project's brick colour. The colours run green, white, orange, yellow, pink for projects 01–05. Inside: a **large condensed number (01–05)** filling the spine, the title one word per line, the year in mono, and a **neutral stud band** at the foot in the site's stud colour, never in the brick colour.
+- **Closed spine:** `--spine-w` wide (`clamp(96px, 8.5vw, 132px)`) on `--surface`, with a 2px stroke in that project's brick colour. The colours run green, white, orange, yellow, pink for projects 01–05. Inside: a **large condensed number (01–05)** filling the spine, the title one word per line, the year in the label style, and a **neutral stud band** at the foot in the site's stud colour, never in the brick colour.
 - **Open card:** the spine widens (flex-grow, 0.5s, `--ease-scene`) into the full project card: a large title, a one-liner, theme chips, a "View project →" text link, the stud band, and the cover image bleeding to the stroke on the right. The body fades in about 40% of the way through the widening and fades out fast when the card closes.
 - **"All projects" spine:** the same spine model, with a 1px `--border` stroke instead of a brick colour and an arrow in place of the number. It links to `work.html` and slides in at the end of the row when project 05 opens.
 - **Missing cover:** a striped placeholder labelled "Image coming soon".
@@ -356,6 +360,12 @@ Everything else is shared and fixed:
 
 A page may place a quote (grid row, padding, vertical centring) but never re-set its type.
 
+### Subsection breadcrumb (site-wide default)
+Every case study's sticky band title can read **SECTION / SUBSECTION** on one line: the section part unchanged, a faint 400 slash, and the subsection part at the same size, condensed width and uppercase, weight 500 in `--text-muted`. It crossfades (150ms, none under reduced motion), is hidden below 600px and is `aria-hidden`. A page with no named subsections (Crafting Conviviality, Sales Innovation) looks exactly as before.
+- **The rule:** a section's opening content, everything before its first separator, never shows a breadcrumb. Only a named subsection (`data-sub="Name"`) that comes after a separator does, and it takes over when that separator reaches the bottom of the band. A section with no separator never shows one, and a `data-sub` in an opening is ignored.
+- **The one separator:** `hr.pr-hr.pr-sub-rule` in `case-study.css`, a full-width line out through the body's gutters. Powering Resilience's `.pr-sec--top` blocks (a top border on a part of a section) also count, with the block's top edge as the trigger. No page keeps its own separator class.
+- **Names come from the eyebrow they replace.** A subsection with a breadcrumb name loses that eyebrow; an opening eyebrow above a lead is removed without a name. Eyebrows that label a figure, list or data stay.
+
 ### Case-study building blocks (`case-study.css`)
 The header, sticky section bands, the two-column split, leads, steps and rounds, photo rows, comparison cards, outcome cards, the closing section (`.pr-sec--close`), next/previous project links, and the lightbox. Pages style only their own media and diagrams. They never re-set the shared layout, spacing or card sizes.
 
@@ -363,7 +373,7 @@ The header, sticky section bands, the two-column split, leads, steps and rounds,
 14px, weight 600, with a 1.5px pink underline and pink on hover. The arrow nudges right by 4–8px on hover.
 
 ### Chips / tags
-Mono 11px uppercase, muted, with a 1px hairline border, 4px corners and 4px × 8px padding. In inline tag lists they are separated by a pink `·`.
+The label style (Instrument Sans 600, 11px, uppercase, 0.1em), muted, with a 1px hairline border, 4px corners and 4px × 8px padding. In inline tag lists they are separated by a pink `·`.
 
 ### Navigation
 Muted 15px links in pill hit-areas. On hover the link turns to the text colour on a `--border` tint. The theme toggle is a 38px circular icon button. On phones the header drops the logo.
@@ -376,7 +386,7 @@ Muted 15px links in pill hit-areas. On hover the link turns to the text colour o
 - **Do** set lead text with `.pr-lead` (`cs-lead`, 24px desktop, weight 400), with two or three bold phrases in pink at 600.
 - **Do** set every participant quote with `.pr-quote` (original, then translation), changing only its size with `--feature`.
 - **Do** set subheads with `.pr-subhead` (700, regular width), so they never read as a lead.
-- **Do** set captions, sources, references and links in Instrument Sans at 13px, dimmed. Keep mono for short uppercase labels.
+- **Do** set captions, sources, references and links in Instrument Sans at 13px, dimmed. Set short labels in the one label style; never add a second label face or tracking.
 - **Do** keep bricks and studs flat: outline studs, brick strokes, tonal mosaic tiles.
 - **Do** blur every face in case-study photos before they go on the site, including adults and team members.
 
@@ -388,7 +398,8 @@ Muted 15px links in pill hit-areas. On hover the link turns to the text colour o
 - **Don't** use pink for data, background blocks or decoration. Don't introduce a second accent.
 - **Don't** use AI-generated realistic images as case-study heroes.
 - **Don't** colour text a reader needs with `--text-faint`. Use `--text-muted`.
-- **Don't** ask for a font weight that isn't loaded (Instrument Sans 300, Plex Mono 600); the browser fakes or ignores it.
+- **Don't** ask for a font weight that isn't loaded (Instrument Sans 300, any Fraunces upright); the browser fakes or ignores it.
+- **Don't** bring back a monospace face for labels or numbers. Tabular figures in Instrument Sans line numbers up.
 - **Don't** go below 11px anywhere, including SVG diagram labels (scale them with `--svg-k`).
 - **Don't** add a max-width or centring to a section, or narrow a figure inside its column.
 - **Don't** decide the Work card cover images by rule. That choice is still open.
@@ -399,7 +410,7 @@ These are deliberate. Slop and pattern checks should not flag them.
 
 - **Numbered project spines (01–05).** The large condensed numbers on the Work shelf spines are the shelf's identity, like the volume numbers on book spines. They are not decorative numbering.
 - **Hero name cube: PROTECTED. DO NOT TOUCH.** The hero name rotates on a 3D cube (Ayan / Designer / Strategist / Innovator; `rotateX`, `preserve-3d` in `index.html`). It is a deliberate exception to "flat, not 3D". No command, audit, polish or redesign may change its markup, CSS, JS, font, size, motion or words unless Ayan explicitly asks for that specific change.
-- **Big Shoulders Display** for the hero name only, with its pink offset copy. It is a fourth font family used in exactly one place, and it is part of the protected cube.
+- **Big Shoulders Display** for the hero name only, with its pink offset copy. It is the third font family, used in exactly one place, and it is part of the protected cube.
 - **Embedded product mockups** (the Battery Planner, the chat assistant, the Indic Keyboard screens) keep their product's own type and colour, with an 11px floor. `check-design.js` skips them.
 - **Indic Keyboard type hierarchy:** the detector's `flat-type-hierarchy` rule is ignored for `projects/indic-keyboard.html` (already in `.impeccable/config.json`).
 

@@ -79,6 +79,77 @@
   update();
 })();
 
+/* Subsection breadcrumb, on every case study: each subsection is marked
+   with data-sub="Name". A section's opening content (all that comes before
+   its first separator: an hr.pr-sub-rule, or the top edge of a .pr-sec--top
+   block) never shows a breadcrumb, and a name there is ignored. A named subsection after a
+   separator line makes the band read SECTION / SUBSECTION once that line
+   reaches the band's bottom edge. An IntersectionObserver watches the strip
+   from the top of the viewport to that edge, on the separators and the
+   subsections, so a jump (a link, a fast scroll) is caught too. */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.pr-sec').forEach((sec) => {
+    const band = sec.querySelector(':scope > .pr-band');
+    const title = band && band.querySelector('.pr-band-title');
+    if (!title) return;
+    const rules = Array.from(sec.querySelectorAll('hr.pr-sub-rule, .pr-sec--top'));
+    // each named subsection after a separator line, with that line as its trigger
+    const subs = [], triggers = [];
+    sec.querySelectorAll('[data-sub]').forEach((s) => {
+      // a separator before it, or the .pr-sec--top block that is itself the subsection
+      const before = rules.filter((r) => r === s || (r.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING));
+      if (!before.length) return;   // part of the opening content
+      subs.push(s);
+      triggers.push(before[before.length - 1]);
+    });
+    if (!subs.length) return;
+
+    const crumb = document.createElement('span');
+    crumb.className = 'pr-crumb is-empty';
+    crumb.setAttribute('aria-hidden', 'true');
+    const sep = document.createElement('span');
+    sep.className = 'pr-crumb-sep';
+    sep.textContent = '/';
+    const sub = document.createElement('span');
+    sub.className = 'pr-crumb-sub';
+    crumb.append(sep, sub);
+    title.after(crumb);
+
+    let cur = null, timer = 0;
+    const show = (label) => {
+      if (label === cur) return;
+      const was = cur;
+      cur = label;
+      clearTimeout(timer);
+      if (!label) { crumb.classList.add('is-empty'); return; }
+      if (!was || still) { sub.textContent = label; crumb.classList.remove('is-empty'); sub.classList.remove('is-swapping'); return; }
+      sub.classList.add('is-swapping');
+      timer = setTimeout(() => { sub.textContent = label; sub.classList.remove('is-swapping'); }, 150);
+    };
+    const pick = () => {
+      const line = band.getBoundingClientRect().bottom + 1;
+      let i = -1;
+      triggers.forEach((t, j) => { if (t.getBoundingClientRect().top <= line) i = j; });
+      show(i < 0 ? '' : subs[i].dataset.sub);
+    };
+
+    let io = null;
+    const watch = () => {
+      if (io) io.disconnect();
+      const line = (parseFloat(getComputedStyle(band).top) || 0) + band.offsetHeight;
+      io = new IntersectionObserver(pick, {
+        rootMargin: `0px 0px -${Math.max(0, window.innerHeight - line - 1)}px 0px`,
+      });
+      new Set([...triggers, ...subs]).forEach((t) => io.observe(t));
+    };
+    watch();
+    pick();
+    window.addEventListener('resize', () => { watch(); pick(); });
+  });
+})();
+
 /* Photo rows: turn each "Nfr" in --cols into minmax(0, Nfr), so a
    wide image can't push its column past its share and every photo in
    the row ends up exactly the same height. */

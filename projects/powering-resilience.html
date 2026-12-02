@@ -9,7 +9,7 @@
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -144,13 +144,15 @@
     .pr-mode[aria-checked="true"]  .pr-mode-ico--night { color: var(--bg); }
 
     .pr-mode-cap {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       position: absolute;
       left: 16px;
       bottom: 58px;
       z-index: 3;
       font-size: var(--cs-label);
-      letter-spacing: 0.1em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -274,7 +276,7 @@
 
     .pr-cat-d {
       font-size: var(--cs-body-s);
-      line-height: 1.6;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
     }
 
@@ -300,7 +302,7 @@
 
     .pr-key-d {
       font-size: var(--cs-body-s);
-      line-height: 1.65;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
     }
 
@@ -311,7 +313,7 @@
 
     .pr-proc-note {
       font-size: var(--cs-body-s);
-      line-height: 1.7;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
     }
 
@@ -337,16 +339,6 @@
     /* timeline look: a dot, the number, then a rule running to the next step */
     .pr-steps .pr-step { border: 0; padding-block: 14px 26px; }
 
-    .pr-steps .pr-step-num {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-right: -16px;
-      font-family: var(--font-mono);
-      font-size: var(--cs-index);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
 
     .pr-steps .pr-step-num::before {
       content: "";
@@ -364,13 +356,6 @@
       background: var(--pr-line);
     }
 
-    .pr-step-num {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: var(--cs-index);
-      letter-spacing: var(--cs-tracking-index);
-      color: var(--accent-text);
-    }
 
     .pr-step-t {
       font-family: var(--font-h);
@@ -397,7 +382,7 @@
 
     .pr-step-c {
       font-size: var(--cs-body);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body);
       color: var(--pr-dim);
     }
 
@@ -534,7 +519,7 @@
 
     .pr-duo-p {
       font-size: var(--cs-body);
-      line-height: 1.75;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -614,7 +599,7 @@
 
     .pr-op-p {
       font-size: var(--cs-body);
-      line-height: 1.65;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -852,7 +837,7 @@
 
     .pr-acard-d {
       font-size: var(--cs-body-s);
-      line-height: 1.45;
+      line-height: var(--cs-leading-body-s);
       opacity: 0.82;
     }
 
@@ -904,7 +889,7 @@
     .pr-cmp-feat .pr-feat     { gap: 10px; }
     .pr-cmp-feat .pr-feat-ico { width: clamp(28px, 2.4vw, 34px); height: clamp(28px, 2.4vw, 34px); }
     .pr-cmp-feat .pr-feat-t   { font-size: var(--cs-body); }
-    .pr-cmp-feat .pr-feat-d   { font-size: var(--cs-body-s); line-height: 1.45; }
+    .pr-cmp-feat .pr-feat-d   { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); }
 
     /* what the scene means socially, under its benefits */
     .pr-social {
@@ -916,9 +901,11 @@
     }
 
     .pr-social-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--f-dim);
     }
@@ -928,7 +915,7 @@
 
     .pr-social-p {
       font-size: var(--cs-body-s);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body-s);
       color: var(--f-ink);
       text-wrap: pretty;
     }
@@ -975,9 +962,11 @@
 
     .pr-feat-k {
       display: block;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--f-dim);
     }
@@ -994,7 +983,7 @@
 
     .pr-feat-d {
       font-size: var(--cs-body-s);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body-s);
       color: var(--f-dim);
     }
 
@@ -1101,9 +1090,11 @@
     .dm-head { fill: none; stroke: var(--pr-dim); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
 
     .dm-text {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: calc(var(--cs-label) * max(1, var(--svg-k, 1)));
-      letter-spacing: 0.04em;
+      letter-spacing: var(--cs-tracking-label);
       fill: var(--pr-dim);
     }
 
@@ -1116,9 +1107,11 @@
     }
 
     .pr-unit-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -1319,9 +1312,11 @@
     .pr-map-who { display: flex; flex-direction: column; gap: 3px; }
 
     .pr-map-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       color: var(--pr-dim);
     }
@@ -1359,9 +1354,12 @@
       gap: 6px;
       padding: 3px 8px;
       border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: 0.04em;
+      letter-spacing: var(--cs-tracking-label);
       color: var(--pr-head);
     }
 
@@ -1377,7 +1375,7 @@
 
     .pr-map-l li {
       font-size: var(--cs-body-s);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body-s);
       color: var(--text);
       text-wrap: pretty;
     }
@@ -1435,6 +1433,7 @@
 
     /* ── the planner app (its own light UI, like a real app on the device) ── */
     .bp {
+      --bp-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* the planner's own UI font, now the site has no webfont mono */
       --bp-ink: #1F2024;
       --bp-dim: #6B675F;
       --bp-line: #E6E1D6;
@@ -1521,7 +1520,7 @@
     .bp-batt-r { display: flex; flex-direction: column; justify-content: center; gap: 0.9em; padding-left: 1.2em; border-left: 1px solid var(--bp-line); }
 
     .bp-tag {
-      font-family: var(--font-mono);
+      font-family: var(--bp-mono);
       font-size: max(var(--cs-label), 0.78em);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -1557,13 +1556,13 @@
       padding: 0.25em 0.6em;
       border-radius: 0.4em;
       background: rgba(255, 255, 255, 0.92);
-      font-family: var(--font-mono);
+      font-family: var(--bp-mono);
       font-size: max(var(--cs-label), 1em);
       font-weight: 700;
       transform: translate(-50%, -50%);
     }
 
-    .bp-dims { font-family: var(--font-mono); font-size: max(var(--cs-label), 0.82em); color: var(--bp-dim); text-align: center; }
+    .bp-dims { font-family: var(--bp-mono); font-size: max(var(--cs-label), 0.82em); color: var(--bp-dim); text-align: center; }
 
     .bp-dot { width: 0.7em; height: 0.7em; border-radius: 0.15em; }
     .bp-dot--left { background: var(--bp-green); }
@@ -1665,7 +1664,7 @@
     .bp-stepper output small { font-weight: 400; color: var(--bp-dim); }
 
     .bp-hrs { display: flex; justify-content: space-between; font-size: max(var(--cs-label), 0.82em); color: var(--bp-dim); }
-    .bp-hrs b { font-family: var(--font-mono); color: var(--bp-ink); }
+    .bp-hrs b { font-family: var(--bp-mono); color: var(--bp-ink); }
 
     .bp-range { width: 100%; margin: 0; accent-color: var(--bp-ink); }
 
@@ -1896,7 +1895,7 @@
 
     .pr-plan-l li {
       font-size: var(--cs-body-s);
-      line-height: 1.55;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
       text-wrap: pretty;
     }
@@ -1975,22 +1974,6 @@
 
     .pr-fnav.is-on { opacity: 1; transform: none; pointer-events: auto; }
 
-    .pr-fnav-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--pr-line);
-      background: var(--pr-head);
-      color: var(--bg);
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-    }
 
     .pr-fnav-btn svg { width: 15px; height: 15px; }
     .pr-fnav-btn:focus-visible,
@@ -2444,7 +2427,6 @@
 
         <div class="pr-col-r">
           <div class="pr-ctx-r">
-            <span class="pr-eyebrow">The waterfall effect</span>
             <p class="pr-lead">We mapped the effects of what a 72 hour blackout does to a neighbourhood: <strong>which systems fail</strong>, and <strong class="cs-key">how each failure sets off the next</strong>.</p>
             <p class="pr-p">A blackout is more than the lights going out. Almost everything in a neighbourhood relies or runs on electricity.</p>
             <p class="pr-p">These systems also lean on each other. When one fails, it drags the next one down with it. We traced that chain across Amsterdam and mapped where each failure leads.</p>
@@ -2666,9 +2648,8 @@
   <!-- ══════════════════════════════════════════════════════════
        05 · HOW A COMMUNITY BATTERY WORKS
        ══════════════════════════════════════════════════════════ -->
-  <div class="pr-sec--top" id="pr-05">  <!-- part of The Battery, so its band stays pinned -->
+  <div class="pr-sec--top" id="pr-05" data-sub="How a community battery works">  <!-- part of The Battery, so its band stays pinned -->
       <div class="pr-body">
-        <span class="pr-eyebrow pr-eyebrow--wide">How a community battery works</span>
 
         <div class="pr-how">
           <div class="pr-how-row pr-reveal">
@@ -2764,10 +2745,9 @@
   <!-- ══════════════════════════════════════════════════════════
        WHY NOT HOME BATTERIES
        ══════════════════════════════════════════════════════════ -->
-  <div class="pr-sec--top" id="pr-home">  <!-- part of The Battery, so its band stays pinned -->
+  <div class="pr-sec--top" id="pr-home" data-sub="Why not home batteries?">  <!-- part of The Battery, so its band stays pinned -->
     <div class="pr-body pr-split pr-split--hug">
       <div class="pr-col-l pr-stack pr-reveal">
-        <span class="pr-eyebrow pr-eyebrow--wide">Why not home batteries?</span>
         <p class="pr-lead">A home battery serves <b>one household</b>. A community battery serves <strong class="cs-key">the whole street</strong>.</p>
         <p class="pr-p">Sharing one system spreads the cost, opens it up to residents who can't install their own, and puts it to work for the whole grid.</p>
       </div>
@@ -2964,9 +2944,8 @@
   <!-- ══════════════════════════════════════════════════════════
        07 · ONE BATTERY, TWO LIVES
        ══════════════════════════════════════════════════════════ -->
-  <div class="pr-sec--top" id="pr-07">  <!-- part of A Tale of Two Contexts, so its band stays pinned -->
+  <div class="pr-sec--top" id="pr-07" data-sub="One battery, two lives">  <!-- part of A Tale of Two Contexts, so its band stays pinned -->
     <div class="pr-body">
-      <span class="pr-eyebrow pr-eyebrow--wide">One battery, two lives</span>
       <p class="pr-lead pr-lead--lg" style="margin: 14px 0 0;">The same battery is a <strong>community noticeboard on Tuesday</strong> and a <strong>lifeline on Thursday</strong>.</p>
 
       <div class="pr-cmp" id="livesCmp">
@@ -3546,10 +3525,9 @@
       </div>
     </div>
     <!-- the co-development tool: part of Stakeholder Dynamics, so its band stays pinned -->
-    <div class="pr-sec--top" id="pr-tool">
+    <div class="pr-sec--top" id="pr-tool" data-sub="The co-development tool">
       <div class="pr-body pr-split pr-tool">
         <div class="pr-col-l pr-stack pr-reveal">
-          <span class="pr-eyebrow">The co-development tool</span>
           <p class="pr-lead">To help communities and stakeholders plan how the battery is used, we built a tool for deciding <strong class="cs-key">which critical infrastructure gets power first</strong>.</p>
           <p class="pr-p">Every community has different needs. The tool lets them plan and simulate different power-use scenarios before a blackout happens.</p>
           <p class="pr-p">It also shows stakeholders, at a glance, how the battery is being used, so they can adapt as a situation unfolds.</p>
@@ -3713,7 +3691,6 @@
       </div>
 
       <div class="pr-col-r pr-stack">
-        <span class="pr-eyebrow pr-reveal">Our recommendation</span>
         <p class="pr-lead pr-reveal">Use community batteries to <strong class="cs-key">keep critical hubs running in blackouts</strong>, strengthen neighbourhood resilience, and ease Amsterdam's shift to <strong>affordable green energy</strong>.</p>
 
         <!-- three outcomes, rising in one after another -->

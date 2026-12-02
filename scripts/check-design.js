@@ -13,8 +13,8 @@
    3. No font-size set in an inline style="" attribute.
    4. No faint text at label size. A rule that colours its text with
       --text-faint or --pr-faint and also sets a label-size font
-      (--cs-label, --cs-index, --cs-ref, --type-caption) or the mono
-      family fails: faint is about 3:1 on paper, too low for text a reader
+      (--cs-label, --cs-index, --cs-ref, --type-caption) or the label
+      font (--font-label) fails: faint is about 3:1 on paper, too low for text a reader
       needs. Use --text-muted / --pr-dim. Faint is still fine for rules,
       borders and decorative marks (background, border, stroke).
 
@@ -107,7 +107,7 @@ for (const file of walk(ROOT)) {
       const r = rules.get(d.rule) || { faint: null, small: false };
       if (prop === 'color' && /var\(--(text|pr)-faint\)/.test(value)) r.faint = { where, value };
       if ((prop === 'font-size' && /var\(--(cs-label|cs-index|cs-ref|type-caption)\)/.test(value)) ||
-          (prop === 'font-family' && /var\(--font-mono\)/.test(value))) r.small = true;
+          (prop === 'font-family' && /var\(--font-label\)/.test(value))) r.small = true;
       rules.set(d.rule, r);
     }
     for (const r of rules.values()) {

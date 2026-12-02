@@ -155,6 +155,37 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+/* Subsection breadcrumb in the band: SECTION / SUBSECTION, on every case
+   study. A subsection is named with data-sub="Name"; case-study.js adds the
+   crumb after the title. A section's opening content never shows one; a
+   named subsection after a separator line (.pr-sub-rule, or the top edge of
+   a .pr-sec--top block) does. The subsection part matches the title's size,
+   width and case at 500 in the muted colour, behind a faint 400 slash.
+   Phones show the title only. Decorative: aria-hidden, the title stays as
+   it is. A band without a crumb is unchanged. */
+.pr-band:has(> .pr-crumb) { justify-content: flex-start; gap: 0; }
+.pr-crumb {
+  min-width: 0;
+  font-family: var(--font-h);
+  font-stretch: var(--stretch-condensed);
+  font-size: var(--cs-section);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+.pr-crumb-sep { padding: 0 0.3em; color: var(--text-faint); }
+.pr-crumb-sub { font-weight: var(--weight-medium); color: var(--text-muted); transition: opacity 0.15s ease; }
+.pr-crumb.is-empty,
+.pr-crumb-sub.is-swapping { opacity: 0; }
+.pr-crumb.is-empty { visibility: hidden; }
+.pr-band:has(> .pr-crumb) .pr-band-title { white-space: nowrap; }
+@media (max-width: 599px) { .pr-crumb { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pr-crumb, .pr-crumb-sub { transition: none; }
+}
 .pr-band-title {
   font-family: var(--font-h);
   font-stretch: var(--stretch-condensed);
@@ -188,16 +219,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 /* ── Shared type roles ───────────────────────────────────────── */
 .pr-eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   display: block;
   font-size: var(--cs-label);
-  letter-spacing: 0.16em;
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   color: var(--pr-dim);  /* faint fell below readable contrast at this size */
-}
-.pr-eyebrow--wide {
-  font-family: var(--font-h);
-  letter-spacing: 0.2em;
 }
 .pr-lead {
   font-family: var(--font-h);
@@ -292,17 +321,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   max-width: 36ch;
 }
 .pr-p {
+  max-width: var(--pr-measure);   /* every body paragraph keeps the reading measure */
   font-size: var(--cs-body);
-  line-height: 1.75;
+  line-height: var(--cs-leading-body);
   color: var(--text);
 }
 .pr-p--sub   { font-size: var(--cs-body-s);  color: var(--pr-dim); }
-.pr-p--quiet { font-size: var(--cs-body-s); line-height: 1.7; color: var(--pr-dim); }
+.pr-p--quiet { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--pr-dim); }
 .pr-hr {
   height: 1px;
   border: 0;
   background: var(--pr-rule);
 }
+/* the one subsection separator: a full-width line, out through the body's
+   gutters like the section bands. The breadcrumb switches on it. */
+.pr-sub-rule { margin-block: clamp(40px, 5vw, 64px); margin-inline: calc(-1 * var(--pr-gut)); }
 
 /* ── Image placeholders and zoom chip ────────────────────────── */
 .pr-ph {
@@ -318,10 +351,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: border-color 0.3s ease;
 }
 .pr-ph-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
   line-height: 1.6;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   color: var(--pr-dim);  /* faint is below readable contrast at this size */
   transition: opacity 0.3s ease;
@@ -438,11 +473,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--pr-dim);
 }
 .pr-meta-k {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   display: block;
   margin-bottom: 4px;
   font-size: var(--cs-label);
-  letter-spacing: 0.12em;
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   color: var(--pr-dim);
 }
@@ -450,7 +487,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-ref {
   font-family: var(--font-b);
   font-size: var(--cs-ref);
-  line-height: 1.6;
+  line-height: var(--cs-leading-body-s);
   color: var(--pr-dim);
 }
 /* a source line under a caption sits on its own line, set apart */
@@ -458,9 +495,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* any sentence (captions, sources, credits, links) is set in sans;
    mono is kept for short uppercase labels only */
 .pr-cap--label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
 }
 
@@ -539,7 +578,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pr-vs-d {
   font-size: var(--cs-body-s);
-  line-height: 1.55;
+  line-height: var(--cs-leading-body-s);
   color: var(--pr-dim);
   text-wrap: pretty;
 }
@@ -580,10 +619,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-pr-k {
   display: block;
   margin-bottom: 6px;
-  font-family: var(--font-mono);
-  font-weight: 600;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-label);
   font-size: var(--cs-index);
-  letter-spacing: var(--cs-tracking-index);
+  letter-spacing: var(--cs-tracking-label);
   color: var(--accent-text);
 }
 .pr-pr-t {
@@ -593,7 +634,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   line-height: 1.2;
   color: var(--pr-head);
 }
-.pr-pr p { font-size: var(--cs-body); line-height: 1.65; color: var(--text); text-wrap: pretty; }
+.pr-pr p { font-size: var(--cs-body); line-height: var(--cs-leading-body); color: var(--text); text-wrap: pretty; }
 @media (min-width: 1024px) {
   .pr-pr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -614,7 +655,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   flex-direction: column;
   gap: 10px;
   font-size: var(--cs-body);
-  line-height: 1.65;
+  line-height: var(--cs-leading-body);
   color: var(--text);
 }
 .pr-bullets li { padding-left: 0.25em; text-wrap: pretty; }
@@ -648,10 +689,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   align-items: center;
   gap: 8px;
   margin-bottom: 14px;
-  font-family: var(--font-mono);
-  font-weight: 600;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-label);
   font-size: var(--cs-index);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--cs-tracking-label);
   color: var(--accent-text);
 }
 .pr-act-k::before {
@@ -689,7 +732,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-act-label {
   display: block;
   margin-bottom: 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
   letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
@@ -699,7 +744,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-act-p + .pr-act-label { margin-top: 14px; }
 .pr-act-p {
   font-size: var(--cs-body);
-  line-height: 1.6;
+  line-height: var(--cs-leading-body);
   color: var(--text);
   text-wrap: pretty;
 }
@@ -715,7 +760,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   flex-direction: column;
   gap: 6px;
   font-size: var(--cs-body);
-  line-height: 1.55;
+  line-height: var(--cs-leading-body);
   color: var(--text);
 }
 .pr-act-list li { padding-left: 0.2em; text-wrap: pretty; }
@@ -790,10 +835,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   white-space: nowrap;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.16em;
+  font-weight: var(--weight-label);
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   color: var(--accent-text);
 }
@@ -826,10 +872,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-rnd-id   { display: flex; flex-direction: column; gap: 14px; }
 .pr-rnd-ks   { display: flex; align-items: center; gap: 12px; }
 .pr-rnd-k {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-caption);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   color: var(--accent-text);
 }
@@ -837,7 +884,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-rnd-intro {
   max-width: var(--pr-measure);
   font-size: var(--cs-body);
-  line-height: 1.75;   /* same as .pr-p */
+  line-height: var(--cs-leading-body);   /* same as .pr-p */
   color: var(--text);
   text-wrap: pretty;
 }
@@ -865,7 +912,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pr-rnd-list li {
   font-size: var(--cs-body);
-  line-height: 1.55;
+  line-height: var(--cs-leading-body);
   color: var(--text);
 }
 .pr-rnd-list li::marker { color: var(--accent); }
@@ -976,7 +1023,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 /* an optional short reflection under the outcome cards */
 .pr-sec--close .pr-col-r > .pr-lookback { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-.pr-lookback .pr-p { font-size: var(--cs-body-s); line-height: 1.6; color: var(--text); }
+.pr-lookback .pr-p { font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); color: var(--text); }
 .pr-lookback .pr-p strong { font-weight: 600; color: var(--pr-head); }
 /* the collaboration credit: underlined link, as on every closing band */
 .pr-sec--close .pr-cap a {
@@ -1016,9 +1063,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--pr-line);
   background: var(--pr-head);
   color: var(--bg);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
-  letter-spacing: 0.12em;
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
@@ -1099,7 +1148,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-sec--close .pr-col-r article > div:first-child > span:first-child { width: 36px; height: 36px; }
 .pr-sec--close .pr-col-r article > div:first-child > span:first-child svg { width: 17px; height: 17px; }
 .pr-sec--close .pr-col-r article h3 { margin: 0; font-size: var(--cs-card-title); line-height: 1.2; }
-.pr-sec--close .pr-col-r article > p { margin: 0; font-size: var(--cs-body-s); line-height: 1.6; }
+.pr-sec--close .pr-col-r article > p { margin: 0; font-size: var(--cs-body-s); line-height: var(--cs-leading-body-s); }
 
 @media (min-width: 901px) {
   .pr-sec--close > .pr-body > .pr-split {
@@ -1139,9 +1188,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .pr-next-k {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   color: var(--pr-dim);
 }
@@ -1230,7 +1281,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: var(--cs-ref);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  line-height: 1.7;
+  line-height: var(--cs-leading-body-s);
   text-align: center;
   color: color-mix(in srgb, var(--bone-100) 50%, transparent);  /* on the dark scrim in both themes */
 }
@@ -1279,10 +1330,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* timeline look: a dot, the number, then a rule running to the next step */
 .pr-steps .pr-step { border: 0; padding-block: 14px 26px; }
 .pr-step-num {
-  font-family: var(--font-mono);
-  font-weight: 600;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-label);
   font-size: var(--cs-index);
-  letter-spacing: var(--cs-tracking-index);
+  letter-spacing: var(--cs-tracking-label);
   color: var(--accent-text);
 }
 .pr-steps .pr-step-num {
@@ -1290,7 +1343,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   align-items: center;
   gap: 8px;
   margin-right: -16px;
-  letter-spacing: 0.04em;
 }
 .pr-steps .pr-step-num::before {
   content: "";
@@ -1315,7 +1367,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pr-step-c {
   font-size: var(--cs-body);
-  line-height: 1.5;
+  line-height: var(--cs-leading-body);
   color: var(--pr-dim);
 }
 .pr-step-c b { font-weight: 600; color: var(--pr-head); }

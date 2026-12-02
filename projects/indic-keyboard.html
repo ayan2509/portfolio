@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../case-study.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" />
@@ -74,7 +74,9 @@
       flex-wrap: wrap;
       gap: 8px 20px;
       list-style: none;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -99,7 +101,9 @@
     }
 
     .ik-axis-t {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -126,9 +130,11 @@
       grid-column: 2;
       grid-row: 1;
       width: 3.5ch;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      text-transform: uppercase;
       font-size: var(--cs-label);
-      letter-spacing: var(--cs-tracking-index);
+      letter-spacing: var(--cs-tracking-label);
       font-variant-numeric: tabular-nums;
       color: var(--pr-dim);
     }
@@ -160,7 +166,7 @@
       display: block;
       margin-top: 4px;
       font-size: var(--cs-ref);
-      letter-spacing: var(--cs-tracking-index);
+      letter-spacing: var(--cs-tracking-label);
       text-transform: none;
       font-variant-numeric: tabular-nums;
       color: var(--pr-head);
@@ -205,9 +211,11 @@
       left: calc(var(--x) * 1%);
       bottom: calc(var(--h) * 1% + 6px);
       transform: translateX(-50%);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      text-transform: uppercase;
       font-size: var(--cs-ref);
-      letter-spacing: var(--cs-tracking-index);
+      letter-spacing: var(--cs-tracking-label);
       font-variant-numeric: tabular-nums;
       color: var(--pr-head);
       white-space: nowrap;
@@ -217,7 +225,9 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       margin-top: 10px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -250,7 +260,7 @@
 
     .pr-proc-note {
       font-size: var(--cs-body-s);
-      line-height: 1.7;
+      line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
     }
 
@@ -276,16 +286,6 @@
     /* timeline look: a dot, the number, then a rule running to the next step */
     .pr-steps .pr-step { border: 0; padding-block: 14px 26px; }
 
-    .pr-steps .pr-step-num {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-right: -16px;
-      font-family: var(--font-mono);
-      font-size: var(--cs-index);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
 
     .pr-steps .pr-step-num::before {
       content: "";
@@ -303,13 +303,6 @@
       background: var(--pr-line);
     }
 
-    .pr-step-num {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: var(--cs-index);
-      letter-spacing: var(--cs-tracking-index);
-      color: var(--accent-text);
-    }
 
     .pr-step-t {
       font-family: var(--font-h);
@@ -326,7 +319,7 @@
 
     .pr-step-c {
       font-size: var(--cs-body);
-      line-height: 1.5;
+      line-height: var(--cs-leading-body);
       color: var(--pr-dim);
     }
 
@@ -359,9 +352,11 @@
       width: 88%;
     }
     .ik-varga-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: max(9px, 2.6cqw);  /* ds-ignore: scales with the thumbnail */
-      letter-spacing: 0.08em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
       text-align: right;
       color: #8a8478;  /* ds-ignore: sits on the white thumbnail card */
@@ -389,15 +384,6 @@
 
     #ik-script .pr-lead { max-width: var(--pr-measure); }
 
-    .ik-label {
-      display: block;
-      margin: 32px 0 16px;
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      letter-spacing: var(--cs-tracking-label);
-      text-transform: uppercase;
-      color: var(--pr-dim);
-    }
 
     .ik-bridge,
     .ik-close { margin-top: clamp(40px, 5vw, 64px); }
@@ -409,6 +395,9 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
+
+    /* room between each lead and its card row in The Script */
+    #ik-script .ik-cards { margin-top: 32px; }
 
     .ik-card {
       grid-row: span 3;
@@ -520,8 +509,8 @@
     /* wider spacing than a plain sequence, so the uppercase labels under
        neighbouring keys keep clear of each other */
     .ik-seq--labelled {
-      --k: min(44px, 15cqi);
-      gap: max(calc(var(--k) * 0.2), 12px);
+      --k: min(44px, 13cqi);   /* the sans labels are wider than the old mono: a little smaller key, a little more gap */
+      gap: max(calc(var(--k) * 0.2), 18px);
       padding-bottom: 30px;
     }
 
@@ -532,9 +521,11 @@
       top: calc(100% + 14px);
       left: 50%;
       transform: translateX(-50%);
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
-      letter-spacing: var(--cs-tracking-label);
+      letter-spacing: 0.05em;   /* this mockup only: tighter than the 0.1em label token so neighbouring key labels keep 10px apart */
       text-transform: uppercase;
       line-height: 1;
       color: var(--pr-dim);
@@ -590,16 +581,20 @@
     .ik-dot-set--in .ik-dot-grid i { background: var(--ik-in); }
 
     .ik-dot-n {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-ref);
-      font-weight: 600;
-      letter-spacing: var(--cs-tracking-index);
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
       color: var(--pr-head);
       line-height: 1;
     }
 
     .ik-dot-k {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
@@ -742,7 +737,9 @@
       padding: 0 10px 0 9px;
       border: 1px solid var(--border);
       border-radius: 999px;
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       line-height: 1;
       letter-spacing: var(--cs-tracking-label);
@@ -818,13 +815,16 @@
     }
 
     .ik-evo-base {
-      font-size: max(16px, calc(var(--k) * 0.4));
+      font-size: max(var(--cs-body), calc(var(--k) * 0.4));
       line-height: 1.15;
       color: var(--pr-head);
     }
 
     .ik-evo-latin {
-      font-family: var(--font-mono);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      letter-spacing: var(--cs-tracking-label);
+      font-variant-numeric: tabular-nums;
       font-size: var(--cs-label);
       line-height: 1;
       color: var(--text-muted);
@@ -880,20 +880,15 @@
       border: 1px solid var(--data-1);
       border-radius: 6px;
       background: var(--surface-sunken);
-      font-size: max(16px, calc(var(--k) * 0.42));
+      font-size: max(var(--cs-body), calc(var(--k) * 0.42));
       line-height: 1;
       color: var(--pr-head);
     }
 
     /* ── Eras ── */
+    /* a body line introducing the eras: .pr-p type, this spacing only */
     .ik-evo-label {
-      display: block;
       margin: clamp(48px, 5vw, 72px) 0 16px;
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      letter-spacing: var(--cs-tracking-label);
-      text-transform: uppercase;
-      color: var(--text-muted);
     }
 
     /* the timeline itself (dot, year, rule) comes from .pr-steps /
@@ -968,7 +963,7 @@
       padding: 0;
       list-style: none;
       font-size: var(--cs-body);
-      line-height: 1.6;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -1061,10 +1056,12 @@
       border: 1px solid var(--border);
       border-radius: 4px;
       color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--cs-label);
       line-height: 1;
-      letter-spacing: 0.12em;
+      letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase;
     }
 
@@ -1101,9 +1098,12 @@
 
     .ik-sq-num {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
+      font-family: var(--font-label);
+      letter-spacing: var(--cs-tracking-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      font-size: var(--cs-index);
+      font-weight: var(--weight-label);
       line-height: 1.4;
       color: var(--accent-text);
     }
@@ -1216,9 +1216,12 @@
 
     .ik-pr-num {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
+      font-family: var(--font-label);
+      letter-spacing: var(--cs-tracking-label);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      font-size: var(--cs-index);
+      font-weight: var(--weight-label);
       line-height: 1.4;
       color: var(--accent-text);
     }
@@ -1235,7 +1238,7 @@
     .ik-pr-text {
       margin: 8px 0 0;
       font-size: var(--cs-body);
-      line-height: 1.6;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -1524,7 +1527,7 @@
     .ik-use-text {
       margin: 20px 0 0;
       font-size: var(--cs-body);
-      line-height: 1.6;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -1617,7 +1620,7 @@
     .pr-op-p {
       margin: 0;
       font-size: var(--cs-body);
-      line-height: 1.65;
+      line-height: var(--cs-leading-body);
       color: var(--text);
     }
 
@@ -1655,7 +1658,7 @@
         padding: 0;
         list-style: none;
         font-size: var(--cs-body-s);
-        line-height: 1.4;
+        line-height: var(--cs-leading-body-s);
         color: var(--text);
       }
     }
@@ -1725,22 +1728,6 @@
 
     .pr-fnav.is-on { opacity: 1; transform: none; pointer-events: auto; }
 
-    .pr-fnav-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--pr-line);
-      background: var(--pr-head);
-      color: var(--bg);
-      font-family: var(--font-mono);
-      font-size: var(--cs-label);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-    }
 
     .pr-fnav-btn svg { width: 15px; height: 15px; }
     .pr-fnav-btn:focus-visible,
@@ -2041,7 +2028,6 @@
     <div class="pr-body">
       <p class="pr-lead">Designing a keyboard starts with understanding <strong class="cs-key">how the scripts work</strong>. Their letters look different, but most share <strong class="cs-key">the same underlying logic</strong>.</p>
 
-      <span class="ik-label">Characteristics of indic scripts</span>
       <div class="ik-cards">
         <div class="ik-card">
           <div class="ik-panel"><p class="ik-glyphs"><span lang="hi" class="ik-deva">क</span> <span class="ik-op">·</span> <span lang="bn" class="ik-beng">ক</span></p></div>
@@ -2067,7 +2053,6 @@
 
       <p class="pr-lead ik-bridge">That logic is elegant on paper, but on a keyboard built around the English alphabet it shows up as <strong class="cs-key">four recurring problems</strong>.</p>
 
-      <span class="ik-label">Design challenges when building a keyboard layout</span>
       <div class="ik-cards">
         <div class="ik-card">
           <div class="ik-panel"><div class="ik-ill">
@@ -2226,7 +2211,7 @@
         </article>
       </div>
 
-      <span class="ik-evo-label">How Indic keyboards evolved</span>
+      <p class="pr-p ik-evo-label">Indic keyboards have been reinvented several times:</p>
       <div class="pr-steps ik-evo-eras">
         <article class="pr-step ik-evo-era">
           <span class="pr-step-num">1968</span>
@@ -2430,7 +2415,7 @@
       <div class="ik-pr-layout">
         <div class="ik-pr-col">
         <p class="pr-lead">The final layout was shaped by four principles, balancing <strong class="cs-key">the natural order of the script</strong> with <strong class="cs-key">the frequency of each character</strong>.</p>
-        <span class="ik-evo-label ik-pr-eyebrow">The design principles</span>
+        <span class="pr-eyebrow ik-evo-label ik-pr-eyebrow">The design principles</span>
         <ol class="ik-pr-list">
           <li>
             <span class="ik-pr-num">01</span>
@@ -2603,7 +2588,6 @@
       </div>
 
       <div class="pr-col-r pr-stack">
-        <span class="pr-eyebrow">In people's hands</span>
         <p class="pr-lead">People found the keyboard <strong class="cs-key">easier to navigate</strong> and <strong class="cs-key">faster to type on</strong> than keyboards like Gboard and SwiftKey.</p>
 
         <div class="pr-ops">

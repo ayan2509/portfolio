@@ -4,9 +4,8 @@
    an @import here, so the browser finds them without waiting for
    styles.css. Every page uses this one URL; change it on every page at once:
 
-   https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap
+   https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap
 
    Instrument Sans  width 75–100, weight 400–700 (there is no 300)
    Fraunces         italic 400 only: other people's voices, notes, the loader
-   IBM Plex Mono    400 and 500 only
    Big Shoulders    900, the hero name only */

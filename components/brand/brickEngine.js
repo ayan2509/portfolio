@@ -122,7 +122,7 @@ export function drawScene(ctx, w, h, t, o) {
     (kind === 'arch' ? isoArch : isoBrick)(ctx, P, S, x, y, z, bw, bd, bh, BRICK_COLORS[c], st);
   });
   if (o.caption !== false) {
-    ctx.fillStyle = th.caption; ctx.font = "500 11px 'IBM Plex Mono', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = th.caption; ctx.font = "600 11px 'Instrument Sans', system-ui, sans-serif"; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText('FIG. 0' + (si + 1) + ' — ' + sh.name.toUpperCase(), 40, h - 40);
   }
   ctx.globalAlpha = 1;

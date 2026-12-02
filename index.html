@@ -9,7 +9,7 @@
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 
   <style>
@@ -314,7 +314,7 @@
     /* Last card: nothing covers it, so it rises over the whole stack and is shown at the same full height as the first card */
     @media (min-width: 768px) { .work-card:last-of-type { top: calc(var(--sidebar-top, 168px) + 16px); height: max(380px, calc(100vh - var(--sidebar-top, 168px) - 16px - 32px)); } }
     .work-card + .work-card { box-shadow: 0 -10px 28px -12px var(--card-shadow); }
-    .work-card-strip { height: 48px; flex: none; display: flex; justify-content: flex-start; align-items: center; gap: 10px; font: 500 var(--type-caption) var(--font-mono); letter-spacing: var(--tracking-caption); text-transform: uppercase; color: var(--text-muted); }
+    .work-card-strip { height: 48px; flex: none; display: flex; justify-content: flex-start; align-items: center; gap: 10px; font: var(--weight-label) var(--type-caption) var(--font-label); font-variant-numeric: tabular-nums; letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted); }
     /* The card's brick, seen from above */
     .work-card-strip::before {
       content: ''; flex: none; width: 13px; height: 13px; border-radius: 50%;
@@ -476,7 +476,7 @@
     .shelf-title > .shelf-title-l { font-stretch: var(--stretch-card-title); }   /* beats the 80% on .shelf-title > span */
     .shelf-item.is-open .shelf-title-s { opacity: 0; }
     .shelf-item.is-open .shelf-title-l { opacity: 1; }
-    .shelf-year { margin-top: 10px; font-family: var(--font-mono); font-size: var(--type-caption); line-height: 1.4; letter-spacing: var(--tracking-caption); color: var(--text-muted); transition: margin-top var(--shelf-dur) var(--shelf-ease); }
+    .shelf-year { margin-top: 10px; font-family: var(--font-label); font-weight: var(--weight-label); text-transform: uppercase; font-variant-numeric: tabular-nums; font-size: var(--type-caption); line-height: 1.4; letter-spacing: var(--cs-tracking-label); color: var(--text-muted); transition: margin-top var(--shelf-dur) var(--shelf-ease); }
     .shelf-item.is-open .shelf-year { margin-top: 16px; }
 
     /* Body: one-liner, themes, link. Fades out quickly as the card starts
@@ -492,14 +492,16 @@
     }
     .shelf-line { margin: 0; font-size: var(--type-body-l); line-height: 1.5; }
     .shelf-themes-label {
-      margin: 20px 0 0; font-family: var(--font-mono); font-size: var(--type-caption); font-weight: 500;
-      line-height: 1.4; letter-spacing: var(--tracking-caption); text-transform: uppercase; color: var(--text-muted);
+      margin: 20px 0 0; font-family: var(--font-label);
+      font-variant-numeric: tabular-nums; font-size: var(--type-caption); font-weight: var(--weight-label);
+      line-height: 1.4; letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted);
     }
     .shelf-chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
     .shelf-chips li {
       padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius-s);
-      font-family: var(--font-mono); font-size: var(--type-caption); font-weight: 500; line-height: 1.4;
-      letter-spacing: var(--tracking-caption); text-transform: uppercase; color: var(--text-muted);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums; font-size: var(--type-caption); font-weight: var(--weight-label); line-height: 1.4;
+      letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted);
     }
     /* The site's text link (.work-all) with the arrow nudging right */
     .shelf-link { margin-top: 22px; }
@@ -533,7 +535,9 @@
     .shelf-media.is-missing img { display: none; }
     .shelf-media.is-missing::after {
       content: 'Image coming soon'; position: absolute; inset: 0; display: grid; place-items: center;
-      font-family: var(--font-mono); font-size: var(--type-caption); letter-spacing: var(--tracking-caption);
+      font-family: var(--font-label);
+      font-weight: var(--weight-label);
+      font-variant-numeric: tabular-nums; font-size: var(--type-caption); letter-spacing: var(--cs-tracking-label);
       text-transform: uppercase; color: var(--text-muted);
     }
 
@@ -668,7 +672,7 @@
     .contact-list li + li { border-left: 1px solid var(--border); }
     .contact-row { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 32px 24px 36px 0; border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; transition: color 0.2s ease; }
     .contact-row:hover { color: var(--accent-body); }
-    .contact-row-label { font: 500 var(--type-caption) var(--font-mono); letter-spacing: var(--tracking-caption); text-transform: uppercase; color: var(--text-muted); }
+    .contact-row-label { font: var(--weight-label) var(--type-caption) var(--font-label); font-variant-numeric: tabular-nums; letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted); }
     .contact-row-v { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .contact-row-value { min-width: 0; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); overflow-wrap: anywhere; }
     .contact-row-icon { flex: none; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--accent-body); }
@@ -716,9 +720,7 @@
       gap: 24px;
     }
     .footer-copy {
-      font: 500 var(--type-caption) var(--font-mono);
-      letter-spacing: var(--tracking-caption);
-      text-transform: uppercase;
+      font: var(--weight-regular) var(--cs-ref) var(--font-sans);   /* a sentence: a caption, not a label */
       color: var(--text-muted);
       text-align: left;
     }
