@@ -324,7 +324,7 @@
     .work-card-tags { list-style: none; margin: 0; padding: 0; margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 0; }
     .work-card-tags li + li::before { content: '·'; margin: 0 10px; color: var(--accent); }
     .work-card-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 6px 0 20px; border-bottom: var(--hairline) solid var(--border); }
-    .work-card-title { margin: 0; font-family: var(--font-sans); font-weight: 700; font-stretch: var(--stretch-condensed); font-size: var(--type-display-m); line-height: 0.86; letter-spacing: var(--tracking-display); }
+    .work-card-title { width: min-content; margin: 0; font-family: var(--font-sans); font-weight: 700; font-stretch: var(--stretch-card-title); font-size: var(--type-display-m); line-height: 1; letter-spacing: var(--tracking-display); }   /* one word a line, like the open shelf title */
     .work-card-line { margin: 12px 0 0; font-size: var(--type-body-l); line-height: 1.5; color: var(--text-muted); max-width: 640px; }
     .work-card-arrow { font-size: 44px; /* ds-ignore: arrow glyph */ line-height: 1; color: var(--accent); transition: transform 0.45s var(--ease-spring); }
     .work-card-media { position: relative; flex: 1; min-height: 0; margin-top: 20px; border-radius: var(--radius-s); overflow: hidden; background: var(--surface-sunken); }
@@ -428,7 +428,8 @@
     }
     /* last step: the "All projects" spine takes one more spine and gap */
     .shelf-row[data-step="4"] .shelf-card { width: calc(100cqw - 5 * var(--spine-w) - 5 * var(--shelf-gap) - 2 * var(--shelf-stroke)); }
-    .shelf-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    /* the text column is a size container: the open title fits its longest word to it */
+    .shelf-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; container-type: inline-size; }
 
     /* Head: number, title, year. Same elements and padding in both states */
     .shelf-head { margin: 0; font-size: inherit; font-weight: inherit; }
@@ -461,11 +462,18 @@
       transition: opacity calc(var(--shelf-dur) * 0.5) ease;
     }
     /* Closed title: one word per line (min-content breaks at every space), two lines */
-    .shelf-title-s { width: min-content; font-size: var(--type-spine-title); line-height: 1.05; }
-    /* the large copy keeps the open width in both states, so the height measured while closed is its open height */
-    .shelf-title-l { width: calc(100% - 2 * (var(--shelf-pad-open) - var(--shelf-pad))); }
-    .shelf-item.is-open .shelf-title-l { width: 100%; }
-    .shelf-title-l { font-size: var(--type-display-m); line-height: 0.86; letter-spacing: var(--tracking-display); opacity: 0; }
+    .shelf-title-s { width: min-content; font-size: var(--type-spine-title); line-height: 1.05; letter-spacing: var(--tracking-display); }
+    /* Open title: one word a line (always two lines), 85% width. Its size is
+       --type-display-m, or smaller only when its longest word would not fit
+       the text column: --title-word on each item is that word's width in em
+       (measured at 85%, bold, plus a 4% margin: at least 10px spare). The column's width is fixed
+       in both states, so the height measured while closed is its open height */
+    .shelf-title-l {
+      width: min-content;
+      font-size: min(var(--type-display-m), calc((100cqw - 2 * var(--shelf-pad-open)) / var(--title-word, 4.74)));
+      line-height: 1; letter-spacing: var(--tracking-display); opacity: 0;
+    }
+    .shelf-title > .shelf-title-l { font-stretch: var(--stretch-card-title); }   /* beats the 80% on .shelf-title > span */
     .shelf-item.is-open .shelf-title-s { opacity: 0; }
     .shelf-item.is-open .shelf-title-l { opacity: 1; }
     .shelf-year { margin-top: 10px; font-family: var(--font-mono); font-size: var(--type-caption); line-height: 1.4; letter-spacing: var(--tracking-caption); color: var(--text-muted); transition: margin-top var(--shelf-dur) var(--shelf-ease); }
@@ -563,7 +571,7 @@
       .shelf-card { grid-template-columns: max(50%, 380px) 1fr; }
     }
     /* Laptop viewports with browser chrome (~650–700px tall): the open title steps down one size */
-    @media (max-height: 700px) { .shelf-title-l { font-size: var(--type-display-s); } }
+    @media (max-height: 700px) { .shelf-title-l { font-size: min(var(--type-display-s), calc((100cqw - 2 * var(--shelf-pad-open)) / var(--title-word, 4.74))); } }
     @media (prefers-reduced-motion: reduce) {
       .shelf-item, .shelf-title, .shelf-title > span, .shelf-body, .shelf-item.is-open .shelf-body,
       .shelf-media, .shelf-all, .shelf-link span, .shelf-all-arrow, .shelf-spine, .shelf-year { transition: none; }
@@ -878,7 +886,7 @@
     <div class="work-shelf" id="workShelf">
       <div class="shelf-pin">
         <div class="shelf-row" data-step="0">
-          <div class="shelf-item is-open" style="--brick: var(--brick-green)">
+          <div class="shelf-item is-open" style="--brick: var(--brick-green); --title-word: 4.10">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
@@ -899,7 +907,7 @@
               <div class="shelf-media"><img src="images/projects/powering-resilience/hero-night.jpg" alt="Powering Resilience: the community battery lighting a neighbourhood support point during a blackout" draggable="false" /></div>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-white)">
+          <div class="shelf-item" style="--brick: var(--brick-white); --title-word: 4.09">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
@@ -920,7 +928,7 @@
               <div class="shelf-media"><img src="images/projects/frontline-voices/thumbnail.jpg" alt="Practising Parity" draggable="false" /></div>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-orange)">
+          <div class="shelf-item" style="--brick: var(--brick-orange); --title-word: 3.66">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
@@ -941,7 +949,7 @@
               <div class="shelf-media"><img src="images/projects/everyday-allies/thumbnail.jpg" alt="Everyday Allies: the strategic roadmap, three orange ribbons climbing towards 2040 with an illustration of the network on each" draggable="false" /></div>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-yellow)">
+          <div class="shelf-item" style="--brick: var(--brick-yellow); --title-word: 3.88">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
@@ -962,7 +970,7 @@
               <div class="shelf-media"><img src="images/projects/indic-keyboard/thumbnail.jpg" alt="Indic Keyboard" draggable="false" /></div>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-pink)">
+          <div class="shelf-item" style="--brick: var(--brick-pink); --title-word: 4.74">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">

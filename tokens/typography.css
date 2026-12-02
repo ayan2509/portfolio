@@ -12,6 +12,7 @@
   --name-offset: 7px;
 
   --stretch-condensed: 80%;   /* display titles, section labels, shelf spines */
+  --stretch-card-title: 85%;  /* the open shelf title and the stacking-card title: one word a line */
 
   /* Display — Instrument Sans 700, condensed. Landing page and work page only;
      case studies use the --cs-* scale below. */
