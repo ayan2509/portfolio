@@ -1926,10 +1926,9 @@
     }
 
     /* ── what the pilot has to prove ── */
-    .fi-proof { --fi-proof-gap: clamp(40px, 4.4vw, 56px); display: flex; flex-direction: column; gap: var(--fi-proof-gap); }
-    /* the line between the pilot and Beyond the pilot sits in the middle of
-       the gap that was already there, so it adds no space */
-    .fi-proof > .pr-sub-rule { margin-block: calc(var(--fi-proof-gap) / -2); }
+    /* no gap of its own: the line between the pilot and Beyond the pilot
+       is a standard .pr-sub-rule, and its margins set the space */
+    .fi-proof { display: flex; flex-direction: column; }
 
     .fi-prove { display: flex; flex-direction: column; gap: 16px; }
     .fi-prove .pr-lead { text-wrap: pretty; }
@@ -3037,19 +3036,6 @@
       border: 1px solid var(--pr-line);
     }
     .fvi-op-h { display: flex; align-items: center; gap: 12px; }
-    .fvi-ico {
-      flex: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--pr-head);
-      background: color-mix(in srgb, var(--pr-head) 12%, transparent);
-      border: 1px solid color-mix(in srgb, var(--pr-head) 45%, transparent);
-    }
-    .fvi-ico svg { width: 17px; height: 17px; }
     .fvi-op-t {
       font-family: var(--font-h);
       font-size: var(--cs-card-title);
@@ -4386,9 +4372,7 @@
         <ol class="pr-pr-grid" aria-label="Design principles">
           <li class="pr-pr">
             <div class="pr-pr-h">
-              <span class="pr-pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
               <div>
-                <span class="pr-pr-k">Desirability</span>
                 <h3 class="pr-pr-t">Desirability over digital</h3>
               </div>
             </div>
@@ -4396,9 +4380,7 @@
           </li>
           <li class="pr-pr">
             <div class="pr-pr-h">
-              <span class="pr-pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span>
               <div>
-                <span class="pr-pr-k">Feasibility</span>
                 <h3 class="pr-pr-t">Realism over idealism</h3>
               </div>
             </div>
@@ -4406,9 +4388,7 @@
           </li>
           <li class="pr-pr">
             <div class="pr-pr-h">
-              <span class="pr-pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span>
               <div>
-                <span class="pr-pr-k">Viability</span>
                 <h3 class="pr-pr-t">Sustainability of participation</h3>
               </div>
             </div>
@@ -4416,9 +4396,7 @@
           </li>
           <li class="pr-pr">
             <div class="pr-pr-h">
-              <span class="pr-pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></span>
               <div>
-                <span class="pr-pr-k">Trust</span>
                 <h3 class="pr-pr-t">Accountability without surveillance</h3>
               </div>
             </div>
@@ -4783,17 +4761,17 @@
 
         <div class="fvi-ops fv-anim">
           <article class="fvi-op" style="--i: 0;">
-            <div class="fvi-op-h"><span class="fvi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h3 class="fvi-op-t">Meet them where they are</h3></div>
+            <div class="fvi-op-h"><h3 class="fvi-op-t">Meet them where they are</h3></div>
             <p class="fvi-op-p">Make taking part effortless by meeting employees where they work, not waiting for surveys to reach them.</p>
           </article>
 
           <article class="fvi-op" style="--i: 1;">
-            <div class="fvi-op-h"><span class="fvi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg></span><h3 class="fvi-op-t">From silence to trust</h3></div>
+            <div class="fvi-op-h"><h3 class="fvi-op-t">From silence to trust</h3></div>
             <p class="fvi-op-p">Trust takes time. A human face, the People Partner, shows the employer is genuinely willing to listen.</p>
           </article>
 
           <article class="fvi-op" style="--i: 2;">
-            <div class="fvi-op-h"><span class="fvi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span><h3 class="fvi-op-t">Beyond one ministry</h3></div>
+            <div class="fvi-op-h"><h3 class="fvi-op-t">Beyond one ministry</h3></div>
             <p class="fvi-op-p">Start in one ministry, then carry its lessons to the next, so the loop grows without losing what made it work.</p>
           </article>
         </div>

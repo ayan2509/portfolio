@@ -565,6 +565,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   height: 18px;
   margin-top: 2px;
   color: var(--pr-dim);
+/* .pr-vs--bullets gives each item the site's pink disc (as .pr-rnd-list) */
+.pr-vs--bullets .pr-vs-i { display: block; }
+.pr-vs--bullets .pr-vs-i {
+  display: list-item;
+  list-style: disc;
+  margin-left: 1.1em;
+  font-size: var(--cs-body);
 }
 .pr-vs-ico svg { width: 100%; height: 100%; }
 .pr-vs-t {
@@ -583,8 +590,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 /* ── Principles grid (.pr-principles: intro, then .pr-pr-grid) ──
-   An <ol> of boxes, each an icon, a small label (.pr-pr-k), a title
-   (.pr-pr-t) and one line of text: 2 columns, 4 from 1024px, 1 below
+   An <ol> of boxes, each a title (.pr-pr-t) and one line of text: 2 columns, 4 from 1024px, 1 below
    640px. From Practising Parity's design principles. */
 .pr-principles { display: flex; flex-direction: column; gap: clamp(24px, 3vw, 32px); }
 .pr-pr-grid {
@@ -602,30 +608,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--pr-line);
 }
 .pr-pr-h { display: flex; align-items: center; gap: 14px; }
-.pr-pr-ico {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--pr-head);
-  background: color-mix(in srgb, var(--text) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
-}
-.pr-pr-ico svg { width: 17px; height: 17px; }
-.pr-pr-k {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--font-label);
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--weight-label);
-  font-size: var(--cs-index);
-  letter-spacing: var(--cs-tracking-label);
-  color: var(--accent-text);
-}
 .pr-pr-t {
   font-family: var(--font-h);
   font-size: var(--cs-card-title);
@@ -914,7 +896,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   line-height: var(--cs-leading-body);
   color: var(--text);
 }
-.pr-rnd-list li::marker { color: var(--accent); }
+.pr-rnd-list li::marker,
+.pr-vs--bullets .pr-vs-i::marker { color: var(--accent); }
 
 /* desktop: two columns, the head and outcome stacked on the left (40%),
    the media on the right (60%) from the top of the round. A page can
@@ -986,8 +969,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 
 /* ── Outcome cards (.pr-outs of .pr-out) ──────────────────────────
-   The closing band's cards, shared: surface, 1px line, a tinted icon
-   circle, title, text. Sizes inside the closing band come from the
+   The closing band's cards, shared: surface, 1px line, title, text. Sizes inside the closing band come from the
    .pr-sec--close rules above. */
 .pr-out {
   display: flex;
@@ -998,19 +980,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--pr-line);
 }
 .pr-out-h { display: flex; align-items: center; gap: 12px; }
-.pr-out-ico {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--pr-head);
-  background: color-mix(in srgb, var(--pr-head) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--pr-head) 45%, transparent);
-}
-.pr-out-ico svg { width: 17px; height: 17px; }
 .pr-out-t { font-family: var(--font-h); font-weight: var(--weight-bold); color: var(--pr-head); }
 .pr-out-p { color: var(--text); }
 
