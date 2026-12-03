@@ -2,6 +2,7 @@
 design-reference/
 *.backup.html
 *.before-*.html
+review/
 
 # AI / editor tooling
 .agents/
