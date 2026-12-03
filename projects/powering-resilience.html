@@ -516,20 +516,6 @@
       color: var(--text);
     }
 
-    /* ── Why not home batteries ────────────────────── */
-    /* two cards, community and home, each listing the same five attributes
-       (.pr-vs is shared, in case-study.css): a title plus five rows */
-    .pr-vs { --vs-rows: 6; }
-
-    .pr-vs-card--community {
-      background: color-mix(in srgb, var(--accent) 4%, var(--surface));
-      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-    }
-
-    .pr-vs-card--community .pr-vs-h { color: var(--accent-text); }
-
-    .pr-vs-card--community .pr-vs-d { color: var(--text); }
-
     /* ── 06 A tale of two contexts ─────────────────── */
     /* the horizontal diagram needs the wider column to stay legible */
     .pr-split--wide-l { grid-template-columns: 60% 40%; }
@@ -2705,84 +2691,38 @@
       </div>
 
       <div class="pr-col-r pr-reveal">
-        <div class="pr-vs">
-          <div class="pr-vs-card pr-vs-card--community">
-            <h3 class="pr-vs-h">Community battery</h3>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Cost</span>
-                <p class="pr-vs-d">Fixed costs are shared: one-time installation and grid connection</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Equity &amp; access</span>
-                <p class="pr-vs-d">Open to residents who can't install solar because of cost, renting or their roof</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Grid impact</span>
-                <p class="pr-vs-d">Supports peak shaving, congestion management and frequency regulation</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Resilience</span>
-                <p class="pr-vs-d">Can power resilience hubs and critical community services</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Operations &amp; safety</span>
-                <p class="pr-vs-d">Professionally managed by the grid operator or the manufacturer</p>
-              </div>
-            </div>
-          </div>
-          <div class="pr-vs-card">
-            <h3 class="pr-vs-h">Home batteries</h3>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Cost</span>
-                <p class="pr-vs-d">Each household pays the full upfront cost of the battery and its installation</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Equity &amp; access</span>
-                <p class="pr-vs-d">Limited to homeowners who can afford one and have a suitable roof or space</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Grid impact</span>
-                <p class="pr-vs-d">Serves a single home's demand, with little effect on local congestion</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Resilience</span>
-                <p class="pr-vs-d">Backup for one household only, with nothing left for shared services</p>
-              </div>
-            </div>
-            <div class="pr-vs-i">
-              <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-              <div>
-                <span class="pr-vs-t">Operations &amp; safety</span>
-                <p class="pr-vs-d">Maintenance and safety are left to each household to manage</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <table class="pr-cmp-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><td role="cell"></td><th scope="col" role="columnheader" class="pr-cmp-em">Community battery</th><th scope="col" role="columnheader">Home batteries</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Cost</th>
+              <td role="cell" class="pr-cmp-em" data-short="Community">Fixed costs are shared: one-time installation and grid connection</td>
+              <td role="cell" data-short="Home">Each household pays the full upfront cost of the battery and its installation</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Equity &amp; access</th>
+              <td role="cell" class="pr-cmp-em" data-short="Community">Open to residents who can't install solar because of cost, renting or their roof</td>
+              <td role="cell" data-short="Home">Limited to homeowners who can afford one and have a suitable roof or space</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Grid impact</th>
+              <td role="cell" class="pr-cmp-em" data-short="Community">Supports peak shaving, congestion management and frequency regulation</td>
+              <td role="cell" data-short="Home">Serves a single home's demand, with little effect on local congestion</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Resilience</th>
+              <td role="cell" class="pr-cmp-em" data-short="Community">Can power resilience hubs and critical community services</td>
+              <td role="cell" data-short="Home">Backup for one household only, with nothing left for shared services</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Operations &amp; safety</th>
+              <td role="cell" class="pr-cmp-em" data-short="Community">Professionally managed by the grid operator or the manufacturer</td>
+              <td role="cell" data-short="Home">Maintenance and safety are left to each household to manage</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>

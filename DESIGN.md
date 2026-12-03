@@ -371,7 +371,14 @@ Every case study's sticky band title can read **SECTION / SUBSECTION** on one li
 - **Names come from the eyebrow they replace.** A subsection with a breadcrumb name loses that eyebrow; an opening eyebrow above a lead is removed without a name. Eyebrows that label a figure, list or data stay.
 
 ### Case-study building blocks (`case-study.css`)
-The header, sticky section bands, the two-column split, leads, steps and rounds, photo rows, comparison cards, outcome cards, the closing section (`.pr-sec--close`), next/previous project links, and the lightbox. Pages style only their own media and diagrams. They never re-set the shared layout, spacing or card sizes.
+The header, sticky section bands, the two-column split, leads, steps and rounds, photo rows, comparison tables, card groups (`.pr-vs`), outcome cards, the closing section (`.pr-sec--close`), next/previous project links, and the lightbox. Pages style only their own media and diagrams. They never re-set the shared layout, spacing or card sizes.
+
+### Comparisons (`.pr-cmp-table`)
+Two options compared on the same attributes are one table, never two boxes. Each label is set once, as a column header or row label. The argued-for column is emphasised (`.pr-cmp-em`): its header in `--accent-text` and its values in `--text`, the other column in `--pr-dim`. There are no icons in comparisons.
+- **Desktop:** three columns (row label at about 0.7fr, min 120px, then the two values), with `--pr-line` hairlines between rows, none under the last. No boxes or backgrounds. Column headers use the label style; row labels are Instrument Sans 700 at `--cs-body`.
+- **Phone (600px and below):** each attribute becomes a block: the row label, then one line per option, the short option name (label style, 96px) beside the value, the argued-for option first.
+- **Markup:** a real `<table>` with explicit table roles, so screen readers read each value with its row label and column name.
+- **In use:** Powering Resilience (Why not home batteries?) and Practising Parity (The mismatch). Crafting Conviviality's three photo cards (`.pr-vs`) describe three groups rather than compare options, so they stay cards.
 
 ### Text link
 14px, weight 600, with a 1.5px pink underline and pink on hover. The arrow nudges right by 4–8px on hover.

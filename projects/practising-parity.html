@@ -470,20 +470,6 @@
     .fv-who .pr-cap a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .fv-who .pr-cap a:hover { color: var(--accent-text); }
 
-    /* two cards, actual worker and assumed user, each listing the same four topics
-       (.pr-vs and its motion are shared, in case-study.css) */
-    .pr-vs-card--hl {
-      background: color-mix(in srgb, var(--accent) 4%, var(--surface));
-      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-    }
-
-    .pr-vs-card--hl .pr-vs-h { color: var(--accent-text); }
-
-    .pr-vs-card--hl .pr-vs-d { color: var(--text); }
-
-    /* the highlighted card's icons pick up the accent */
-    .pr-vs-card--hl .pr-vs-ico { color: var(--accent); }
-
     /* ── The COM-B model ───────────────────────────── */
 
     .fv-comb-intro { max-width: var(--pr-measure); margin-bottom: clamp(24px, 3vw, 32px); }
@@ -3387,70 +3373,33 @@
         </div>
 
         <div class="pr-col-r">
-          <div class="pr-vs fv-anim">
-            <div class="pr-vs-card pr-vs-card--hl" style="--i:0">
-              <h3 class="pr-vs-h">Actual frontline worker</h3>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Workplace</span>
-                  <p class="pr-vs-d">Often no fixed workstation: work moves between sites, vehicles and shifts</p>
-                </div>
-              </div>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Time</span>
-                  <p class="pr-vs-d">Shift work, with few quiet moments to stop and fill in a form</p>
-                </div>
-              </div>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Access</span>
-                  <p class="pr-vs-d">Mostly a personal phone, often without easy access to work email or the intranet</p>
-                </div>
-              </div>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Language</span>
-                  <p class="pr-vs-d">Often Dutch as a second language, so long written surveys become a barrier</p>
-                </div>
-              </div>
-            </div>
-            <div class="pr-vs-card" style="--i:1">
-              <h3 class="pr-vs-h">Assumed user</h3>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Workplace</span>
-                  <p class="pr-vs-d">A fixed desk with a computer, where surveys arrive by email</p>
-                </div>
-              </div>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Time</span>
-                  <p class="pr-vs-d">A quiet half hour in the working day to complete a survey</p>
-                </div>
-              </div>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Access</span>
-                  <p class="pr-vs-d">Reliable connectivity and institutional channels at the desk</p>
-                </div>
-              </div>
-              <div class="pr-vs-i">
-                <span class="pr-vs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
-                <div>
-                  <span class="pr-vs-t">Language</span>
-                  <p class="pr-vs-d">Dutch as a first language, at ease with long written questions</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <table class="pr-cmp-table fv-anim" role="table">
+            <thead role="rowgroup">
+              <tr role="row" style="--i:0"><td role="cell"></td><th scope="col" role="columnheader" class="pr-cmp-em">Actual frontline worker</th><th scope="col" role="columnheader">Assumed user</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row" style="--i:1">
+                <th scope="row" role="rowheader">Workplace</th>
+                <td role="cell" class="pr-cmp-em" data-short="Frontline">Often no fixed workstation: work moves between sites, vehicles and shifts</td>
+                <td role="cell" data-short="Assumed">A fixed desk with a computer, where surveys arrive by email</td>
+              </tr>
+              <tr role="row" style="--i:2">
+                <th scope="row" role="rowheader">Time</th>
+                <td role="cell" class="pr-cmp-em" data-short="Frontline">Shift work, with few quiet moments to stop and fill in a form</td>
+                <td role="cell" data-short="Assumed">A quiet half hour in the working day to complete a survey</td>
+              </tr>
+              <tr role="row" style="--i:3">
+                <th scope="row" role="rowheader">Access</th>
+                <td role="cell" class="pr-cmp-em" data-short="Frontline">Mostly a personal phone, often without easy access to work email or the intranet</td>
+                <td role="cell" data-short="Assumed">Reliable connectivity and institutional channels at the desk</td>
+              </tr>
+              <tr role="row" style="--i:4">
+                <th scope="row" role="rowheader">Language</th>
+                <td role="cell" class="pr-cmp-em" data-short="Frontline">Often Dutch as a second language, so long written surveys become a barrier</td>
+                <td role="cell" data-short="Assumed">Dutch as a first language, at ease with long written questions</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 

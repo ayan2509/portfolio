@@ -559,12 +559,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   gap: 12px;
   align-items: start;
 }
-.pr-vs-ico {
-  display: inline-flex;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  color: var(--pr-dim);
 /* .pr-vs--bullets gives each item the site's pink disc (as .pr-rnd-list) */
 .pr-vs--bullets .pr-vs-i { display: block; }
 .pr-vs--bullets .pr-vs-i {
@@ -573,7 +567,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-left: 1.1em;
   font-size: var(--cs-body);
 }
-.pr-vs-ico svg { width: 100%; height: 100%; }
 .pr-vs-t {
   display: block;
   margin-bottom: 3px;
@@ -587,6 +580,107 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   line-height: var(--cs-leading-body-s);
   color: var(--pr-dim);
   text-wrap: pretty;
+}
+
+/* ── Comparison table (.pr-cmp-table) ─────────────────────────────
+   Two options compared on the same attributes: one <table>, a header
+   row (empty corner, then the two option names) and one row per
+   attribute (row label, then the two values). Each label is set once;
+   the argued-for column carries .pr-cmp-em on its header and cells.
+   Desktop: three columns on a subgrid, hairlines between rows, none
+   under the last; no boxes. Phone (≤600px): each attribute becomes a
+   block, its label then one line per option, led by the short option
+   name in each cell's data-short. Table elements change display, so
+   the markup carries explicit table roles to keep the semantics. */
+.pr-cmp-table {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(20px, 2.4vw, 32px);
+  width: 100%;
+  border-collapse: separate;
+  text-align: left;
+}
+.pr-cmp-table thead,
+.pr-cmp-table tbody { display: contents; }
+.pr-cmp-table tr {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding-block: clamp(14px, 1.6vw, 18px);
+  border-bottom: 1px solid var(--pr-line);
+}
+.pr-cmp-table thead tr { padding-top: 0; }
+.pr-cmp-table tbody tr:last-child { padding-bottom: 0; border-bottom: 0; }
+.pr-cmp-table th,
+.pr-cmp-table td { padding: 0; text-align: left; vertical-align: top; }
+/* column headers: the shared label style */
+.pr-cmp-table thead th {
+  font-family: var(--font-label);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--cs-label);
+  letter-spacing: var(--cs-tracking-label);
+  text-transform: uppercase;
+  color: var(--pr-dim);
+}
+.pr-cmp-table thead th.pr-cmp-em { color: var(--accent-text); }
+/* row labels */
+.pr-cmp-table tbody th {
+  font-family: var(--font-sans);
+  font-size: var(--cs-body);
+  line-height: var(--cs-leading-body);
+  font-weight: 700;
+  color: var(--pr-head);
+}
+/* values */
+.pr-cmp-table td {
+  font-size: var(--cs-body);
+  line-height: var(--cs-leading-body);
+  color: var(--pr-dim);
+  text-wrap: pretty;
+}
+.pr-cmp-table td.pr-cmp-em { color: var(--text); }
+/* motion: in a .fv-anim table the rows rise in turn (--i on each row) */
+.pr-cmp-table.fv-anim tr       { opacity: 0; translate: 0 14px; transition: opacity 0.6s ease, translate 0.7s var(--spring); transition-delay: calc(var(--i) * 0.2s); }
+.pr-cmp-table.fv-anim.is-in tr { opacity: 1; translate: 0 0; }
+
+@media (max-width: 600px) {
+  .pr-cmp-table { display: block; }
+  /* the column names move into each cell (data-short); the header row
+     stays for screen readers only */
+  .pr-cmp-table thead tr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pr-cmp-table tbody tr {
+    grid-template-columns: 96px minmax(0, 1fr);
+    row-gap: 6px;
+    column-gap: 12px;
+    padding-block: 16px;
+  }
+  .pr-cmp-table tbody th { grid-column: 1 / -1; }
+  .pr-cmp-table td {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .pr-cmp-table td::before {
+    content: attr(data-short);
+    content: attr(data-short) / "";   /* shown, not read: the column header already names it */
+    padding-top: 0.2em;
+    font-family: var(--font-label);
+    font-weight: var(--weight-label);
+    font-size: var(--cs-label);
+    letter-spacing: var(--cs-tracking-label);
+    text-transform: uppercase;
+    color: var(--pr-dim);
+  }
+  .pr-cmp-table td.pr-cmp-em::before { color: var(--accent-text); }
 }
 
 /* ── Principles grid (.pr-principles: intro, then .pr-pr-grid) ──
