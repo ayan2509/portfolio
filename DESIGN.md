@@ -301,14 +301,18 @@ All three come from Google Fonts through one `<link rel="stylesheet">` in each p
 
 ## Elevation & Depth
 
-Flat by default. (The `--shadow-none` token comment, "UI never uses drop shadows", is stricter than the rule below; the rule below wins.) Depth comes from tonal steps (`bg` → `surface` → `surface-sunken`) and hairline borders. The sticky section bands sit on the page colour with a hairline, not a shadow.
+Flat by default. Depth comes from tonal steps (`bg` → `surface` → `surface-sunken`) and hairline borders. The sticky section bands sit on the page colour with a hairline, not a shadow.
 
 ### Shadow Vocabulary
-Shadows are allowed **only where they show layering**, meaning one thing physically sits on top of another:
-- **Stacked work cards** (`0 -10px 28px -12px var(--card-shadow)` on each card after the first): a card slides over the one below.
-- **Lightbox**: the enlarged image sits above the page.
+Shadows are allowed **only where they show layering**, meaning one thing physically sits on top of another. They use one token, `--shadow-layer` (`tokens/effects.css`), apart from the one exception below, and every shadow takes one theme-aware colour, `--shadow-layer-color` (`tokens/colors.css`). Never write a raw shadow value.
+- **Stacked work cards** (`--shadow-layer-up`, the same shadow cast upward, on each card after the first): a card slides over the one below.
+- **The Sections button and its menu** (`.pr-fnav-btn`, `.pr-fnav-list` in `case-study.css`): they float over the page.
 
-Decorative shadows are not allowed. The scrolled header shadow and the hover shadow on step thumbnails are known issues to remove (see Known issues).
+Nothing else gets a shadow: not the header, not cards, not thumbnails, not hover states.
+
+**The one exception: printed matter resting on a surface.** The Practising Parity flyer prints (`.flf-shot img`) lie flat on their mount, so they get `--shadow-contact`, a tight 1px contact shadow in the same `--shadow-layer-color`, not the lift of `--shadow-layer`. Use it only for prints, paper or cut-outs shown lying on a surface.
+
+**Mockups are exempt.** Shadows inside an embedded product mockup (the Battery Planner iPad and its slider knob, the chat assistant's cards, input and language buttons) are the product's own UI and stay. So do outline-style inset shadows used as strokes (brick strokes, logo hairlines, keyboard bezels): they are borders, not shadows.
 
 **The Layering-Only Rule.** A shadow has to answer "what is this on top of?" If nothing is underneath, use a hairline or a tonal step instead.
 
@@ -392,7 +396,8 @@ Muted 15px links in pill hit-areas. On hover the link turns to the text colour o
 
 ### Don't:
 - **Don't** render LEGO as 3D (bevels, lit studs, isometric UI, perspective tilts), apart from the protected hero name cube.
-- **Don't** add a shadow unless it shows one thing layered over another.
+- **Don't** add a shadow unless it shows one thing layered over another, and then only `--shadow-layer` (or `--shadow-contact` for printed matter resting on a surface).
+- **Don't** give a hover effect to anything that can't be clicked. Step thumbnails, figures and cards that aren't links stay still under the pointer.
 - **Don't** give a single page its own version of a shared component (quotes, cards, bands). Extend the shared one.
 - **Don't** fill surfaces with brick colours, or use them for text.
 - **Don't** use pink for data, background blocks or decoration. Don't introduce a second accent.
@@ -413,10 +418,6 @@ These are deliberate. Slop and pattern checks should not flag them.
 - **Big Shoulders Display** for the hero name only, with its pink offset copy. It is the third font family, used in exactly one place, and it is part of the protected cube.
 - **Embedded product mockups** (the Battery Planner, the chat assistant, the Indic Keyboard screens) keep their product's own type and colour, with an 11px floor. `check-design.js` skips them.
 - **Indic Keyboard type hierarchy:** the detector's `flat-type-hierarchy` rule is ignored for `projects/indic-keyboard.html` (already in `.impeccable/config.json`).
-
-## Known issues (for the audit fixes)
-
-1. **Decorative shadows.** Remove the scrolled-header shadow (`.header.scrolled` in `case-study.css`, `index.html` and `work.html`) and the hover shadow on step thumbnails (`.pr-step:hover .pr-ph` in `case-study.css`). Keep the stacked work cards and the lightbox.
 
 ## Open questions
 

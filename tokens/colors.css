@@ -71,7 +71,7 @@
   --border-strong: var(--ink-900);
   --grid-line: rgba(36, 38, 42, 0.07);
   --stud-line: rgba(36, 38, 42, 0.1);
-  --card-shadow: rgba(36, 38, 42, 0.18);
+  --shadow-layer-color: rgba(36, 38, 42, 0.22);
   --card-dim: #24262A;
   --crop-mark: rgba(36, 38, 42, 0.35);
   --ground-shadow: rgba(60, 40, 10, 0.13);
@@ -97,7 +97,7 @@
   --border-strong: var(--bone-100);
   --grid-line: rgba(239, 232, 216, 0.06);
   --stud-line: rgba(239, 232, 216, 0.085);
-  --card-shadow: rgba(0, 0, 0, 0.55);
+  --shadow-layer-color: rgba(0, 0, 0, 0.55);
   --card-dim: #000000;
   --crop-mark: rgba(239, 232, 216, 0.3);
   --ground-shadow: rgba(0, 0, 0, 0.4);

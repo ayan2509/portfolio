@@ -312,7 +312,7 @@
       color: var(--pr-head);
     }
 
-    /* extra room under the thumbnail, which also scales up on hover */
+    /* extra room under the thumbnail */
     .pr-step .pr-ph + .pr-step-c { margin-top: 10px; }
 
     .pr-step-c b { font-weight: 600; color: var(--pr-head); }
@@ -327,7 +327,6 @@
     .pr-step .pr-ph {
       aspect-ratio: 16 / 9;
       padding: 6px;
-      transition: transform 0.4s var(--spring), border-color 0.3s ease, box-shadow 0.4s ease;
     }
 
     .pr-step .pr-ph-label { font-size: var(--cs-label); letter-spacing: 0.1em; }
@@ -366,12 +365,6 @@
       line-height: 1.25;
       text-align: center;
       color: #1d1b18;  /* ds-ignore: sits on the white thumbnail card */
-    }
-
-    .pr-step:hover .pr-ph {
-      transform: scale(1.04);
-      border-color: var(--accent);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
     }
 
     /* ── The Script ──────────────────────────────────── */
@@ -641,10 +634,6 @@
       }
 
       .pr-steps .pr-step:last-child { border-bottom: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pr-step:hover .pr-ph { transform: none; }
     }
 
     @media (max-width: 900px) {
@@ -1086,7 +1075,6 @@
       box-sizing: border-box;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 2px var(--bg);
     }
 
     .ik-sq-card {
@@ -1290,7 +1278,7 @@
       vector-effect: non-scaling-stroke;
     }
 
-    /* dots match The Status Quo (.ik-sq-pin): 10px, a 2px --bg ring,
+    /* dots match The Status Quo (.ik-sq-pin): 10px, no ring,
        a fixed size at every stage width */
     .ik-pr-dot {
       width: 10px;
@@ -1299,7 +1287,6 @@
       box-sizing: border-box;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 2px var(--bg);
       pointer-events: none;
     }
 
@@ -1733,21 +1720,7 @@
     .pr-fnav-btn:focus-visible,
     .pr-fnav-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    .pr-fnav-list {
-      list-style: none;
-      margin: 0;
-      padding: 8px;
-      border-radius: 14px;
-      border: 1px solid var(--pr-line);
-      background: var(--surface, var(--bg));
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-      transform-origin: bottom right;
-      animation: pr-fnav-in 0.35s var(--ease-scene);
-    }
-
-    .pr-fnav-list[hidden] { display: none; }
-
-    @keyframes pr-fnav-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+    /* the menu itself (.pr-fnav-list) is shared, in case-study.css */
 
     .pr-fnav-list a {
       display: block;
