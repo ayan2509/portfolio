@@ -89,14 +89,14 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: var(--pr-head);
       transition: transform 0.35s var(--spring);
     }
 
-    .pr-mode[aria-checked="true"] .pr-mode-knob { transform: translateX(32px); }
+    .pr-mode[aria-checked="true"] .pr-mode-knob { transform: translateX(34px); }
 
     /* every 10 s a short pink stroke runs once around the switch, then fades */
     .pr-mode-ring {
@@ -129,16 +129,14 @@
 
     .pr-mode-ico {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--pr-dim);
       transition: color 0.3s ease;
     }
-
-    .pr-mode-ico svg { width: 14px; height: 14px; }
 
     .pr-mode[aria-checked="false"] .pr-mode-ico--day,
     .pr-mode[aria-checked="true"]  .pr-mode-ico--night { color: var(--bg); }
@@ -149,7 +147,7 @@
       font-variant-numeric: tabular-nums;
       position: absolute;
       left: 16px;
-      bottom: 58px;
+      bottom: 60px;
       z-index: 3;
       font-size: var(--cs-label);
       letter-spacing: var(--cs-tracking-label);
@@ -244,28 +242,7 @@
       gap: 10px;
     }
 
-    .pr-cat-ico {
-      flex: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--pr-head);
-      background: color-mix(in srgb, var(--cat) 22%, transparent);
-      border: 1px solid var(--cat);
-    }
-
-    .pr-cat-ico svg { width: 16px; height: 16px; }
-
-    /* six systems: data palette slots 1–6, in reading order */
-    .pr-cat--comms   { --cat: var(--data-1); }
-    .pr-cat--health  { --cat: var(--data-2); }
-    .pr-cat--move    { --cat: var(--data-3); }
-    .pr-cat--food    { --cat: var(--data-4); }
-    .pr-cat--finance { --cat: var(--data-5); }
-    .pr-cat--water   { --cat: var(--data-6); }
+    .pr-cat-ico { color: var(--pr-head); }
 
     .pr-cat-n {
       font-family: var(--font-h);
@@ -426,10 +403,6 @@
     .pr-cats--3 .pr-cat:first-child { padding-left: 0; border-left: 0; }
     .pr-cats--3 .pr-cat:last-child  { padding-right: 0; }
 
-    /* brick colours from the brand palette (components/brand/brickEngine.js) */
-    .pr-cat--store  { --cat: var(--data-3); }
-    .pr-cat--share  { --cat: var(--data-2); }
-    .pr-cat--backup { --cat: var(--data-4); }
 
     /* ── 05 How it works ───────────────────────────── */
     /* two mechanisms side by side; in each, the explanation comes first and
@@ -550,20 +523,7 @@
       gap: 12px;
     }
 
-    .pr-op-ico {
-      flex: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--mode);
-      background: color-mix(in srgb, var(--mode) 12%, transparent);
-      border: 1px solid color-mix(in srgb, var(--mode) 45%, transparent);
-    }
-
-    .pr-op-ico svg { width: 17px; height: 17px; }
+    .pr-op-ico { color: var(--mode); }
 
     .pr-op .pr-step-num { display: block; margin-bottom: 5px; }
     .pr-op--crisis .pr-step-num { color: var(--project-crisis-text); }
@@ -695,8 +655,6 @@
       pointer-events: none;
       transition: transform 0.25s var(--spring);
     }
-
-    .pr-cmp-knob svg { width: 22px; height: 22px; }
 
     .pr-cmp:hover .pr-cmp-knob { transform: translate(-50%, -50%) scale(1.08); }
 
@@ -1126,7 +1084,7 @@
     /* ── Stakeholder dynamics ──────────────────────── */
     /* AMS on the left, a gap for the fan of lines, then the stakeholder rows */
     .pr-map {
-      --node: clamp(52px, 4.6vw, 66px);
+      --node: 48px;   /* brick tile */
       --bulge-w: clamp(56px, 8vw, 128px);
       --col-gap: clamp(14px, 1.6vw, 24px);
       position: relative;
@@ -1236,22 +1194,13 @@
     .pr-map-row .pr-map-who  { grid-area: who; }
     .pr-map-row .pr-map-l    { grid-area: roles; }
 
+    /* each node is a brick tile (.pr-brick, shared in case-study.css) */
     .pr-map-node {
-      position: relative;
       width: var(--node);
       height: var(--node);
       margin-left: calc(var(--bulge) * var(--bulge-w));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      border: 1.5px solid var(--pr-head);
-      background: var(--bg);
-      color: var(--pr-head);
       transition: background 0.25s ease, color 0.25s ease, transform 0.3s var(--spring);
     }
-
-    .pr-map-node svg { width: 40%; height: 40%; }
 
     /* a short line from each circle to its name */
     .pr-map-node::after {
@@ -1317,7 +1266,7 @@
       color: var(--pr-head);
     }
 
-    .pr-map-link svg { width: 11px; height: 11px; color: var(--accent); }
+    .pr-map-link svg { color: var(--accent); }
 
     .pr-map-l {
       display: flex;
@@ -1929,7 +1878,6 @@
     .pr-fnav.is-on { opacity: 1; transform: none; pointer-events: auto; }
 
 
-    .pr-fnav-btn svg { width: 15px; height: 15px; }
     .pr-fnav-btn:focus-visible,
     .pr-fnav-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -2132,24 +2080,8 @@
 
       <div class="header-right">
         <button class="icon-btn theme-btn" id="themeToggle" aria-label="Switch colour scheme">
-          <svg class="ico-sun" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1"  x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22"  y1="4.22"  x2="5.64"  y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1"  y1="12" x2="3"  y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22"  y1="19.78" x2="5.64"  y2="18.36"/>
-            <line x1="18.36" y1="5.64"  x2="19.78" y2="4.22"/>
-          </svg>
-          <svg class="ico-moon" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
+          <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
+          <svg class="px ico-moon" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M18 22H8v-2h10v2ZM8 20H6v-2h2v2Zm12 0h-2v-2h2v2ZM6 18H4v-2h2v2Zm16 0h-2v-4h-2v-2h2v-2h2v8ZM4 16H2V6h2v10Zm14 0h-6v-2h6v2Zm-6-2h-2v-2h2v2Zm-2-2H8V6h2v6ZM6 6H4V4h2v2Zm8-2h-2v2h-2V4H6V2h8v2Z"/></svg>
         </button>
       </div>
 
@@ -2186,10 +2118,10 @@
         <span class="pr-mode-cap">Life as usual / crisis</span>
         <button class="pr-mode" type="button" role="switch" aria-checked="false"
                 aria-label="Crisis mode">
-          <svg class="pr-mode-ring" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="19" pathLength="1"/></svg>
+          <svg class="pr-mode-ring" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="20" pathLength="1"/></svg>
           <span class="pr-mode-knob" aria-hidden="true"></span>
-          <span class="pr-mode-ico pr-mode-ico--day" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
-          <span class="pr-mode-ico pr-mode-ico--night" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg></span>
+          <span class="pr-mode-ico pr-mode-ico--day" aria-hidden="true"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 13h8v6h2v2h-2v2h-2v-8H2v-4h2v2Zm12 6h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2v-2h2v2Zm-6-6h8v4h-2v-2h-8V5h-2V3h2V1h2v8Zm-8 2H4V9h2v2Zm2-2H6V7h2v2Zm2-2H8V5h2v2Z"/></svg></span>
+          <span class="pr-mode-ico pr-mode-ico--night" aria-hidden="true"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 11h2v5H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v5h-2zM6 16h12v2H6zm-2 4h16v2H4zm0-2h2v2H4zm14 0h2v2h-2zm-7-6h2v4h-2zm9-1h3v2h-3zM1 11h3v2H1zm5-6h2v2H6zm10 0h2v2h-2zm2-2h2v2h-2zM4 3h2v2H4zm7-1h2v3h-2z"/></svg></span>
         </button>
       </div>
 
@@ -2224,7 +2156,7 @@
             <img src="../images/projects/powering-resilience/denk-vooruit.png"
                  alt="Denk Vooruit visual summary: how to prepare for 72 hours without power" />
             <span class="pr-ph-label">Denk Vooruit: visual summary</span>
-            <span class="pr-chip">click to zoom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
+            <span class="pr-chip">click to zoom</span>
           </div>
           <figcaption class="pr-cap">
             Source: <a href="https://www.denkvooruit.nl/informatieboekje/beeldsamenvatting" target="_blank" rel="noopener">Denk Vooruit, beeldsamenvatting ↗</a>
@@ -2358,7 +2290,7 @@
               <img src="../images/projects/powering-resilience/waterfall-map.png"
                    alt="Waterfall diagram of a blackout's causal effects" />
               <span class="pr-ph-label">Waterfall / causal systems map</span>
-              <span class="pr-chip">click to zoom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
+              <span class="pr-chip">click to zoom</span>
             </div>
           </figure>
         </div>
@@ -2374,18 +2306,7 @@
             <div class="pr-cats">
               <div class="pr-cat pr-cat--comms">
                 <div class="pr-cat-h">
-                  <span class="pr-cat-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="1" y1="1" x2="23" y2="23"/>
-                      <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
-                      <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
-                      <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
-                      <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
-                      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-                      <line x1="12" y1="20" x2="12.01" y2="20"/>
-                    </svg>
-                  </span>
+                  <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 14h2v2H4zm7-4h2v2h-2zm7-6h2v2h-2zM2 16h2v2H2zm7-4h2v6H9zm7-6h2v12h-2zM6 14h2v4H6zm7-4h2v8h-2zm7-6h2v14h-2zM2 18h6v2H2zm7 0h6v2H9zm7 0h6v2h-6z"/></svg>
                   <span class="pr-cat-n">Communication</span>
                 </div>
                 <p class="pr-cat-d">Mobile networks and Wi-Fi fail. People lose touch with the outside world. Without trusted updates, rumours fill the gap.</p>
@@ -2393,12 +2314,7 @@
 
               <div class="pr-cat pr-cat--health">
                 <div class="pr-cat-h">
-                  <span class="pr-cat-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                    </svg>
-                  </span>
+                  <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M14 22h-4v-2h4v2Zm-4-2H8v-4H4v-2h6v6Zm10-4h-4v4h-2v-6h6v2ZM4 14H2v-4h2v4Zm18 0h-2v-4h2v4Zm-12-4H4V8h4V4h2v6Zm6-2h4v2h-6V4h2v4Zm-2-4h-4V2h4v2Z"/></svg>
                   <span class="pr-cat-n">Healthcare</span>
                 </div>
                 <p class="pr-cat-d">Hospitals run low on generator fuel. Cooled medicines spoil. People on powered medical devices are left at risk.</p>
@@ -2406,15 +2322,7 @@
 
               <div class="pr-cat pr-cat--move">
                 <div class="pr-cat-h">
-                  <span class="pr-cat-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="1" y="3" width="15" height="13"/>
-                      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-                      <circle cx="5.5" cy="18.5" r="2.5"/>
-                      <circle cx="18.5" cy="18.5" r="2.5"/>
-                    </svg>
-                  </span>
+                  <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 15h6v2H4zm10 0h6v2h-6zM4 19h6v2H4zm10 0h6v2h-6zM0 7h2v10H0zm2-2h18v2H2zm20 4h2v8h-2zM2 11h20v2H2zm2 6h2v2H4zm4 0h8v2H8zm-6 0h2v2H2zm16 0h4v2h-4zm2-10h2v2h-2zm-6 0h2v4h-2zM7 7h2v4H7z"/></svg>
                   <span class="pr-cat-n">Transport</span>
                 </div>
                 <p class="pr-cat-d">Street lights and public transport stop. Some roads and tunnels close. Food, fuel and care get harder to reach.</p>
@@ -2422,13 +2330,7 @@
 
               <div class="pr-cat pr-cat--food">
                 <div class="pr-cat-h">
-                  <span class="pr-cat-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/>
-                      <path d="M10 2c1 .5 2 2 2 5"/>
-                    </svg>
-                  </span>
+                  <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M11 8h3v2h-3zm3-2h4v2h-4zm4 2h2v3h-2zm-2 3h2v4h-2zm2 4h2v5h-2zm-4 5h4v2h-4zm-3-2h3v2h-3zm-4 2h4v2H7zm-2-2h2v2H5zm-2-8h2v8H3zm2-2h2v2H5zm2-2h4v2H7zm5-3h2v2h-2zm2-2h2v2h-2z"/></svg>
                   <span class="pr-cat-n">Food</span>
                 </div>
                 <p class="pr-cat-d">The cold chain breaks and chilled food goes to waste. Households without reserves struggle to find safe food.</p>
@@ -2436,13 +2338,7 @@
 
               <div class="pr-cat pr-cat--finance">
                 <div class="pr-cat-h">
-                  <span class="pr-cat-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-                      <line x1="1" y1="10" x2="23" y2="10"/>
-                    </svg>
-                  </span>
+                  <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M19 20H9v-2h10v2ZM9 9h7v2H9v2h7v2H9v3H7v-3H5v-2h2v-2H5V9h2V6h2v3Zm10-3H9V4h10v2Z"/></svg>
                   <span class="pr-cat-n">Finance</span>
                 </div>
                 <p class="pr-cat-d">Card and digital payments stop. Cash becomes the only option. Shops set their own limits, and access turns unequal.</p>
@@ -2450,12 +2346,7 @@
 
               <div class="pr-cat pr-cat--water">
                 <div class="pr-cat-h">
-                  <span class="pr-cat-ico">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-                    </svg>
-                  </span>
+                  <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M11 1h2v1h-2zM11 2h2v1h-2zM11 3h2v1h-2zM11 4h2v1h-2zM9 5h2v1h-2zM13 5h2v1h-2zM9 6h2v1h-2zM13 6h2v1h-2zM7 7h2v1h-2zM15 7h2v1h-2zM7 8h2v1h-2zM15 8h2v1h-2zM5 9h2v1h-2zM17 9h2v1h-2zM5 10h2v1h-2zM17 10h2v1h-2zM3 11h2v1h-2zM19 11h2v1h-2zM3 12h2v1h-2zM19 12h2v1h-2zM3 13h2v1h-2zM19 13h2v1h-2zM3 14h2v1h-2zM19 14h2v1h-2zM3 15h2v1h-2zM19 15h2v1h-2zM3 16h2v1h-2zM19 16h2v1h-2zM5 17h2v1h-2zM17 17h2v1h-2zM5 18h2v1h-2zM17 18h2v1h-2zM7 19h2v1h-2zM15 19h2v1h-2zM7 20h2v1h-2zM15 20h2v1h-2zM9 21h6v1h-6zM9 22h6v1h-6z"/></svg>
                   <span class="pr-cat-n">Water</span>
                 </div>
                 <p class="pr-cat-d">Water pressure drops and sewers can overflow. Toilets, showers and cleaning stop working, which brings health risks.</p>
@@ -2533,16 +2424,7 @@
           <div class="pr-cats pr-cats--3">
             <div class="pr-cat pr-cat--store">
               <div class="pr-cat-h">
-                <span class="pr-cat-ico">
-                  <!-- warehouse -->
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
-                    <path d="M6 18h12"/>
-                    <path d="M6 14h12"/>
-                    <rect x="6" y="10" width="12" height="12"/>
-                  </svg>
-                </span>
+                <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 10h12v2H6z"/><path d="M6 10h2v10H6zm2 5h8v2H8zm-6 5h20v2H2zm14-10h2v10h-2z"/><path d="M2 6h2v16H2z"/><path d="M2 6h4v2H2zm4-2h4v2H6zm8 0h4v2h-4zm4 2h4v2h-4zm-8-4h4v2h-4z"/><path d="M20 6h2v16h-2z"/></svg>
                 <span class="pr-cat-n">Stores</span>
               </div>
               <p class="pr-cat-d">Surplus rooftop solar, collected from the neighbourhood.</p>
@@ -2550,16 +2432,7 @@
 
             <div class="pr-cat pr-cat--share">
               <div class="pr-cat-h">
-                <span class="pr-cat-ico">
-                  <!-- two-way arrows -->
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="17 1 21 5 17 9"/>
-                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                    <polyline points="7 23 3 19 7 15"/>
-                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-                  </svg>
-                </span>
+                <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M16 4h2v6h-2zm-2-2h2v2h-2zm0 2h2v8h-2zM4 8H2v5h2z"/><path d="M4 6h16v2H4zm4 14H6v-6h2zm2 2H8v-2h2zm0-2H8v-8h2zm10-4h2v-5h-2z"/><path d="M20 18H4v-2h16z"/></svg>
                 <span class="pr-cat-n">Redistributes</span>
               </div>
               <p class="pr-cat-d">Back to the neighbourhood at peak demand.</p>
@@ -2567,13 +2440,7 @@
 
             <div class="pr-cat pr-cat--backup">
               <div class="pr-cat-h">
-                <span class="pr-cat-ico">
-                  <!-- charging battery -->
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" y1="11" x2="22" y2="13"/>
-                  </svg>
-                </span>
+                <svg class="px pr-cat-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 5h14v2H4zm0 12h14v2H4zM2 7h2v10H2zm16-2h2v14h-2zm2 4h2v6h-2zM6 9h2v6H6zm4 0h2v6h-2zm4 0h2v6h-2z"/></svg>
                 <span class="pr-cat-n">Backs up</span>
               </div>
               <p class="pr-cat-d">Critical loads when the grid goes dark.</p>
@@ -2790,13 +2657,7 @@
         <div class="pr-ops">
           <article class="pr-op">
             <div class="pr-op-h">
-              <span class="pr-op-ico" aria-hidden="true">
-                <!-- lightning -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
-                </svg>
-              </span>
+              <svg class="px pr-op-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 13h8v6h2v2h-2v2h-2v-8H2v-4h2v2Zm12 6h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2v-2h2v2Zm-6-6h8v4h-2v-2h-8V5h-2V3h2V1h2v8Zm-8 2H4V9h2v2Zm2-2H6V7h2v2Zm2-2H8V5h2v2Z"/></svg>
               <div>
                 <span class="pr-step-num">Mode 01</span>
                 <h3 class="pr-op-t">Life as Usual (LaU)</h3>
@@ -2807,20 +2668,7 @@
 
           <article class="pr-op pr-op--crisis">
             <div class="pr-op-h">
-              <span class="pr-op-ico" aria-hidden="true">
-                <!-- siren -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 18v-6a5 5 0 1 1 10 0v6"/>
-                  <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/>
-                  <path d="M21 12h1"/>
-                  <path d="M18.5 4.5 18 5"/>
-                  <path d="M2 12h1"/>
-                  <path d="M12 2v1"/>
-                  <path d="m4.929 4.929.707.707"/>
-                  <path d="M12 12v6"/>
-                </svg>
-              </span>
+              <svg class="px pr-op-ico" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 11h2v5H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v5h-2zM6 16h12v2H6zm-2 4h16v2H4zm0-2h2v2H4zm14 0h2v2h-2zm-7-6h2v4h-2zm9-1h3v2h-3zM1 11h3v2H1zm5-6h2v2H6zm10 0h2v2h-2zm2-2h2v2h-2zM4 3h2v2H4zm7-1h2v3h-2z"/></svg>
               <div>
                 <span class="pr-step-num">Mode 02</span>
                 <h3 class="pr-op-t">Crisis mode</h3>
@@ -2951,11 +2799,7 @@
 
         <span class="pr-cmp-line" aria-hidden="true"></span>
         <span class="pr-cmp-knob" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 6 3 12 9 18"/>
-            <polyline points="15 6 21 12 15 18"/>
-          </svg>
+          <svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 15v2H8v-2h2Zm6 2h-2v-2h2v2Zm-8-2H6v-2h2v2Zm10 0h-2v-2h2v2ZM6 13H4v-2h2v2Zm14 0h-2v-2h2v2ZM8 11H6V9h2v2Zm10 0h-2V9h2v2Zm-8-2H8V7h2v2Zm6 0h-2V7h2v2Z"/></svg>
         </span>
         <input class="pr-cmp-range" type="range" min="0" max="100" value="50" step="1"
                aria-label="Compare the battery in life as usual and in a crisis: left shows life as usual, right shows crisis. Press Enter to slide fully to one side." />
@@ -3255,7 +3099,7 @@
 
         <div class="pr-map-rows">
           <div class="pr-map-row" data-key="ministry" style="--bulge: 0.259;">
-            <span class="pr-map-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+            <span class="pr-map-node pr-brick" aria-hidden="true"><span class="pr-brick-studs"></span><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 18h2v4H1zm2-2h2v2H3zm2-2h6v2H5zm6-2h2v2h-2zm-6 6h4v2H5zm4 2h4v2H9zm4-2h4v2h-4zm4-2h2v2h-2zm2-8h2v8h-2zm0-4h2v4h-2zm-2-2h2v2h-2zm-4 2h4v2h-4zM7 6h6v2H7zM5 8h2v2H5zm-2 2h2v4H3z"/></svg></span>
             <div class="pr-map-who">
               <span class="pr-map-k">National government</span>
               <h3 class="pr-map-t">Ministries of Climate Policy and Green Growth, and Defence</h3>
@@ -3265,10 +3109,10 @@
               <li>Define the ownership model and how batteries take part in the energy market</li>
               <li>Provide subsidies for pilots and scale-up</li>
             </ul>
-            <div class="pr-map-linkrow"><span class="pr-map-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Funding for pilots</span></div>
+            <div class="pr-map-linkrow"><span class="pr-map-link"><svg class="px px--12" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M16 4h2v16h-2zm-2 10h2v4h-2zm-2 0h2v2h-2zm6 0h2v4h-2zm2 0h2v2h-2zM6 20h2V4H6zM4 10h2V6H4zm-2 0h2V8H2zm6 0h2V6H8zm2 0h2V8h-2z"/></svg>Funding for pilots</span></div>
           </div>
           <div class="pr-map-row" data-key="city" style="--bulge: 0.707;">
-            <span class="pr-map-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span>
+            <span class="pr-map-node pr-brick" aria-hidden="true"><span class="pr-brick-studs"></span><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 2h14v2H5zm0 18h14v2H5zM3 4h2v16H3zm16 0h2v16h-2zM7 6h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm-1 4h4v2h-4zm5-4h2v2h-2z"/></svg></span>
             <div class="pr-map-who">
               <span class="pr-map-k">Local government</span>
               <h3 class="pr-map-t">Municipality (Gemeente Amsterdam)</h3>
@@ -3278,10 +3122,10 @@
               <li>Make sure residents understand the benefits and the governance</li>
               <li>Allocate funds or co-finance pilots and first deployments</li>
             </ul>
-            <div class="pr-map-linkrow"><span class="pr-map-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Benefits &amp; governance</span></div>
+            <div class="pr-map-linkrow"><span class="pr-map-link"><svg class="px px--12" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M16 4h2v16h-2zm-2 10h2v4h-2zm-2 0h2v2h-2zm6 0h2v4h-2zm2 0h2v2h-2zM6 20h2V4H6zM4 10h2V6H4zm-2 0h2V8H2zm6 0h2V6H8zm2 0h2V8h-2z"/></svg>Benefits &amp; governance</span></div>
           </div>
           <div class="pr-map-row" data-key="community" style="--bulge: 0.966;">
-            <span class="pr-map-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="pr-map-node pr-brick" aria-hidden="true"><span class="pr-brick-studs"></span><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 2h6v2H5zm10 0h4v2h-4zM5 10h6v2H5zm10 0h4v2h-4zm4-6h2v6h-2zm-8 0h2v6h-2zM3 4h2v6H3zM0 18h2v4H0zm14 0h2v4h-2zm8 0h2v4h-2zM4 14h8v2H4zm12 0h4v2h-4zM2 16h2v2H2zm10 0h2v2h-2zm8 0h2v2h-2z"/></svg></span>
             <div class="pr-map-who">
               <span class="pr-map-k">Residents</span>
               <h3 class="pr-map-t">Communities</h3>
@@ -3291,10 +3135,10 @@
               <li>Identify which buildings matter most during an outage</li>
               <li>Act as co-owners of the community battery</li>
             </ul>
-            <div class="pr-map-linkrow"><span class="pr-map-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Sites &amp; critical buildings</span></div>
+            <div class="pr-map-linkrow"><span class="pr-map-link"><svg class="px px--12" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M16 4h2v16h-2zm-2 10h2v4h-2zm-2 0h2v2h-2zm6 0h2v4h-2zm2 0h2v2h-2zM6 20h2V4H6zM4 10h2V6H4zm-2 0h2V8H2zm6 0h2V6H8zm2 0h2V8h-2z"/></svg>Sites &amp; critical buildings</span></div>
           </div>
           <div class="pr-map-row" data-key="grid" style="--bulge: 0.966;">
-            <span class="pr-map-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+            <span class="pr-map-node pr-brick" aria-hidden="true"><span class="pr-brick-studs"></span><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 13h8v6h2v2h-2v2h-2v-8H2v-4h2v2Zm12 6h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2v-2h2v2Zm-6-6h8v4h-2v-2h-8V5h-2V3h2V1h2v8Zm-8 2H4V9h2v2Zm2-2H6V7h2v2Zm2-2H8V5h2v2Z"/></svg></span>
             <div class="pr-map-who">
               <span class="pr-map-k">Infrastructure</span>
               <h3 class="pr-map-t">Grid operators</h3>
@@ -3304,10 +3148,10 @@
               <li>Work with manufacturers on grid forming, protection and islanding</li>
               <li>Find where community batteries deliver the most value</li>
             </ul>
-            <div class="pr-map-linkrow"><span class="pr-map-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Grid forming &amp; installation</span></div>
+            <div class="pr-map-linkrow"><span class="pr-map-link"><svg class="px px--12" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M16 4h2v16h-2zm-2 10h2v4h-2zm-2 0h2v2h-2zm6 0h2v4h-2zm2 0h2v2h-2zM6 20h2V4H6zM4 10h2V6H4zm-2 0h2V8H2zm6 0h2V6H8zm2 0h2V8h-2z"/></svg>Grid forming &amp; installation</span></div>
           </div>
           <div class="pr-map-row" data-key="battery" style="--bulge: 0.707;">
-            <span class="pr-map-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/></svg></span>
+            <span class="pr-map-node pr-brick" aria-hidden="true"><span class="pr-brick-studs"></span><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 5h14v2H4zm0 12h14v2H4zM2 7h2v10H2zm16-2h2v14h-2zm2 4h2v6h-2zM6 9h2v6H6zm4 0h2v6h-2zm4 0h2v6h-2z"/></svg></span>
             <div class="pr-map-who">
               <span class="pr-map-k">Industry</span>
               <h3 class="pr-map-t">Battery manufacturers and providers</h3>
@@ -3317,10 +3161,10 @@
               <li>Handle installation, maintenance and safety together with grid operators</li>
               <li>Keep developing and improving the technology</li>
             </ul>
-            <div class="pr-map-linkrow"><span class="pr-map-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Co-developing technology</span></div>
+            <div class="pr-map-linkrow"><span class="pr-map-link"><svg class="px px--12" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M16 4h2v16h-2zm-2 10h2v4h-2zm-2 0h2v2h-2zm6 0h2v4h-2zm2 0h2v2h-2zM6 20h2V4H6zM4 10h2V6H4zm-2 0h2V8H2zm6 0h2V6H8zm2 0h2V8h-2z"/></svg>Co-developing technology</span></div>
           </div>
           <div class="pr-map-row" data-key="research" style="--bulge: 0.259;">
-            <span class="pr-map-node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <span class="pr-map-node pr-brick" aria-hidden="true"><span class="pr-brick-studs"></span><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M22 22h-2v-2h2v2Zm-2-2h-2v-2h2v2Zm-6-2H6v-2h8v2Zm4 0h-2v-2h2v2ZM6 16H4v-2h2v2Zm10 0h-2v-2h2v2ZM4 14H2V6h2v8Zm14 0h-2V6h2v8ZM6 6H4V4h2v2Zm10 0h-2V4h2v2Zm-2-2H6V2h8v2Z"/></svg></span>
             <div class="pr-map-who">
               <span class="pr-map-k">Knowledge</span>
               <h3 class="pr-map-t">Education and research institutes</h3>
@@ -3561,13 +3405,13 @@
       <li><a href="#pr-impact">Impact &amp; Outcomes</a></li>
     </ul>
     <button class="pr-fnav-btn" type="button" aria-expanded="false" aria-controls="prFnavList">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 5h12v2H10zm0 4h8v2h-8zm0 4h12v2H10zm0 4h8v2h-8zm-4-6H4V9h2v2ZM4 9H2V7h2v2Zm4 0H6V7h2v2ZM6 7H4V5h2v2Zm-2 6h2v2H4zm0 4h2v2H4zm-2 0v-2h2v2zm4 0v-2h2v2z"/></svg>
       <span>Sections</span>
     </button>
   </nav>
 
   <div class="pr-lightbox" id="prLightbox" hidden>
-    <button class="pr-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <button class="pr-lightbox-close" type="button" aria-label="Close"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z"/></svg></button>
     <div class="pr-lightbox-body" id="prLightboxBody"></div>
   </div>
 

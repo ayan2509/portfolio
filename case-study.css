@@ -97,7 +97,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: color 0.18s, border-color 0.18s, transform 0.35s var(--spring);
 }
 .icon-btn:hover { color: var(--text); border-color: var(--text); }
-.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn svg:not(.px) { width: 16px; height: 16px; }   /* older icons only; svg.px (tokens/base.css) sizes the pixel ones */
 .theme-btn:hover { transform: rotate(30deg) scale(1.06); }
 .ico-sun  { display: none; }
 .ico-moon { display: block; }
@@ -389,12 +389,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   letter-spacing: 0.08em;
   color: var(--pr-dim);
   transition: color 0.2s ease, border-color 0.2s ease;
-}
-.pr-chip svg {
-  width: 10px;
-  height: 10px;
-  margin-left: 3px;
-  vertical-align: -1px;
 }
 .pr-zoom:hover .pr-chip {
   color: var(--text);
@@ -1120,7 +1114,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 5.5px 16px;   /* 37px tall around the 24px pixel icon: (37 − 2 border − 24) / 2 */
   border-radius: 999px;
   border: 1px solid var(--pr-line);
   background: var(--pr-head);
@@ -1135,7 +1129,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   box-shadow: var(--shadow-layer);
 }
 
-.pr-fnav-btn svg { width: 15px; height: 15px; }
+.pr-fnav-btn svg:not(.px) { width: 15px; height: 15px; }
 .pr-fnav-btn:focus-visible,
 .pr-fnav-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -1489,4 +1483,44 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 @media (prefers-reduced-motion: reduce) {
   .pr-fnav, .pr-fnav-list { transition: none; animation: none; }
+}
+
+/* ── Brick tile (.pr-brick + .pr-brick-studs) ─────────────────────
+   A 48px tile holding one 24px pixel icon, centred: solid 2px outline
+   in the icon colour (--pr-head), so the tile line matches the icon's
+   pixel weight, on the --surface fill. Two 12×6 studs stand on its
+   top edge (<span class="pr-brick-studs"> as the tile's first child).
+   From Powering Resilience's stakeholder map; also Practising Parity's
+   channel scores. */
+.pr-brick {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--pr-head);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--pr-head);
+}
+.pr-brick-studs {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+.pr-brick-studs::before,
+.pr-brick-studs::after {
+  content: '';
+  width: 12px;
+  height: 6px;
+  box-sizing: border-box;
+  border: 2px solid var(--pr-head);
+  border-bottom: 0;
+  background: var(--surface);
 }

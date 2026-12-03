@@ -386,6 +386,16 @@ Two options compared on the same attributes are one table, never two boxes. Each
 ### Chips / tags
 The label style (Instrument Sans 600, 11px, uppercase, 0.1em), muted, with a 1px hairline border, 4px corners and 4px × 8px padding. In inline tag lists they are separated by a pink `·`.
 
+### Icons
+Every icon on the site is a Pixelarticon (the free set, npm `pixelarticons`, MIT; licence in `licenses/pixelarticons-LICENSE.txt`), inline SVG with `fill="currentColor"` and `shape-rendering: crispEdges`. One shared rule, `svg.px` in `tokens/base.css` (loaded on every page), sets them at 24px; `.px--12` only for the stakeholder link arrows. The icons sit on a 24-unit grid, so any other size lands between pixels and blurs. Outside brick tiles they sit inline, with no circle or tinted background, or inside a diagram's existing shape at a fixed 24px (never a percentage of the shape). Every icon is a set icon used as drawn; no combination icons. The one exception is water, a drop drawn on the same grid in 2-unit strokes, because the set has none.
+- **Brick tile (shared component):** `.pr-brick` with a `.pr-brick-studs` first child, in `case-study.css`. Used on the Powering Resilience stakeholder map, the Practising Parity channel scores and the Everyday Allies ecosystem map. A 48px tile, outlined (tile and both 12×6 studs) in a solid 2px line in the icon colour (`--pr-head`), so the tile line matches the icon's pixel weight, on the `--surface` fill, with the 24px icon centred. Pages add only their own placement; they never re-style the tile.
+- **Powering Resilience:** water → drop (drawn), transport → `bus`, healthcare → `cross` (the outlined medical cross), finance → `euro`, communication → `cellular-signal-0`, backs up → `battery-full`. The stakeholder map's nodes are brick tiles.
+- **Practising Parity:** the channel scores sit on brick tiles (Posters → `image`, People Partner → `users`, Voting station → `checkbox-on`, Quarterly session → `calendar-2`). The Implementation Plan tree keeps its circles (`reload`, `clock`, `file-text`), and the Legal & Ethical flow keeps its 44px squares (`pencil`, `check-double`, `scan-barcode`, `shapes`, `list-box`). The chatbot mockup keeps its own icons.
+- **Everyday Allies:** the ecosystem map's channel nodes are brick tiles (Universities → `university`, Schools → `backpack`, Local hubs and public buildings → `building-community`, Corporates → `briefcase`); the vision film placeholder → `play`.
+- **Indic Keyboard:** the video button (44px) and the centre flash use `play` / `pause`.
+- **UI controls (every page):** theme toggle → `sun` / `moon`; Sections → `bulletlist` (the shared pill is 37px tall: 5.5px block padding around the 24px icon); lightbox close → `close`; the homepage email row → `copy` / `check` in a 24px box.
+- **Exceptions:** mockups keep their own icons (the Battery Planner on Powering Resilience, the chatbot on Practising Parity). Diagram marks such as legend dots are drawings, not icons.
+
 ### Navigation
 Muted 15px links in pill hit-areas. On hover the link turns to the text colour on a `--border` tint. The theme toggle is a 38px circular icon button. On phones the header drops the logo.
 

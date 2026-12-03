@@ -235,7 +235,6 @@
       transition: color 0.18s, border-color 0.18s, transform 0.35s var(--spring);
     }
     .theme-btn:hover { color: var(--text); border-color: var(--text); transform: rotate(30deg) scale(1.06); }
-    .theme-btn svg { width: 16px; height: 16px; }
 
     /* sun shows in dark mode, moon shows in light mode */
     .ico-sun  { display: none; }
@@ -674,8 +673,7 @@
     .contact-row-label { font: var(--weight-label) var(--type-caption) var(--font-label); font-variant-numeric: tabular-nums; letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted); }
     .contact-row-v { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .contact-row-value { min-width: 0; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); overflow-wrap: anywhere; }
-    .contact-row-icon { flex: none; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--accent-body); }
-    .contact-row-icon svg { width: 20px; height: 20px; }
+    .contact-row-icon { flex: none; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--accent-body); }
     .contact-row .ico-check { display: none; }
     .contact-row.copied .ico-copy { display: none; }
     .contact-row.copied .ico-check { display: block; }
@@ -772,19 +770,9 @@
       <div class="header-right">
         <button class="theme-btn" id="themeBtn" aria-label="Switch colour scheme">
           <!-- Sun icon — visible in dark mode -->
-          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1"  x2="12" y2="3"/>  <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1"  y1="12" x2="3"  y2="12"/>  <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
+          <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
           <!-- Moon icon — visible in light mode -->
-          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
+          <svg class="px ico-moon" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M18 22H8v-2h10v2ZM8 20H6v-2h2v2Zm12 0h-2v-2h2v2ZM6 18H4v-2h2v2Zm16 0h-2v-4h-2v-2h2v-2h2v8ZM4 16H2V6h2v10Zm14 0h-6v-2h6v2Zm-6-2h-2v-2h2v2Zm-2-2H8V6h2v6ZM6 6H4V4h2v2Zm8-2h-2v2h-2V4H6V2h8v2Z"/></svg>
         </button>
       </div>
 
@@ -1058,8 +1046,8 @@
               <span class="contact-row-v">
                 <span class="contact-row-value">ayanbarua18@gmail.com</span>
                 <span class="contact-row-icon" aria-hidden="true">
-                  <svg class="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-                  <svg class="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  <svg class="px ico-copy" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M8 6h12v2H8zM4 2h12v2H4zm2 6h2v12H6zM2 4h2v12H2zm6 16h12v2H8zM20 8h2v12h-2zm-4-4h2v2h-2zM4 16h2v2H4z"/></svg>
+                  <svg class="px ico-check" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg>
                 </span>
               </span>
             </button>
