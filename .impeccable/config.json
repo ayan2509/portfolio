@@ -67,7 +67,28 @@
         "rule": "design-system-color",
         "value": "rgba(0, 0, 0, 0.88)",
         "createdAt": "2026-12-08T17:57:01.507Z",
-        "reason": "User confirmed: lightbox dark scrim (case-study.css .pr-lightbox), dark in both themes"
+        "reason": "User confirmed: lightbox dark scrim (case-study.css .pr-lightbox), dark in both themes",
+        "files": [
+          "case-study.css"
+        ]
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "createdAt": "2026-12-08T18:01:38.794Z",
+        "reason": "User confirmed: case-study.css stud-texture mask gradient colour, sets transparency only",
+        "files": [
+          "case-study.css"
+        ]
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0, 0, 0, 0.4)",
+        "createdAt": "2026-12-08T18:01:38.869Z",
+        "reason": "User confirmed: case-study.css stud-texture mask gradient stop and lightbox close-button background on the dark scrim",
+        "files": [
+          "case-study.css"
+        ]
       }
     ]
   }
