@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Crafting Conviviality: transforming schools into vibrant learning centres through community-led participatory design." />
   <title>Crafting Conviviality · Ayan</title>
@@ -9,6 +11,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/typography.css" />
+  <link rel="stylesheet" href="../tokens/spacing.css" />
+  <link rel="stylesheet" href="../tokens/motion.css" />
+  <link rel="stylesheet" href="../tokens/effects.css" />
+  <link rel="stylesheet" href="../tokens/base.css" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../case-study.css" />
   <!-- Built on the shared case-study layer. Add page-only styles in a <style>
@@ -58,9 +66,9 @@
         </div>
       </div>
 
-      <!-- Placeholder: drop ../images/projects/crafting-conviviality/hero.jpg in and it takes over -->
+      <!-- Placeholder: drop ../images/projects/crafting-conviviality/hero.webp in and it takes over -->
       <div class="pr-ph pr-hero-stage">
-        <img src="../images/projects/crafting-conviviality/hero.jpg" alt="Children playing on the school grounds in Bandarbadi, Bihar, around a volleyball net and swings they helped build" />
+        <img src="../images/projects/crafting-conviviality/hero.webp" alt="Children playing on the school grounds in Bandarbadi, Bihar, around a volleyball net and swings they helped build" width="1552" height="1164" fetchpriority="high" />
         <span class="pr-ph-label">Hero image</span>
       </div>
 
@@ -86,10 +94,10 @@
       </div>
 
       <div class="pr-col-r">
-        <!-- Placeholder: drop ../images/projects/crafting-conviviality/context-classroom.jpg in and it takes over -->
+        <!-- Placeholder: drop ../images/projects/crafting-conviviality/context-classroom.webp in and it takes over -->
         <figure class="pr-fig">
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/context-classroom.jpg" alt="An empty classroom in Bandarbadi, Bihar, with a single plastic chair and a blackboard" />
+            <img src="../images/projects/crafting-conviviality/context-classroom.webp" alt="An empty classroom in Bandarbadi, Bihar, with a single plastic chair and a blackboard" width="1600" height="1200" />
             <span class="pr-ph-label">Classroom photo</span>
           </div>
           <figcaption class="pr-cap">A classroom in Bandarbadi, Bihar. One room, one teacher, every grade.</figcaption>
@@ -115,9 +123,9 @@
         <div class="pr-step">
           <span class="pr-step-num">01</span>
           <span class="pr-step-t">Field immersion</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-01-field.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-01-field.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-01-field.jpg" alt="A team member looking out over the fields on the way to a village" />
+            <img src="../images/projects/crafting-conviviality/process-01-field.webp" alt="A team member looking out over the fields on the way to a village" width="696" height="928" loading="lazy" />
             <span class="pr-ph-label">Village survey</span>
           </div>
           <span class="pr-step-c">Surveying Nimbugudi, Bandarbadi and Galgaliya, and talking with parents and children about school.</span>
@@ -125,9 +133,9 @@
         <div class="pr-step">
           <span class="pr-step-num">02</span>
           <span class="pr-step-t">Synthesis</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-02-synthesis.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-02-synthesis.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-02-synthesis.jpg" alt="A wall of colour-coded sticky notes from the field study" />
+            <img src="../images/projects/crafting-conviviality/process-02-synthesis.webp" alt="A wall of colour-coded sticky notes from the field study" width="696" height="522" loading="lazy" />
             <span class="pr-ph-label">Sticky-note wall</span>
           </div>
           <span class="pr-step-c">Mapping stakeholders and pain points on a sticky-note wall.</span>
@@ -135,9 +143,9 @@
         <div class="pr-step">
           <span class="pr-step-num">03</span>
           <span class="pr-step-t">A day in the life</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-03-day.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-03-day.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-03-day.jpg" alt="Children lined up along the veranda with their plates, waiting for the mid-day meal" />
+            <img src="../images/projects/crafting-conviviality/process-03-day.webp" alt="Children lined up along the veranda with their plates, waiting for the mid-day meal" width="696" height="928" loading="lazy" />
             <span class="pr-ph-label">Mid-day meal</span>
           </div>
           <span class="pr-step-c">Narrowing in on one school in Bandarbadi to watch lessons, mealtimes and how children treat one another.</span>
@@ -145,9 +153,9 @@
         <div class="pr-step">
           <span class="pr-step-num">04</span>
           <span class="pr-step-t">Speculating futures</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-04-futures.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-04-futures.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-04-futures.jpg" alt="Children bent over their papers, drawing their ideal school on the floor" />
+            <img src="../images/projects/crafting-conviviality/process-04-futures.webp" alt="Children bent over their papers, drawing their ideal school on the floor" width="696" height="522" loading="lazy" />
             <span class="pr-ph-label">Ideal school drawings</span>
           </div>
           <span class="pr-step-c">Children drew their ideal school, showing what was missing.</span>
@@ -158,9 +166,9 @@
         <div class="pr-step">
           <span class="pr-step-num">05</span>
           <span class="pr-step-t">Prototyping</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-05-prototyping.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-05-prototyping.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-05-prototyping.jpg" alt="Boys gathered around clay-and-stick models of swings and benches" />
+            <img src="../images/projects/crafting-conviviality/process-05-prototyping.webp" alt="Boys gathered around clay-and-stick models of swings and benches" width="696" height="928" loading="lazy" />
             <span class="pr-ph-label">Clay swing model</span>
           </div>
           <span class="pr-step-c">Clay, ice cream sticks and yarn turned the drawings into models.</span>
@@ -168,9 +176,9 @@
         <div class="pr-step">
           <span class="pr-step-num">06</span>
           <span class="pr-step-t">Card sorting</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-06-cards.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-06-cards.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-06-cards.jpg" alt="A child arranging illustrated cards on the floor" />
+            <img src="../images/projects/crafting-conviviality/process-06-cards.webp" alt="A child arranging illustrated cards on the floor" width="696" height="834" loading="lazy" />
             <span class="pr-ph-label">Card sorting</span>
           </div>
           <span class="pr-step-c">Choosing what to build first: play infrastructure and basic amenities.</span>
@@ -178,9 +186,9 @@
         <div class="pr-step">
           <span class="pr-step-num">07</span>
           <span class="pr-step-t">Built by the children</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-07-build.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-07-build.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-07-build.jpg" alt="Boys lashing a tyre to a metal frame with rope" />
+            <img src="../images/projects/crafting-conviviality/process-07-build.webp" alt="Boys lashing a tyre to a metal frame with rope" width="696" height="522" loading="lazy" />
             <span class="pr-ph-label">Building the hoop</span>
           </div>
           <span class="pr-step-c">Tyres, bamboo and rope became a basketball hoop, swings and a volleyball court. We guided; the children built.</span>
@@ -188,9 +196,9 @@
         <div class="pr-step">
           <span class="pr-step-num">08</span>
           <span class="pr-step-t">Be the change</span>
-          <!-- Placeholder: ../images/projects/crafting-conviviality/process-08-murals.jpg -->
+          <!-- Placeholder: ../images/projects/crafting-conviviality/process-08-murals.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/process-08-murals.jpg" alt="Children painting flowers and butterflies on the school wall" />
+            <img src="../images/projects/crafting-conviviality/process-08-murals.webp" alt="Children painting flowers and butterflies on the school wall" width="696" height="522" loading="lazy" />
             <span class="pr-ph-label">Wall murals</span>
           </div>
           <span class="pr-step-c">Painting walls and murals to give the school some character.</span>
@@ -213,9 +221,9 @@
       <!-- three cards of equal weight, each a photo, a title and three items -->
       <div class="pr-vs pr-vs--3 pr-vs--bullets fv-anim" style="--vs-rows:5">
         <div class="pr-vs-card" style="--i:0">
-          <!-- Placeholder: drop ../images/projects/crafting-conviviality/observed-school.jpg in and it takes over -->
+          <!-- Placeholder: drop ../images/projects/crafting-conviviality/observed-school.webp in and it takes over -->
           <div class="pr-ph pr-vs-photo">
-            <img src="../images/projects/crafting-conviviality/observed-school.jpg" alt="The school grounds in Bandarbadi, open on all sides with no fence" />
+            <img src="../images/projects/crafting-conviviality/observed-school.webp" alt="The school grounds in Bandarbadi, open on all sides with no fence" width="1200" height="900" loading="lazy" />
             <span class="pr-ph-label">School grounds</span>
           </div>
           <h3 class="pr-vs-h">The school</h3>
@@ -240,9 +248,9 @@
         </div>
 
         <div class="pr-vs-card" style="--i:1">
-          <!-- Placeholder: drop ../images/projects/crafting-conviviality/observed-children.jpg in and it takes over -->
+          <!-- Placeholder: drop ../images/projects/crafting-conviviality/observed-children.webp in and it takes over -->
           <div class="pr-ph pr-vs-photo">
-            <img src="../images/projects/crafting-conviviality/observed-children.jpg" alt="Children at the school in Bandarbadi" />
+            <img src="../images/projects/crafting-conviviality/observed-children.webp" alt="Children at the school in Bandarbadi" width="1200" height="900" loading="lazy" />
             <span class="pr-ph-label">Children at school</span>
           </div>
           <h3 class="pr-vs-h">The children</h3>
@@ -267,9 +275,9 @@
         </div>
 
         <div class="pr-vs-card" style="--i:2">
-          <!-- Placeholder: drop ../images/projects/crafting-conviviality/observed-community.jpg in and it takes over -->
+          <!-- Placeholder: drop ../images/projects/crafting-conviviality/observed-community.webp in and it takes over -->
           <div class="pr-ph pr-vs-photo">
-            <img src="../images/projects/crafting-conviviality/observed-community.jpg" alt="Two team members sitting with a mother and her children on the floor of their home, going through survey sheets" />
+            <img src="../images/projects/crafting-conviviality/observed-community.webp" alt="Two team members sitting with a mother and her children on the floor of their home, going through survey sheets" width="1200" height="900" loading="lazy" />
             <span class="pr-ph-label">Family visit</span>
           </div>
           <h3 class="pr-vs-h">Parents and community</h3>
@@ -317,21 +325,21 @@
       </ul>
 
       <!-- Activities: one column each. Placeholders: drop each
-           ../images/projects/crafting-conviviality/activity-*.jpg in and it takes over -->
+           ../images/projects/crafting-conviviality/activity-*.webp in and it takes over -->
       <ol class="pr-acts fv-anim" aria-label="Activities">
         <li class="pr-act" style="--i:0">
           <h3 class="pr-act-k">01. Speculating Futures</h3>
           <div class="pr-act-media">
             <div class="pr-ph pr-act-top">
-              <img src="../images/projects/crafting-conviviality/activity-01-drawing.jpg" alt="Two girls showing their drawings of an ideal school" />
+              <img src="../images/projects/crafting-conviviality/activity-01-drawing.webp" alt="Two girls showing their drawings of an ideal school" width="1378" height="1034" loading="lazy" />
               <span class="pr-ph-label">Children drawing</span>
             </div>
             <div class="pr-ph">
-              <img src="../images/projects/crafting-conviviality/activity-01-drawing-1.jpg" alt="A child’s drawing of a colourful school with arched doorways, a tree and a toilet" />
+              <img src="../images/projects/crafting-conviviality/activity-01-drawing-1.webp" alt="A child’s drawing of a colourful school with arched doorways, a tree and a toilet" width="680" height="510" loading="lazy" />
               <span class="pr-ph-label">Drawing 1</span>
             </div>
             <div class="pr-ph">
-              <img src="../images/projects/crafting-conviviality/activity-01-drawing-2.jpg" alt="Two drawings of a school with coloured classrooms and a garden" />
+              <img src="../images/projects/crafting-conviviality/activity-01-drawing-2.webp" alt="Two drawings of a school with coloured classrooms and a garden" width="680" height="907" loading="lazy" />
               <span class="pr-ph-label">Drawing 2</span>
             </div>
           </div>
@@ -349,15 +357,15 @@
           <h3 class="pr-act-k">02. Crafting Conviviality</h3>
           <div class="pr-act-media">
             <div class="pr-ph pr-act-top">
-              <img src="../images/projects/crafting-conviviality/activity-02-modelling.jpg" alt="Children sitting in a circle on the classroom floor, making clay models" />
+              <img src="../images/projects/crafting-conviviality/activity-02-modelling.webp" alt="Children sitting in a circle on the classroom floor, making clay models" width="1378" height="1034" loading="lazy" />
               <span class="pr-ph-label">Modelling on the floor</span>
             </div>
             <div class="pr-ph">
-              <img src="../images/projects/crafting-conviviality/activity-02-pieces.jpg" alt="Early clay pieces: a ball, a cricket bat and a seat for a swing" />
+              <img src="../images/projects/crafting-conviviality/activity-02-pieces.webp" alt="Early clay pieces: a ball, a cricket bat and a seat for a swing" width="680" height="510" loading="lazy" />
               <span class="pr-ph-label">Clay pieces</span>
             </div>
             <div class="pr-ph">
-              <img src="../images/projects/crafting-conviviality/activity-02-swing.jpg" alt="A model swing made from clay, ice cream sticks and yarn" />
+              <img src="../images/projects/crafting-conviviality/activity-02-swing.webp" alt="A model swing made from clay, ice cream sticks and yarn" width="680" height="510" loading="lazy" />
               <span class="pr-ph-label">Clay-and-stick swing</span>
             </div>
           </div>
@@ -374,15 +382,15 @@
           <h3 class="pr-act-k">03. Card Sorting</h3>
           <div class="pr-act-media">
             <div class="pr-ph pr-act-top">
-              <img src="../images/projects/crafting-conviviality/activity-03-sorting.jpg" alt="A child laying out illustrated cards on the floor" />
+              <img src="../images/projects/crafting-conviviality/activity-03-sorting.webp" alt="A child laying out illustrated cards on the floor" width="774" height="774" loading="lazy" />
               <span class="pr-ph-label">Laying out cards</span>
             </div>
             <div class="pr-ph">
-              <img src="../images/projects/crafting-conviviality/activity-03-sorting-2.jpg" alt="Another child arranging her chosen cards on the floor" />
+              <img src="../images/projects/crafting-conviviality/activity-03-sorting-2.webp" alt="Another child arranging her chosen cards on the floor" width="680" height="713" loading="lazy" />
               <span class="pr-ph-label">Sorting the cards</span>
             </div>
             <div class="pr-ph">
-              <img src="../images/projects/crafting-conviviality/activity-03-cards.jpg" alt="Illustrated cards showing the amenities children chose" />
+              <img src="../images/projects/crafting-conviviality/activity-03-cards.webp" alt="Illustrated cards showing the amenities children chose" width="684" height="509" loading="lazy" />
               <span class="pr-ph-label">The chosen cards</span>
             </div>
           </div>
@@ -432,15 +440,15 @@
               <figure class="pr-rnd-media">
                 <div class="pr-photo-row" style="--cols: 1.3333fr 0.75fr 0.75fr">
                   <div class="pr-ph" style="aspect-ratio: 4 / 3">
-                    <img src="../images/projects/crafting-conviviality/build-hoop-1.jpg" alt="A team member and children fixing an old bicycle tyre to a metal rod" />
+                    <img src="../images/projects/crafting-conviviality/build-hoop-1.webp" alt="A team member and children fixing an old bicycle tyre to a metal rod" width="1214" height="911" loading="lazy" />
                     <span class="pr-ph-label">hoop-1</span>
                   </div>
                   <div class="pr-ph" style="aspect-ratio: 3 / 4">
-                    <img src="../images/projects/crafting-conviviality/build-hoop-2.jpg" alt="Boys painting the tyre ring and its frame in blue and white beside the school" />
+                    <img src="../images/projects/crafting-conviviality/build-hoop-2.webp" alt="Boys painting the tyre ring and its frame in blue and white beside the school" width="1200" height="1600" loading="lazy" />
                     <span class="pr-ph-label">hoop-2</span>
                   </div>
                   <div class="pr-ph" style="aspect-ratio: 3 / 4">
-                    <img src="../images/projects/crafting-conviviality/build-hoop-3.jpg" alt="A boy shooting a ball at the finished hoop beside the classroom" />
+                    <img src="../images/projects/crafting-conviviality/build-hoop-3.webp" alt="A boy shooting a ball at the finished hoop beside the classroom" width="1200" height="1600" loading="lazy" />
                     <span class="pr-ph-label">hoop-3</span>
                   </div>
                 </div>
@@ -466,15 +474,15 @@
               <figure class="pr-rnd-media">
                 <div class="pr-photo-row" style="--cols: 0.75fr 1fr 1.3333fr">
                   <div class="pr-ph" style="aspect-ratio: 3 / 4">
-                    <img src="../images/projects/crafting-conviviality/build-volley-1.jpg" alt="Digging a hole for one of the bamboo posts" />
+                    <img src="../images/projects/crafting-conviviality/build-volley-1.webp" alt="Digging a hole for one of the bamboo posts" width="1200" height="1600" loading="lazy" />
                     <span class="pr-ph-label">volley-1</span>
                   </div>
                   <div class="pr-ph" style="aspect-ratio: 1 / 1">
-                    <img src="../images/projects/crafting-conviviality/build-volley-2.jpg" alt="A boy and an older helper tying the yarn net to a bamboo post" />
+                    <img src="../images/projects/crafting-conviviality/build-volley-2.webp" alt="A boy and an older helper tying the yarn net to a bamboo post" width="1200" height="1200" loading="lazy" />
                     <span class="pr-ph-label">volley-2</span>
                   </div>
                   <div class="pr-ph" style="aspect-ratio: 4 / 3">
-                    <img src="../images/projects/crafting-conviviality/build-volley-3.jpg" alt="Girls and boys playing volleyball on the finished court" />
+                    <img src="../images/projects/crafting-conviviality/build-volley-3.webp" alt="Girls and boys playing volleyball on the finished court" width="1214" height="911" loading="lazy" />
                     <span class="pr-ph-label">volley-3</span>
                   </div>
                 </div>
@@ -500,15 +508,15 @@
               <figure class="pr-rnd-media">
                 <div class="pr-photo-row" style="--cols: 0.75fr 1.3333fr 0.75fr">
                   <div class="pr-ph" style="aspect-ratio: 3 / 4">
-                    <img src="../images/projects/crafting-conviviality/build-mural.jpg" alt="Children painting flowers and butterflies on the outside wall of the school" />
+                    <img src="../images/projects/crafting-conviviality/build-mural.webp" alt="Children painting flowers and butterflies on the outside wall of the school" width="1200" height="1600" loading="lazy" />
                     <span class="pr-ph-label">mural</span>
                   </div>
                   <div class="pr-ph" style="aspect-ratio: 4 / 3">
-                    <img src="../images/projects/crafting-conviviality/build-swing.jpg" alt="Children around a swing hanging from the ceiling of an empty classroom" />
+                    <img src="../images/projects/crafting-conviviality/build-swing.webp" alt="Children around a swing hanging from the ceiling of an empty classroom" width="1214" height="911" loading="lazy" />
                     <span class="pr-ph-label">swing</span>
                   </div>
                   <div class="pr-ph" style="aspect-ratio: 3 / 4">
-                    <img src="../images/projects/crafting-conviviality/build-handpump.jpg" alt="The hand pump, painted white and orange by the children" />
+                    <img src="../images/projects/crafting-conviviality/build-handpump.webp" alt="The hand pump, painted white and orange by the children" width="1200" height="1600" loading="lazy" />
                     <span class="pr-ph-label">handpump</span>
                   </div>
                 </div>
@@ -535,7 +543,7 @@
       <div class="pr-col-l">
         <figure class="pr-fig">
           <div class="pr-ph">
-            <img src="../images/projects/crafting-conviviality/impact.jpg" alt="The children, holding their drawings, with the team in front of the school in Bandarbadi" />
+            <img src="../images/projects/crafting-conviviality/impact.webp" alt="The children, holding their drawings, with the team in front of the school in Bandarbadi" width="1800" height="1350" loading="lazy" />
             <span class="pr-ph-label">Impact photo</span>
           </div>
         </figure>

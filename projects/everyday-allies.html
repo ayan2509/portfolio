@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Everyday Allies: building a culture of collective responsibility and mutual support for a more resilient society." />
   <title>Everyday Allies · Ayan</title>
@@ -10,6 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/typography.css" />
+  <link rel="stylesheet" href="../tokens/spacing.css" />
+  <link rel="stylesheet" href="../tokens/motion.css" />
+  <link rel="stylesheet" href="../tokens/effects.css" />
+  <link rel="stylesheet" href="../tokens/base.css" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -1250,8 +1258,8 @@
 
       <!-- Hero: the strategic roadmap with only the horizon names and years -->
       <div class="pr-ph pr-hero-stage" id="heroStage">
-        <img src="../images/projects/everyday-allies/hero.jpg"
-             alt="The strategic roadmap: three orange ribbons climbing from Horizon 1 in 2027 through Horizon 2 in 2034 to Horizon 3 in 2040, each carrying an illustration of the network at that stage" />
+        <img src="../images/projects/everyday-allies/hero.webp"
+             alt="The strategic roadmap: three orange ribbons climbing from Horizon 1 in 2027 through Horizon 2 in 2034 to Horizon 3 in 2040, each carrying an illustration of the network at that stage" width="1552" height="1067" fetchpriority="high" />
         <span class="pr-ph-label">Strategic roadmap</span>
       </div>
 
@@ -1283,42 +1291,42 @@
         <ul class="ea-board" role="list" aria-label="News headlines on hybrid threats, reservists and civilian readiness, 2024–2026" style="--board-h:570;">
           <li class="ea-clip" style="--x:0%; --y:2.46%; --w:50%; --r:-2.0deg; --z:4;">
             <a href="https://nos.nl/l/2564540" target="_blank" rel="noopener" aria-label="NOS, 22 April 2025: MIVD: the Netherlands in a grey area between peace and war (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-nos-grey-zone.png" width="669" height="153" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-nos-grey-zone.webp" width="669" height="153" alt="" decoding="async" />
             </a>
           </li>
           <li class="ea-clip" style="--x:5.5%; --y:29.82%; --w:42.9%; --r:1.6deg; --z:3;">
             <a href="https://www.dutchnews.nl/2025/11/not-enough-people-are-signing-up-to-boost-army-reservist-total" target="_blank" rel="noopener" aria-label="DutchNews, 10 November 2025: Not enough people are signing up to boost army reservist total (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-dutchnews-reservists.png" width="658" height="132" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-dutchnews-reservists.webp" width="624" height="125" alt="" loading="lazy" decoding="async" />
             </a>
           </li>
           <li class="ea-clip" style="--x:0%; --y:51.93%; --w:50%; --r:-1.2deg; --z:5;">
             <a href="https://nos.nl/l/2583656" target="_blank" rel="noopener" aria-label="NOS, 22 September 2025: Voluntary Defence survey of all 17-year-olds, possibly mandatory later (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-nos-survey-17.png" width="667" height="135" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-nos-survey-17.webp" width="667" height="135" alt="" loading="lazy" decoding="async" />
             </a>
           </li>
           <li class="ea-clip" style="--x:6%; --y:79.30%; --w:49.8%; --r:1.8deg; --z:4;">
             <a href="https://www.euronews.com/my-europe/2025/03/25/the-netherlands-confirms-it-wants-to-more-than-double-its-military-personnel-by-2030" target="_blank" rel="noopener" aria-label="Euronews, 25 March 2025: The Netherlands confirms it wants to more than double its military personnel by 2030 (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-euronews-personnel.png" width="826" height="107" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-euronews-personnel.webp" width="724" height="94" alt="" loading="lazy" decoding="async" />
             </a>
           </li>
           <li class="ea-clip" style="--x:50.5%; --y:0.00%; --w:49.5%; --r:1.4deg; --z:5;">
             <a href="https://nos.nl/l/2603149" target="_blank" rel="noopener" aria-label="NOS, 19 February 2026: Intelligence services are seeing an increasing number of hybrid attacks by Russia (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-nos-hybrid.png" width="648" height="137" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-nos-hybrid.webp" width="648" height="137" alt="" decoding="async" />
             </a>
           </li>
           <li class="ea-clip" style="--x:54.5%; --y:26.14%; --w:42.7%; --r:-1.8deg; --z:4;">
             <a href="https://www.dutchnews.nl/2026/10/mps-want-130000-trained-civilians-ready-for-national-crises/" target="_blank" rel="noopener" aria-label="DutchNews, 7 October 2026: MPs want 130,000 trained civilians ready for national crises (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-dutchnews-130000.png" width="642" height="133" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-dutchnews-130000.webp" width="622" height="129" alt="" loading="lazy" decoding="async" />
             </a>
           </li>
           <li class="ea-clip" style="--x:50.5%; --y:47.54%; --w:49.5%; --r:1.0deg; --z:3;">
             <a href="https://www.government.nl/latest/news/2024/12/06/government-works-to-increase-resilience-against-military-and-hybrid-threats" target="_blank" rel="noopener" aria-label="Government of the Netherlands, 6 December 2024: Cabinet works to increase resilience to military and hybrid threats (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-govnl-resilience.png" width="1170" height="349" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-govnl-resilience.webp" width="720" height="215" alt="" loading="lazy" decoding="async" />
             </a>
           </li>
           <li class="ea-clip" style="--x:58.4%; --y:73.68%; --w:41.6%; --r:-1.5deg; --z:6;">
             <a href="https://www.binnenlandsbestuur.nl/bestuur-en-organisatie/kamer-wil-groot-netwerk-van-burgerreservisten" target="_blank" rel="noopener" aria-label="Binnenlands Bestuur, 9 October 2026: Parliament wants large network of civilian reservists for local crisis response (opens in a new tab)">
-              <img src="../images/projects/everyday-allies/news-bb-reservists.png" width="925" height="291" alt="" loading="lazy" decoding="async" />
+              <img src="../images/projects/everyday-allies/news-bb-reservists.webp" width="608" height="191" alt="" loading="lazy" decoding="async" />
             </a>
           </li>
         </ul>
@@ -1989,7 +1997,7 @@
           <p class="ea-rm-num"><b>${esc(h.alumni)}</b><span>alumni</span></p></div>`;
       const list   = h => `<ul class="ea-rm-list" role="list">${h.products.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
       const logos  = h => `<ul class="ea-rm-logos" role="list">${h.partners.map(([f, n]) =>
-          `<li><img src="${IMG}partners/${f}.png" alt="${esc(n)}" loading="lazy" decoding="async" /></li>`).join('')}</ul>`;
+          `<li><img src="${IMG}partners/${f}.webp" alt="${esc(n)}" loading="lazy" decoding="async" /></li>`).join('')}</ul>`;
       const grps   = h => `<div class="ea-rm-grps">${h.expertise.map(([why, who]) =>
           `<div class="ea-rm-grp"><p>${esc(why)}</p><p>${who.map(esc).join(' · ')}</p></div>`).join('')}</div>`;
       const years  = h => `<span class="ea-rm-years">${h.from}–${h.to}</span>`;

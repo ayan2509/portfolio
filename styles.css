@@ -1,9 +1,5 @@
-@import url("tokens/colors.css");
-@import url("tokens/typography.css");
-@import url("tokens/spacing.css");
-@import url("tokens/motion.css");
-@import url("tokens/effects.css");
-@import url("tokens/base.css");
+/* The token files (tokens/*.css) are linked directly from each page's
+   <head>, ahead of this file, so they load in parallel. */
 
 /* ── Footer (landing page and work page) ─────────────────────
    One line: the credit, and on the landing page a "Back to top" text

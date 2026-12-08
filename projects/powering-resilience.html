@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Powering Resilience: community batteries as a strategic asset during a 72-hour power outage." />
   <title>Powering Resilience · Ayan</title>
@@ -10,6 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/typography.css" />
+  <link rel="stylesheet" href="../tokens/spacing.css" />
+  <link rel="stylesheet" href="../tokens/motion.css" />
+  <link rel="stylesheet" href="../tokens/effects.css" />
+  <link rel="stylesheet" href="../tokens/base.css" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -1964,14 +1972,14 @@
         </div>
       </div>
 
-      <!-- Placeholder: ../images/projects/powering-resilience/hero-day.jpg + hero-night.jpg -->
+      <!-- Placeholder: ../images/projects/powering-resilience/hero-day.webp + hero-night.jpg -->
       <div class="pr-ph pr-hero-stage pr-stage" id="heroStage">
         <img class="pr-layer pr-layer--day"
-             src="../images/projects/powering-resilience/hero-day.jpg"
-             alt="Community battery render, daylight" />
+             src="../images/projects/powering-resilience/hero-day.webp"
+             alt="Community battery render, daylight" width="2084" height="880" fetchpriority="high" />
         <img class="pr-layer pr-layer--night"
-             src="../images/projects/powering-resilience/hero-night.jpg"
-             alt="Community battery render, crisis at night" />
+             src="../images/projects/powering-resilience/hero-night.webp"
+             alt="Community battery render, crisis at night" width="1804" height="970" fetchpriority="high" />
         <span class="pr-ph-label">Render: daylight<br />(crosses to the night render when toggled)</span>
         <span class="pr-mode-cap">Life as usual / crisis</span>
         <button class="pr-mode" type="button" role="switch" aria-checked="false"
@@ -2006,12 +2014,12 @@
 
       <div class="pr-col-r">
         <figure class="pr-fig pr-fig--pin">
-          <!-- Placeholder: ../images/projects/powering-resilience/denk-vooruit.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/denk-vooruit.webp -->
           <div class="pr-ph pr-fig-frame pr-zoom"
                data-zoom-label="Denk Vooruit: visual summary"
                role="button" tabindex="0" aria-label="Zoom the Denk Vooruit visual summary">
-            <img src="../images/projects/powering-resilience/denk-vooruit.png"
-                 alt="Denk Vooruit visual summary: how to prepare for 72 hours without power" />
+            <img src="../images/projects/powering-resilience/denk-vooruit.webp"
+                 alt="Denk Vooruit visual summary: how to prepare for 72 hours without power" width="1290" height="1830" />
             <span class="pr-ph-label">Denk Vooruit: visual summary</span>
             <span class="pr-chip">click to zoom</span>
           </div>
@@ -2039,9 +2047,9 @@
         <div class="pr-step">
           <span class="pr-step-num">01</span>
           <span class="pr-step-t">Desk research</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-01-venn.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-01-venn.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-01-venn.png" alt="Venn diagram: safety versus crisis management" />
+            <img src="../images/projects/powering-resilience/process-01-venn.webp" alt="Venn diagram: safety versus crisis management" width="430" height="280" loading="lazy" />
             <span class="pr-ph-label">Venn: safety vs crisis mgmt</span>
           </div>
           <span class="pr-step-c">A power outage does not hit everyone equally: income, age and access to resources shape how people cope.
@@ -2050,9 +2058,9 @@
         <div class="pr-step">
           <span class="pr-step-num">02</span>
           <span class="pr-step-t">Waterfall effects</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-02-causal.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-02-causal.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-02-causal.png" alt="Causal effect diagram" />
+            <img src="../images/projects/powering-resilience/process-02-causal.webp" alt="Causal effect diagram" width="568" height="332" loading="lazy" />
             <span class="pr-ph-label">Causal effect diagram</span>
           </div>
           <span class="pr-step-c">Public systems are linked through the grid, so one outage cascades across water, health, transport and communication.
@@ -2061,9 +2069,9 @@
         <div class="pr-step">
           <span class="pr-step-num">03</span>
           <span class="pr-step-t">Battery Energy Storage Systems</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-03-peak-demand.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-03-peak-demand.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-03-peak-demand.png" alt="Peak demand chart" />
+            <img src="../images/projects/powering-resilience/process-03-peak-demand.webp" alt="Peak demand chart" width="494" height="282" loading="lazy" />
             <span class="pr-ph-label">Peak demand chart</span>
           </div>
           <span class="pr-step-c">How batteries can keep critical infrastructure running in a crisis, and what they add to the green energy transition.
@@ -2072,9 +2080,9 @@
         <div class="pr-step">
           <span class="pr-step-num">04</span>
           <span class="pr-step-t">Strategic pathways</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-05-radar.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-05-radar.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-05-radar.png" alt="Radar chart: crisis versus daily use" />
+            <img src="../images/projects/powering-resilience/process-05-radar.webp" alt="Radar chart: crisis versus daily use" width="550" height="280" loading="lazy" />
             <span class="pr-ph-label">Radar: crisis vs daily use</span>
           </div>
           <span class="pr-step-c">Designing for two contexts: Life as Usual (LaU) and Crisis, striking the right balance.</span>
@@ -2085,9 +2093,9 @@
         <div class="pr-step">
           <span class="pr-step-num">05</span>
           <span class="pr-step-t">Impact of battery</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-04-renders.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-04-renders.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-04-renders.png" alt="Day and night renders" />
+            <img src="../images/projects/powering-resilience/process-04-renders.webp" alt="Day and night renders" width="654" height="260" loading="lazy" />
             <span class="pr-ph-label">Day / night renders</span>
           </div>
           <span class="pr-step-c">Reimagining a community battery as a source of social cohesion, and a beacon of hope in a crisis.</span>
@@ -2095,9 +2103,9 @@
         <div class="pr-step">
           <span class="pr-step-num">06</span>
           <span class="pr-step-t">Site visit</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-06-site-map.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-06-site-map.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-06-site-map.png" alt="Amsterdam siting map" />
+            <img src="../images/projects/powering-resilience/process-06-site-map.webp" alt="Amsterdam siting map" width="664" height="273" loading="lazy" />
             <span class="pr-ph-label">Amsterdam siting map</span>
           </div>
           <span class="pr-step-c">Cycling trips across Amsterdam’s neighbourhoods to find the key sites where community batteries could go.</span>
@@ -2105,9 +2113,9 @@
         <div class="pr-step">
           <span class="pr-step-num">07</span>
           <span class="pr-step-t">Visualiser tool</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-07-tool.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-07-tool.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-07-tool.png" alt="Visualiser tool screenshot" />
+            <img src="../images/projects/powering-resilience/process-07-tool.webp" alt="Visualiser tool screenshot" width="448" height="280" loading="lazy" />
             <span class="pr-ph-label">Tool screenshot</span>
           </div>
           <span class="pr-step-c">A digital tool that lets stakeholders plan and simulate the battery’s use, so they are ready when a crisis strikes.</span>
@@ -2115,9 +2123,9 @@
         <div class="pr-step">
           <span class="pr-step-num">08</span>
           <span class="pr-step-t">Implementation plan</span>
-          <!-- Placeholder: ../images/projects/powering-resilience/process-08-timeline.png -->
+          <!-- Placeholder: ../images/projects/powering-resilience/process-08-timeline.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/powering-resilience/process-08-timeline.png" alt="Implementation timeline" />
+            <img src="../images/projects/powering-resilience/process-08-timeline.webp" alt="Implementation timeline" width="664" height="280" loading="lazy" />
             <span class="pr-ph-label">Implementation timeline</span>
           </div>
           <span class="pr-step-c">A five-year outline for scaling community batteries from an Amsterdam pilot to cities across the Netherlands.</span>
@@ -2138,12 +2146,12 @@
       <div class="pr-split pr-split--flip">
         <div class="pr-col-l">
           <figure class="pr-fig pr-ctx-fig">
-            <!-- Placeholder: ../images/projects/powering-resilience/waterfall-map.png -->
+            <!-- Placeholder: ../images/projects/powering-resilience/waterfall-map.webp -->
             <div class="pr-ph pr-ctx-frame pr-zoom"
                  data-zoom-label="Waterfall / causal systems map"
                  role="button" tabindex="0" aria-label="Zoom the causal systems map">
-              <img src="../images/projects/powering-resilience/waterfall-map.png"
-                   alt="Waterfall diagram of a blackout's causal effects" />
+              <img src="../images/projects/powering-resilience/waterfall-map.webp"
+                   alt="Waterfall diagram of a blackout's causal effects" width="1378" height="1795" loading="lazy" />
               <span class="pr-ph-label">Waterfall / causal systems map</span>
               <span class="pr-chip">click to zoom</span>
             </div>
@@ -2253,22 +2261,22 @@
         <div class="pr-col-r pr-stack pr-reveal" style="gap: 18px;">
           <div class="pr-batt-pair">
             <figure class="pr-fig">
-              <!-- Placeholder: ../images/projects/powering-resilience/battery-1.jpg -->
+              <!-- Placeholder: ../images/projects/powering-resilience/battery-1.webp -->
               <div class="pr-ph pr-batt-photo pr-zoom"
                    data-zoom-label="Community battery, photo 1"
                    role="button" tabindex="0" aria-label="Zoom community battery photo 1">
-                <img src="../images/projects/powering-resilience/battery-1.jpg" alt="Community battery" />
+                <img src="../images/projects/powering-resilience/battery-1.webp" alt="Community battery" width="1150" height="814" loading="lazy" />
                 <span class="pr-ph-label">Battery photo 1</span>
               </div>
               <figcaption class="pr-cap">Source: <a href="https://www.yef.org.au/community-batteries/learn-about-community-batteries/" target="_blank" rel="noopener">Yarra Energy Foundation ↗</a></figcaption>
             </figure>
 
             <figure class="pr-fig">
-              <!-- Placeholder: ../images/projects/powering-resilience/battery-2.jpg -->
+              <!-- Placeholder: ../images/projects/powering-resilience/battery-2.webp -->
               <div class="pr-ph pr-batt-photo pr-zoom"
                    data-zoom-label="Community battery, photo 2"
                    role="button" tabindex="0" aria-label="Zoom community battery photo 2">
-                <img src="../images/projects/powering-resilience/battery-2.jpg" alt="Community battery" />
+                <img src="../images/projects/powering-resilience/battery-2.webp" alt="Community battery" width="1366" height="1024" loading="lazy" />
                 <span class="pr-ph-label">Battery photo 2</span>
               </div>
               <figcaption class="pr-cap">Source: <a href="https://boltainer.com/en/products/bolt-20" target="_blank" rel="noopener">Boltainer, Bolt 20 ↗</a></figcaption>
@@ -2542,9 +2550,9 @@
         <!-- life as usual: the base layer -->
         <div class="pr-cmp-layer pr-cmp-day">
           <div class="pr-cmp-stage">
-            <img src="../images/projects/powering-resilience/lives-day.jpg"
+            <img src="../images/projects/powering-resilience/lives-day.webp"
                  alt="By day: the green battery on a quiet street, its screens showing community news and local posters"
-                 loading="lazy" decoding="async" />
+                 loading="lazy" decoding="async" width="2000" height="1093" />
             <svg class="pr-ann-lines" viewBox="0 0 2000 1093" preserveAspectRatio="none" aria-hidden="true">
               <line x1="336" y1="470" x2="336" y2="630"/><circle cx="336" cy="630" r="7"/>
               <line x1="500" y1="470" x2="656" y2="640"/><circle cx="656" cy="640" r="7"/>
@@ -2593,9 +2601,9 @@
         <!-- crisis: revealed to the right of the handle, cards and all -->
         <div class="pr-cmp-layer pr-cmp-night">
           <div class="pr-cmp-stage">
-            <img src="../images/projects/powering-resilience/lives-night.jpg"
+            <img src="../images/projects/powering-resilience/lives-night.webp"
                  alt="During a crisis at night: the same spot turned into a hub with tents, a food stall and tables, the battery's screens showing a Wi-Fi code and a map of neighbourhood support points"
-                 loading="lazy" decoding="async" />
+                 loading="lazy" decoding="async" width="2000" height="1093" />
             <svg class="pr-ann-lines" viewBox="0 0 2000 1093" preserveAspectRatio="none" aria-hidden="true">
               <line x1="300" y1="520" x2="300" y2="672"/><circle cx="300" cy="672" r="7"/>
               <line x1="660" y1="470" x2="660" y2="676"/><circle cx="660" cy="676" r="7"/>
@@ -3185,8 +3193,8 @@
       <div class="pr-col-l pr-impact-l">
         <figure class="pr-fig pr-impact-fig pr-reveal">
           <div class="pr-ph pr-impact-frame">
-            <img src="../images/projects/powering-resilience/lives-night.jpg"
-                 alt="At night during a blackout, the green community battery lights a neighbourhood support point: a wifi screen, a map of support points, a food stall and people gathered at tables" />
+            <img src="../images/projects/powering-resilience/lives-night.webp"
+                 alt="At night during a blackout, the green community battery lights a neighbourhood support point: a wifi screen, a map of support points, a food stall and people gathered at tables" width="2000" height="1093" loading="lazy" />
             <span class="pr-ph-label">Crisis mode</span>
           </div>
         </figure>

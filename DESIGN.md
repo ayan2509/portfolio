@@ -189,7 +189,7 @@ The site is a LEGO mosaic seen from straight above. Studs are drawn as flat outl
 
 The palette is warm paper and ink in light mode, night and bone in dark mode, and one pink accent. Type does the hierarchy. Condensed Instrument Sans carries the headings, regular Instrument Sans with pink 600 phrases carries the leads, Fraunces italic is reserved for other people's voices, and short labels are uppercase Instrument Sans 600.
 
-All values live in `tokens/` (`colors.css`, `typography.css`, `spacing.css`, `motion.css`, `effects.css`, `base.css`), loaded through `styles.css`. Case studies add `case-study.css` and `case-study.js`.
+All values live in `tokens/` (`colors.css`, `typography.css`, `spacing.css`, `motion.css`, `effects.css`, `base.css`), each linked directly from every page's `<head>` ahead of `styles.css` (no `@import` chain). Case studies add `case-study.css` and `case-study.js`.
 
 **The code and this file are the source of truth.** The "Ayan Portfolio Type & Colour" design-system artifact in Claude Design is out of date. It still says case-study titles are pink (they are in the text colour) and that captions and labels are mono (there is no mono on the site: captions are Instrument Sans at 13px, dimmed, and labels are uppercase Instrument Sans 600). Where it disagrees with the code or this file, ignore it.
 

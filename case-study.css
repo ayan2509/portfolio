@@ -147,8 +147,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border-top: 1px solid var(--pr-line);
   border-bottom: 1px solid var(--pr-line);
   background: var(--bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 /* Subsection breadcrumb in the band: SECTION / SUBSECTION, on every case
    study. A subsection is named with data-sub="Name"; case-study.js adds the

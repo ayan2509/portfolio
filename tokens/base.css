@@ -1,5 +1,8 @@
 /* ── Base + helpers ──────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
+/* Images carry width and height attributes for their aspect ratio; the
+   height still follows the CSS width unless a rule sets one */
+img { height: auto; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }

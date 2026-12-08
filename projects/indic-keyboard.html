@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Indic Keyboard: reimagining the typing experience in Indic languages for the next billion smartphone users." />
   <title>Indic Keyboard · Ayan</title>
@@ -9,9 +11,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/typography.css" />
+  <link rel="stylesheet" href="../tokens/spacing.css" />
+  <link rel="stylesheet" href="../tokens/motion.css" />
+  <link rel="stylesheet" href="../tokens/effects.css" />
+  <link rel="stylesheet" href="../tokens/base.css" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../case-study.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" />
+  <!-- Noto scripts for the keyboard mockup only: loaded without blocking the page -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" /></noscript>
   <!-- Built on the shared case-study layer. Add page-only styles in a <style>
        block here, using the --cs-* type roles and the colour tokens. -->
   <style>
@@ -1625,8 +1635,8 @@
 
       <!-- Hero: the Hindi search from videos/impact-litrit-app, with the Bengali and Gujarati keyboards from the PDF (2026/18.pdf) -->
       <div class="pr-ph pr-hero-stage">
-        <img src="../images/projects/indic-keyboard/hero-keyboards.png"
-             alt="A phone running a Hindi Google search typed with the Indic Keyboard, flanked by the same keyboard in Bengali and in Gujarati" />
+        <img src="../images/projects/indic-keyboard/hero-keyboards.webp"
+             alt="A phone running a Hindi Google search typed with the Indic Keyboard, flanked by the same keyboard in Bengali and in Gujarati" width="1552" height="1067" fetchpriority="high" />
         <span class="pr-ph-label">Hero image</span>
       </div>
 
@@ -1722,9 +1732,9 @@
         <div class="pr-step">
           <span class="pr-step-num">01</span>
           <span class="pr-step-t">Evolution of Indic scripts</span>
-          <!-- Placeholder: ../images/projects/indic-keyboard/process-01-brahmi.png -->
+          <!-- Image: ../images/projects/indic-keyboard/process-01-brahmi-landscape.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/process-01-brahmi-landscape.png" alt="Brahmi family tree of modern Indic scripts" />
+            <img src="../images/projects/indic-keyboard/process-01-brahmi-landscape.webp" alt="Brahmi family tree of modern Indic scripts" width="664" height="374" loading="lazy" />
             <span class="pr-ph-label">Brahmi family tree</span>
           </div>
           <span class="pr-step-c">Tracing modern Indic scripts back to Brahmi, and what they still share.</span>
@@ -1747,9 +1757,9 @@
         <div class="pr-step">
           <span class="pr-step-num">03</span>
           <span class="pr-step-t">History of Indic keyboards</span>
-          <!-- Placeholder: ../images/projects/indic-keyboard/process-03-typewriter.png -->
+          <!-- Placeholder: ../images/projects/indic-keyboard/process-03-typewriter.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/process-03-typewriter.png" alt="Godrej Indic typewriter and Google Input Tools" />
+            <img src="../images/projects/indic-keyboard/process-03-typewriter.webp" alt="Godrej Indic typewriter and Google Input Tools" width="664" height="373" loading="lazy" />
             <span class="pr-ph-label">Godrej typewriter / Input Tools</span>
           </div>
           <span class="pr-step-c">From typewriters to QWERTY-adapted layouts to point-and-click keyboards.</span>
@@ -1757,9 +1767,9 @@
         <div class="pr-step">
           <span class="pr-step-num">04</span>
           <span class="pr-step-t">Reviewing exisiting smartphone keyboards</span>
-          <!-- Placeholder: ../images/projects/indic-keyboard/process-04-review.png -->
+          <!-- Placeholder: ../images/projects/indic-keyboard/process-04-review.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/process-04-review.png" alt="Gboard and Swarachakra keyboards side by side" />
+            <img src="../images/projects/indic-keyboard/process-04-review.webp" alt="Gboard and Swarachakra keyboards side by side" width="664" height="373" loading="lazy" />
             <span class="pr-ph-label">Gboard and Swarachakra</span>
           </div>
           <span class="pr-step-c">Typing on Gboard, SwiftKey and Swarachakra, and documenting pain points and areas for improvement.</span>
@@ -1770,9 +1780,9 @@
         <div class="pr-step">
           <span class="pr-step-num">05</span>
           <span class="pr-step-t">Layout explorations</span>
-          <!-- Placeholder: ../images/projects/indic-keyboard/process-05-explorations.png -->
+          <!-- Placeholder: ../images/projects/indic-keyboard/process-05-explorations.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/process-05-explorations.png" alt="Radial and grid keyboard layout prototypes" />
+            <img src="../images/projects/indic-keyboard/process-05-explorations.webp" alt="Radial and grid keyboard layout prototypes" width="664" height="373" loading="lazy" />
             <span class="pr-ph-label">Radial and grid prototypes</span>
           </div>
           <span class="pr-step-c">Testing the typing experience with different layouts and interactions.</span>
@@ -1780,9 +1790,9 @@
         <div class="pr-step">
           <span class="pr-step-num">06</span>
           <span class="pr-step-t">Design principles</span>
-          <!-- Placeholder: ../images/projects/indic-keyboard/process-06-principles.png -->
+          <!-- Placeholder: ../images/projects/indic-keyboard/process-06-principles.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/process-06-principles.png" alt="Keyboard layout alongside its code" />
+            <img src="../images/projects/indic-keyboard/process-06-principles.webp" alt="Keyboard layout alongside its code" width="664" height="373" loading="lazy" />
             <span class="pr-ph-label">Layout and code</span>
           </div>
           <span class="pr-step-c">Turning the pain points into rules for the final layout.</span>
@@ -1790,9 +1800,9 @@
         <div class="pr-step">
           <span class="pr-step-num">07</span>
           <span class="pr-step-t">Key features</span>
-          <!-- Placeholder: ../images/projects/indic-keyboard/process-07-features.png -->
+          <!-- Placeholder: ../images/projects/indic-keyboard/process-07-features.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/process-07-features.png" alt="Dynamic vowel keys and the language switch" />
+            <img src="../images/projects/indic-keyboard/process-07-features.webp" alt="Dynamic vowel keys and the language switch" width="664" height="373" loading="lazy" />
             <span class="pr-ph-label">Dynamic vowels / language switch</span>
           </div>
           <span class="pr-step-c">Vowels that change with the chosen consonant, and switching languages effortlessly.</span>
@@ -1800,9 +1810,9 @@
         <div class="pr-step">
           <span class="pr-step-num">08</span>
           <span class="pr-step-t">A working app</span>
-          <!-- Placeholder: ../images/projects/indic-keyboard/process-08-app.png -->
+          <!-- Placeholder: ../images/projects/indic-keyboard/process-08-app.webp -->
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/process-08-app.png" alt="Screens from the Indic Keyboard Android app" />
+            <img src="../images/projects/indic-keyboard/process-08-app.webp" alt="Screens from the Indic Keyboard Android app" width="664" height="373" loading="lazy" />
             <span class="pr-ph-label">Android app screens</span>
           </div>
           <span class="pr-step-c">Building the keyboard on an open-source Android codebase and testing it with real users.</span>
@@ -2009,7 +2019,7 @@
           <span class="pr-step-num">1968</span>
           <span class="ik-evo-pill"><span class="ik-evo-dot ik-evo-dot--freq" aria-hidden="true"></span>Frequency</span>
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/evolution-01-typewriter.png" alt="A grey Godrej typewriter" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/evolution-01-typewriter.webp" alt="A grey Godrej typewriter" loading="lazy" width="886" height="664" />
             <span class="pr-ph-label">Godrej typewriter</span>
           </div>
           <h3 class="ik-evo-era-t">Godrej Typewriter</h3>
@@ -2023,7 +2033,7 @@
           <span class="pr-step-num">1988</span>
           <span class="ik-evo-pill"><span class="ik-evo-dots" aria-hidden="true"><span class="ik-evo-dot ik-evo-dot--freq"></span><span class="ik-evo-dot ik-evo-dot--phon"></span></span>Hybrid</span>
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/evolution-02-inscript.png" alt="A keyboard with Devanagari characters beside the English letters" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/evolution-02-inscript.webp" alt="A keyboard with Devanagari characters beside the English letters" loading="lazy" width="886" height="664" />
             <span class="pr-ph-label">InScript keyboard</span>
           </div>
           <h3 class="ik-evo-era-t">InScript Keyboard</h3>
@@ -2037,7 +2047,7 @@
           <span class="pr-step-num">Early 2000s</span>
           <span class="ik-evo-pill"><span class="ik-evo-dots" aria-hidden="true"><span class="ik-evo-dot ik-evo-dot--freq"></span><span class="ik-evo-dot ik-evo-dot--phon"></span></span>Hybrid</span>
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/evolution-03-point-click.png" alt="Google Input Tools with an on-screen Devanagari keyboard" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/evolution-03-point-click.webp" alt="Google Input Tools with an on-screen Devanagari keyboard" loading="lazy" width="886" height="664" />
             <span class="pr-ph-label">Google Input Tools</span>
           </div>
           <h3 class="ik-evo-era-t">Point &amp; Click</h3>
@@ -2051,7 +2061,7 @@
           <span class="pr-step-num">2010 – present</span>
           <span class="ik-evo-pill"><span class="ik-evo-dots" aria-hidden="true"><span class="ik-evo-dot ik-evo-dot--freq"></span><span class="ik-evo-dot ik-evo-dot--phon"></span></span>Mostly phonetic</span>
           <div class="pr-ph">
-            <img src="../images/projects/indic-keyboard/evolution-04-smartphone.png" alt="Gboard's Hindi keyboard, mostly in varnamala order" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/evolution-04-smartphone.webp" alt="Gboard's Hindi keyboard, mostly in varnamala order" loading="lazy" width="886" height="664" />
             <span class="pr-ph-label">Gboard Hindi keyboard</span>
           </div>
           <h3 class="ik-evo-era-t">Smartphones</h3>
@@ -2079,7 +2089,7 @@
       <ol class="ik-sq-list">
         <li class="ik-sq-item ik-sq-item--odd">
           <figure class="ik-sq-shot">
-            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-01-gboard-shift.png" alt="Gboard in Hindi, Gujarati and Bengali, with the shift-screen keys highlighted" loading="lazy" /></div>
+            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-01-gboard-shift.webp" alt="Gboard in Hindi, Gujarati and Bengali, with the shift-screen keys highlighted" loading="lazy" width="800" height="691" /></div>
             <span class="ik-sq-pin" style="--ax: 15.6%; --ay: 68.2%" aria-hidden="true"></span>
             <span class="ik-sq-pin" style="--ax: 3.9%; --ay: 83.0%" aria-hidden="true"></span>
           </figure>
@@ -2093,7 +2103,7 @@
 
         <li class="ik-sq-item ik-sq-item--even">
           <figure class="ik-sq-shot">
-            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-02-dynamic-vowels.png" alt="The vowel row updating with the selected consonant in Gboard and SwiftKey" loading="lazy" /></div>
+            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-02-dynamic-vowels.webp" alt="The vowel row updating with the selected consonant in Gboard and SwiftKey" loading="lazy" width="800" height="761" /></div>
             <span class="ik-sq-pin" style="--ax: 49.7%; --ay: 10.0%" aria-hidden="true"></span>
             <span class="ik-sq-pin" style="--ax: 93.7%; --ay: 38.2%" aria-hidden="true"></span>
           </figure>
@@ -2107,7 +2117,7 @@
 
         <li class="ik-sq-item ik-sq-item--odd">
           <figure class="ik-sq-shot">
-            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-03-typing.png" alt="Handwriting input in Gboard and swipe typing in SwiftKey" loading="lazy" /></div>
+            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-03-typing.webp" alt="Handwriting input in Gboard and swipe typing in SwiftKey" loading="lazy" width="800" height="968" /></div>
             <span class="ik-sq-pin" style="--ax: 4.1%; --ay: 44.9%" aria-hidden="true"></span>
             <span class="ik-sq-pin" style="--ax: 37.0%; --ay: 87.0%" aria-hidden="true"></span>
           </figure>
@@ -2121,7 +2131,7 @@
 
         <li class="ik-sq-item ik-sq-item--even">
           <figure class="ik-sq-shot">
-            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-04-swarachakra.png" alt="The Swarachakra keyboard's phonetic grid" loading="lazy" /></div>
+            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-04-swarachakra.webp" alt="The Swarachakra keyboard's phonetic grid" loading="lazy" width="800" height="699" /></div>
             <span class="ik-sq-pin" style="--ax: 49.5%; --ay: 2.4%" aria-hidden="true"></span>
           </figure>
           <div class="ik-sq-card">
@@ -2134,7 +2144,7 @@
 
         <li class="ik-sq-item ik-sq-item--odd">
           <figure class="ik-sq-shot">
-            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-05-chakra.png" alt="The chakra popup wheel covering nearby keys" loading="lazy" /></div>
+            <div class="ik-sq-frame"><img src="../images/projects/indic-keyboard/status-05-chakra.webp" alt="The chakra popup wheel covering nearby keys" loading="lazy" width="800" height="673" /></div>
             <span class="ik-sq-pin" style="--ax: 33.5%; --ay: 97.7%" aria-hidden="true"></span>
           </figure>
           <div class="ik-sq-card">
@@ -2162,7 +2172,7 @@
       <div class="ik-ex-grid">
         <figure class="ik-ex-fig">
           <div class="pr-ph ik-ex-ph">
-            <img src="../images/projects/indic-keyboard/explore-01-partly-phonetic.png" alt="Prototype keyboard with a partly phonetic layout" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/explore-01-partly-phonetic.webp" alt="Prototype keyboard with a partly phonetic layout" loading="lazy" width="800" height="780" />
             <span class="pr-ph-label">Partly phonetic layout</span>
           </div>
           <figcaption class="pr-cap ik-ex-cap">A partly phonetic layout, with frequently used consonants on the first screen.</figcaption>
@@ -2170,7 +2180,7 @@
 
         <figure class="ik-ex-fig">
           <div class="pr-ph ik-ex-ph">
-            <img src="../images/projects/indic-keyboard/explore-02-long-press.png" alt="Prototype keyboard with small dots between keys that reveal similar-sounding characters" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/explore-02-long-press.webp" alt="Prototype keyboard with small dots between keys that reveal similar-sounding characters" loading="lazy" width="800" height="780" />
             <span class="pr-ph-label">Long-press layout</span>
           </div>
           <figcaption class="pr-cap ik-ex-cap">An alternate layout with long-press interactions: pressing the small dots between keys reveals phonetically similar characters.</figcaption>
@@ -2178,7 +2188,7 @@
 
         <figure class="ik-ex-fig">
           <div class="pr-ph ik-ex-ph">
-            <img src="../images/projects/indic-keyboard/explore-03-half-wheel.png" alt="Prototype keyboard with a half-wheel menu of consonant and vowel combinations" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/explore-03-half-wheel.webp" alt="Prototype keyboard with a half-wheel menu of consonant and vowel combinations" loading="lazy" width="800" height="780" />
             <span class="pr-ph-label">Half-wheel menu</span>
           </div>
           <figcaption class="pr-cap ik-ex-cap">Exploring different ways to type consonant and vowel combinations efficiently.</figcaption>
@@ -2186,7 +2196,7 @@
 
         <figure class="ik-ex-fig">
           <div class="pr-ph ik-ex-ph">
-            <img src="../images/projects/indic-keyboard/explore-04-full-wheel.png" alt="Prototype keyboard with a full-wheel menu of similar-sounding combinations" loading="lazy" />
+            <img src="../images/projects/indic-keyboard/explore-04-full-wheel.webp" alt="Prototype keyboard with a full-wheel menu of similar-sounding combinations" loading="lazy" width="800" height="780" />
             <span class="pr-ph-label">Full-wheel menu</span>
           </div>
           <figcaption class="pr-cap ik-ex-cap">Vowel combinations with similar sounds (<span lang="hi" class="ik-deva">कि / की</span>) placed next to each other.</figcaption>
@@ -2234,8 +2244,8 @@
 
         <figure class="ik-pr-fig">
           <div class="ik-pr-stage">
-            <img class="ik-pr-at ik-pr-kb" style="--x: 281; --y: 107; --w: 515" src="../images/projects/indic-keyboard/principles-keyboard.png" alt="The final keyboard layout: vowels in green on the left, numbers below them, consonants in alphabetical order on the right, separated by a dotted column" loading="lazy" width="1200" height="996" />
-            <img class="ik-pr-at ik-pr-pop" style="--x: 880; --y: 196; --w: 113" src="../images/projects/indic-keyboard/principles-popup.png" alt="Popup panel of related consonants shown on long press" loading="lazy" width="272" height="614" />
+            <img class="ik-pr-at ik-pr-kb" style="--x: 281; --y: 107; --w: 515" src="../images/projects/indic-keyboard/principles-keyboard.webp" alt="The final keyboard layout: vowels in green on the left, numbers below them, consonants in alphabetical order on the right, separated by a dotted column" loading="lazy" width="862" height="715" />
+            <img class="ik-pr-at ik-pr-pop" style="--x: 880; --y: 196; --w: 113" src="../images/projects/indic-keyboard/principles-popup.webp" alt="Popup panel of related consonants shown on long press" loading="lazy" width="190" height="429" />
             <span class="ik-pr-at ik-pr-sep" style="--x: 521; --y: 178; --w: 35; --h: 288" aria-hidden="true"></span>
 
             <svg class="ik-pr-lines" viewBox="0 0 1100 660" aria-hidden="true" focusable="false">
@@ -2309,7 +2319,7 @@
           <div class="ik-use-phone">
             <span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-sensor" aria-hidden="true"></span><span class="ik-use-grille" aria-hidden="true"></span><span class="ik-use-vol" aria-hidden="true"></span>
             <div class="ik-use-screen">
-              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-01-shift-popups-poster.jpg" aria-label="Screen recording of the keyboard's shift screen and long-press popups">
+              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-01-shift-popups-poster.webp" aria-label="Screen recording of the keyboard's shift screen and long-press popups">
                 <source src="../images/projects/indic-keyboard/videos/use-01-shift-popups.webm" type="video/webm">
                 <source src="../images/projects/indic-keyboard/videos/use-01-shift-popups.mp4" type="video/mp4">
               </video>
@@ -2322,7 +2332,7 @@
           <div class="ik-use-phone">
             <span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-sensor" aria-hidden="true"></span><span class="ik-use-grille" aria-hidden="true"></span><span class="ik-use-vol" aria-hidden="true"></span>
             <div class="ik-use-screen">
-              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-02-dynamic-vowels-poster.jpg" aria-label="Screen recording of the vowel keys updating after a consonant is tapped">
+              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-02-dynamic-vowels-poster.webp" aria-label="Screen recording of the vowel keys updating after a consonant is tapped">
                 <source src="../images/projects/indic-keyboard/videos/use-02-dynamic-vowels.webm" type="video/webm">
                 <source src="../images/projects/indic-keyboard/videos/use-02-dynamic-vowels.mp4" type="video/mp4">
               </video>
@@ -2335,7 +2345,7 @@
           <div class="ik-use-phone">
             <span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-sensor" aria-hidden="true"></span><span class="ik-use-grille" aria-hidden="true"></span><span class="ik-use-vol" aria-hidden="true"></span>
             <div class="ik-use-screen">
-              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-03-language-switch-poster.jpg" aria-label="Screen recording of the keyboard switching between Hindi, English and Bengali">
+              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-03-language-switch-poster.webp" aria-label="Screen recording of the keyboard switching between Hindi, English and Bengali">
                 <source src="../images/projects/indic-keyboard/videos/use-03-language-switch.webm" type="video/webm">
                 <source src="../images/projects/indic-keyboard/videos/use-03-language-switch.mp4" type="video/mp4">
               </video>
@@ -2348,7 +2358,7 @@
           <div class="ik-use-phone">
             <span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-cam" aria-hidden="true"></span><span class="ik-use-sensor" aria-hidden="true"></span><span class="ik-use-grille" aria-hidden="true"></span><span class="ik-use-vol" aria-hidden="true"></span>
             <div class="ik-use-screen">
-              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-04-emoji-poster.jpg" aria-label="Screen recording of the emoji panel">
+              <video muted loop playsinline preload="none" poster="../images/projects/indic-keyboard/videos/use-04-emoji-poster.webp" aria-label="Screen recording of the emoji panel">
                 <source src="../images/projects/indic-keyboard/videos/use-04-emoji.webm" type="video/webm">
                 <source src="../images/projects/indic-keyboard/videos/use-04-emoji.mp4" type="video/mp4">
               </video>
@@ -2371,7 +2381,7 @@
       <div class="pr-col-l ik-imp-l">
         <div class="ik-imp-screen">
           <video muted loop playsinline preload="none"
-                 poster="../images/projects/indic-keyboard/videos/impact-litrit-app-poster.jpg"
+                 poster="../images/projects/indic-keyboard/videos/impact-litrit-app-poster.webp"
                  aria-label="Screen recording: setting Litrit as the default keyboard, then typing a Hindi search in Google">
             <source src="../images/projects/indic-keyboard/videos/impact-litrit-app.webm" type="video/webm">
             <source src="../images/projects/indic-keyboard/videos/impact-litrit-app.mp4" type="video/mp4">

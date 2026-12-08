@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Practising Parity: Bringing frontline perspectives to the table to shape more inclusive national labour agreements." />
   <title>Practising Parity · Ayan</title>
@@ -10,6 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/typography.css" />
+  <link rel="stylesheet" href="../tokens/spacing.css" />
+  <link rel="stylesheet" href="../tokens/motion.css" />
+  <link rel="stylesheet" href="../tokens/effects.css" />
+  <link rel="stylesheet" href="../tokens/base.css" />
   <link rel="stylesheet" href="../styles.css" />
 
   <link rel="stylesheet" href="../case-study.css" />
@@ -3062,10 +3070,10 @@
   <section class="pr-sec" id="fv-01">
     <div class="fv-hero">
 
-      <!-- Placeholder: ../images/projects/frontline-voices/hero.jpg -->
+      <!-- Placeholder: ../images/projects/frontline-voices/hero.webp -->
       <div class="pr-ph fv-hero-media">
-        <img src="../images/projects/frontline-voices/hero.jpg"
-             alt="A cleaner in a navy work uniform holding a broom up to their face, wide-eyed" />
+        <img src="../images/projects/frontline-voices/hero.webp"
+             alt="A cleaner in a navy work uniform holding a broom up to their face, wide-eyed" width="1894" height="1065" fetchpriority="high" />
         <span class="pr-ph-label">Portrait: hero.jpg<br />(4 : 5)</span>
       </div>
 
@@ -3268,22 +3276,22 @@
       <p class="pr-p fv-field-note">At the strike, the same people talked to us openly for as long as we wanted. They weren't unwilling to speak. They just weren't going to do it through a form.</p>
 
       <div class="fv-photos fv-anim">
-        <!-- Placeholders: ../images/projects/frontline-voices/field/field-1.jpg, field-2.jpg, field-3.jpg -->
+        <!-- Placeholders: ../images/projects/frontline-voices/field/field-1.webp, field-2.jpg, field-3.jpg -->
         <figure class="fv-photo" style="--i:0">
           <div class="pr-ph">
-            <img src="../images/projects/frontline-voices/field/field-1.jpg" alt="Field visit photo" />
+            <img src="../images/projects/frontline-voices/field/field-1.webp" alt="Field visit photo" width="914" height="690" loading="lazy" />
             <span class="pr-ph-label">Field photo 1<br />field/field-1.jpg</span>
           </div>
         </figure>
         <figure class="fv-photo" style="--i:1">
           <div class="pr-ph">
-            <img src="../images/projects/frontline-voices/field/field-2.jpg" alt="Field visit photo" />
+            <img src="../images/projects/frontline-voices/field/field-2.webp" alt="Field visit photo" width="1188" height="895" loading="lazy" />
             <span class="pr-ph-label">Field photo 2<br />field/field-2.jpg</span>
           </div>
         </figure>
         <figure class="fv-photo" style="--i:2">
           <div class="pr-ph">
-            <img src="../images/projects/frontline-voices/field/field-3.jpg" alt="Field visit photo" />
+            <img src="../images/projects/frontline-voices/field/field-3.webp" alt="Field visit photo" width="1188" height="895" loading="lazy" />
             <span class="pr-ph-label">Field photo 3<br />field/field-3.jpg</span>
           </div>
         </figure>
@@ -3457,7 +3465,7 @@
         <p class="pr-p">It began with a survey and a Reddit post that no one answered. From there, each round got us closer: first university staff doing similar work, then the cleaners, guards and transport staff across the Rijksoverheid.</p>
       </div>
 
-      <!-- Placeholders: ../images/projects/frontline-voices/testing/round-01.jpg … round-07.jpg -->
+      <!-- Images: ../images/projects/frontline-voices/testing/round-*.webp -->
       <div class="pr-stages">
 
         <!-- At a distance · R1–R2 -->
@@ -3476,7 +3484,7 @@
               </div>
               <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--fit pr-zoom" style="--fig-ratio: 1056 / 464" role="button" tabindex="0" data-zoom-label="Reddit outreach screenshot" aria-label="Zoom: the Reddit post">
-                  <img src="../images/projects/frontline-voices/testing/round-01a.jpg" alt="A Reddit post recruiting scale 1–6 employees for the research" />
+                  <img src="../images/projects/frontline-voices/testing/round-01a.webp" alt="A Reddit post recruiting scale 1–6 employees for the research" width="1056" height="464" loading="lazy" />
                   <span class="pr-ph-label">Fig 9 · Reddit outreach screenshot<br />testing/round-01a.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Our call for interviews, before moderators took it down.</figcaption>
@@ -3513,7 +3521,7 @@
               </div>
               <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 16 / 10" role="button" tabindex="0" data-zoom-label="Early posters and dashboard" aria-label="Zoom: the early posters and dashboard">
-                  <img src="../images/projects/frontline-voices/testing/round-02a.jpg" alt="Early outreach posters and the first feedback dashboard" />
+                  <img src="../images/projects/frontline-voices/testing/round-02a.webp" alt="Early outreach posters and the first feedback dashboard" width="2268" height="1512" loading="lazy" />
                   <span class="pr-ph-label">Fig 11 · Early posters and dashboard<br />testing/round-02a.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Early outreach posters and the first dashboard.</figcaption>
@@ -3558,7 +3566,7 @@
               </div>
               <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 3 / 2" role="button" tabindex="0" data-zoom-label="System overview" aria-label="Zoom: the system overview">
-                  <img src="../images/projects/frontline-voices/testing/round-03.jpg" alt="Overview of the feedback system and its touchpoints" />
+                  <img src="../images/projects/frontline-voices/testing/round-03.webp" alt="Overview of the feedback system and its touchpoints" width="2268" height="1512" loading="lazy" />
                   <span class="pr-ph-label">Fig 12 · System overview<br />testing/round-03.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Overview of the feedback system, making it accessible, visible, and actionable.</figcaption>
@@ -3613,7 +3621,7 @@
                         <div class="fv-chat-body" aria-hidden="true">
                           <span class="fv-chat-lang"><b>NL</b><span>EN</span></span>
 
-                          <span class="fv-chat-avatar"><img src="../images/projects/frontline-voices/testing/chat-avatar.jpg" alt="" /></span>
+                          <span class="fv-chat-avatar"><img src="../images/projects/frontline-voices/testing/chat-avatar.webp" alt="" width="148" height="148" loading="lazy" /></span>
                           <span class="fv-chat-hi">Hallo, ik ben Alex</span>
                           <span class="fv-chat-role">je werkcoach</span>
                           <span class="fv-chat-lede">Een veilige plek om eerlijk over je werk te praten.</span>
@@ -3650,7 +3658,7 @@
                   <div class="fv-rnd-fig fv-tv-stage">
                     <div class="fv-tv">
                       <div class="pr-ph fv-tv-screen pr-zoom" role="button" tabindex="0" data-zoom-label="Working dashboard prototype" aria-label="Zoom: the working dashboard prototype">
-                        <img src="../images/projects/frontline-voices/testing/round-04a.jpg" alt="The working dashboard prototype, built in Google AI Studio" />
+                        <img src="../images/projects/frontline-voices/testing/round-04a.webp" alt="The working dashboard prototype, built in Google AI Studio" width="1600" height="1024" loading="lazy" />
                         <span class="pr-ph-label">Working dashboard prototype · Google AI Studio screenshot<br />testing/round-04a.jpg</span>
                       </div>
                     </div>
@@ -3701,7 +3709,7 @@
               </div>
               <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 16 / 10" role="button" tabindex="0" data-zoom-label="Refined posters and dashboard with timeline" aria-label="Zoom: the refined posters and dashboard">
-                  <img src="../images/projects/frontline-voices/testing/round-05.png" alt="The refined poster with the People Partner name, and the dashboard showing what is being done about each issue, and by when" />
+                  <img src="../images/projects/frontline-voices/testing/round-05.webp" alt="The refined poster with the People Partner name, and the dashboard showing what is being done about each issue, and by when" width="2420" height="1513" loading="lazy" />
                   <span class="pr-ph-label">Fig 13 · Refined posters and dashboard with timeline<br />testing/round-05.png</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">The new name on the poster, and the dashboard showing what happens to each issue, and when.</figcaption>
@@ -3746,7 +3754,7 @@
               <figure class="pr-rnd-media">
                 <div class="fv-rnd-figs fv-rnd-figs--quote">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--bare fv-rnd-fig--flyer pr-zoom" role="button" tabindex="0" data-zoom-label="Results flyer" aria-label="Zoom: the results flyer">
-                  <img src="../images/projects/frontline-voices/testing/round-06.jpg" alt="The printed results flyer" />
+                  <img src="../images/projects/frontline-voices/testing/round-06.webp" alt="The printed results flyer" width="1156" height="1511" loading="lazy" />
                   <span class="pr-ph-label">Fig 14 · Results flyer<br />testing/round-06.jpg</span>
                 </div>
                 <!-- the quote, to the right of the flyer -->
@@ -3790,7 +3798,7 @@
               </div>
               <figure class="pr-rnd-media">
                 <div class="pr-ph fv-rnd-fig fv-rnd-fig--clear pr-zoom" style="--fig-ratio: 3 / 2" role="button" tabindex="0" data-zoom-label="Evolution of the system" aria-label="Zoom: the evolution of the system">
-                  <img src="../images/projects/frontline-voices/testing/round-07a.jpg" alt="The final system: a conversation with the People Partner, the ping-pong voting station, and the results flyer." />
+                  <img src="../images/projects/frontline-voices/testing/round-07a.webp" alt="The final system: a conversation with the People Partner, the ping-pong voting station, and the results flyer." width="2268" height="1512" loading="lazy" />
                   <span class="pr-ph-label">Fig 15 · Evolution of the system<br />testing/round-07a.jpg</span>
                 </div>
                 <figcaption class="pr-cap fv-rnd-cap">Where the system landed after seven rounds.</figcaption>
@@ -4105,13 +4113,13 @@
 
             <div class="flf-media">
               <div class="flf-shots">
-                <div class="flf-shot flf-shot--cut is-on"><img src="../images/projects/frontline-voices/loop/loop-01-posters.webp" alt="Outreach posters for the People Partner’s drop-in hours" loading="lazy" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-02-people-partner.webp" alt="The People Partner with the feedback form, beside the chatbot on a phone" loading="lazy" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-03-analysis-pipeline.webp" alt="The analysis pipeline: handwritten notes read, grouped into signals and summarised as themes" loading="lazy" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-04-dashboard.webp" alt="The public dashboard showing themes as employee voices, with a QR code to vote" loading="lazy" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-05-voting-station.webp" alt="The physical voting station: labelled tubes filling with ping-pong balls" loading="lazy" /></div>
-                <div class="flf-shot" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-06-quarterly-session.jpg" alt="The quarterly session: employees, People Partners, managers and employee reps prioritising the voted issues together" loading="lazy" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-07-dashboard-flyer.webp" alt="The dashboard with each issue’s status, beside the printed results flyer" loading="lazy" /></div>
+                <div class="flf-shot flf-shot--cut is-on"><img src="../images/projects/frontline-voices/loop/loop-01-posters.webp" alt="Outreach posters for the People Partner’s drop-in hours" loading="lazy" width="1600" height="1000" /></div>
+                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-02-people-partner.webp" alt="The People Partner with the feedback form, beside the chatbot on a phone" loading="lazy" width="1600" height="1000" /></div>
+                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-03-analysis-pipeline.webp" alt="The analysis pipeline: handwritten notes read, grouped into signals and summarised as themes" loading="lazy" width="1600" height="1000" /></div>
+                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-04-dashboard.webp" alt="The public dashboard showing themes as employee voices, with a QR code to vote" loading="lazy" width="1600" height="904" /></div>
+                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-05-voting-station.webp" alt="The physical voting station: labelled tubes filling with ping-pong balls" loading="lazy" width="1600" height="1000" /></div>
+                <div class="flf-shot" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-06-quarterly-session.webp" alt="The quarterly session: employees, People Partners, managers and employee reps prioritising the voted issues together" loading="lazy" width="1203" height="752" /></div>
+                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-07-dashboard-flyer.webp" alt="The dashboard with each issue’s status, beside the printed results flyer" loading="lazy" width="1600" height="1000" /></div>
               </div>
               <span class="pr-cap pr-cap--label flf-cap" hidden>Concept visual</span>
             </div>
@@ -4626,8 +4634,8 @@
       <div class="pr-col-l fvi-l">
         <figure class="fvi-fig fv-anim fv-rise">
           <div class="pr-ph fvi-frame">
-            <img src="../images/projects/frontline-voices/thumbnail.jpg"
-                 alt="A crowd of public-sector workers with union flags listening to a speaker at a strike in the street" />
+            <img src="../images/projects/frontline-voices/thumbnail.webp"
+                 alt="A crowd of public-sector workers with union flags listening to a speaker at a strike in the street" width="1168" height="875" loading="lazy" />
             <span class="pr-ph-label">thumbnail.jpg</span>
           </div>
         </figure>

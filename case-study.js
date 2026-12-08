@@ -74,6 +74,9 @@
   document.addEventListener('click', (e) => { if (!fnav.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); } });
 
+  const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+  // Measured only when a section's top crosses the middle of the screen or
+  // the next-project link crosses the bottom edge, never on every scroll
   const update = () => {
     const vh = window.innerHeight;
     const on = first.getBoundingClientRect().top < vh * 0.5 && (!next || next.getBoundingClientRect().top > vh - 24);
@@ -81,14 +84,17 @@
     fnav.inert = !on;   // hidden, it takes no focus and no clicks
     if (!on) setOpen(false);
     let cur = null;
-    links.forEach((a) => {
-      const t = document.querySelector(a.getAttribute('href'));
-      if (t && t.getBoundingClientRect().top < vh * 0.5) cur = a;
-    });
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < vh * 0.5) cur = links[i]; });
     links.forEach((a) => a.toggleAttribute('aria-current', a === cur));
     if (cur) cur.setAttribute('aria-current', 'true');
   };
-  window.addEventListener('scroll', update, { passive: true });
+  if ('IntersectionObserver' in window) {
+    const half = new IntersectionObserver(update, { rootMargin: '0px 0px -50% 0px' });
+    targets.forEach((t) => { if (t) half.observe(t); });
+    if (next) new IntersectionObserver(update, { rootMargin: '0px 0px -24px 0px' }).observe(next);
+  } else {
+    window.addEventListener('scroll', update, { passive: true });
+  }
   window.addEventListener('resize', update);
   update();
 })();

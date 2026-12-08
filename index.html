@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ayan, a strategic designer in Rotterdam." />
   <title>Portfolio - Ayan</title>
@@ -10,6 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
+  <link rel="stylesheet" href="tokens/colors.css" />
+  <link rel="stylesheet" href="tokens/typography.css" />
+  <link rel="stylesheet" href="tokens/spacing.css" />
+  <link rel="stylesheet" href="tokens/motion.css" />
+  <link rel="stylesheet" href="tokens/effects.css" />
+  <link rel="stylesheet" href="tokens/base.css" />
   <link rel="stylesheet" href="styles.css" />
 
   <style>
@@ -805,7 +813,7 @@
           <div><h3 class="work-card-title">Powering Resilience</h3><p class="work-card-line">Community batteries as a strategic asset during a 72-hour power outage.</p></div>
           <span class="work-card-arrow" aria-hidden="true">→</span>
         </div>
-        <div class="work-card-media"><img src="images/projects/powering-resilience/hero-night.jpg" alt="Powering Resilience: the community battery lighting a neighbourhood support point during a blackout" draggable="false" /></div>
+        <div class="work-card-media"><img src="images/projects/powering-resilience/hero-night.webp" alt="Powering Resilience: the community battery lighting a neighbourhood support point during a blackout" draggable="false" width="1804" height="970" loading="lazy" /></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/practising-parity.html" style="--i: 1; --card-accent: var(--brick-white)" aria-label="View Practising Parity case study">
@@ -814,7 +822,7 @@
           <div><h3 class="work-card-title">Practising Parity</h3><p class="work-card-line">Turning frontline experiences into collective input for national labour agreements.</p></div>
           <span class="work-card-arrow" aria-hidden="true">→</span>
         </div>
-        <div class="work-card-media"><img src="images/projects/frontline-voices/thumbnail.jpg" alt="Practising Parity" draggable="false" /></div>
+        <div class="work-card-media"><img src="images/projects/frontline-voices/thumbnail.webp" alt="Practising Parity" draggable="false" width="1168" height="875" loading="lazy" /></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/everyday-allies.html" style="--i: 2; --card-accent: var(--brick-orange)" aria-label="View Everyday Allies case study">
@@ -823,7 +831,7 @@
           <div><h3 class="work-card-title">Everyday Allies</h3><p class="work-card-line">Building a culture of collective responsibility and mutual support for a more resilient society.</p></div>
           <span class="work-card-arrow" aria-hidden="true">→</span>
         </div>
-        <div class="work-card-media"><img src="images/projects/everyday-allies/thumbnail.jpg" alt="Everyday Allies: the strategic roadmap, three orange ribbons climbing towards 2040 with an illustration of the network on each" draggable="false" /></div>
+        <div class="work-card-media"><img src="images/projects/everyday-allies/thumbnail.webp" alt="Everyday Allies: the strategic roadmap, three orange ribbons climbing towards 2040 with an illustration of the network on each" draggable="false" width="1728" height="929" loading="lazy" /></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/indic-keyboard.html" style="--i: 3; --card-accent: var(--brick-yellow)" aria-label="View Indic Keyboard case study">
@@ -832,7 +840,7 @@
           <div><h3 class="work-card-title">Indic Keyboard</h3><p class="work-card-line">Reimagining the typing experience in Indic languages for the next billion smartphone users.</p></div>
           <span class="work-card-arrow" aria-hidden="true">→</span>
         </div>
-        <div class="work-card-media"><img src="images/projects/indic-keyboard/thumbnail.jpg" alt="Indic Keyboard" draggable="false" /></div>
+        <div class="work-card-media"><img src="images/projects/indic-keyboard/thumbnail.webp" alt="Indic Keyboard" draggable="false" width="1920" height="1215" loading="lazy" /></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/crafting-conviviality.html" style="--i: 4; --card-accent: var(--brick-pink)" aria-label="View Crafting Conviviality case study">
@@ -841,7 +849,7 @@
           <div><h3 class="work-card-title">Crafting Conviviality</h3><p class="work-card-line">Transforming schools into vibrant learning centres through community-led participatory design.</p></div>
           <span class="work-card-arrow" aria-hidden="true">→</span>
         </div>
-        <div class="work-card-media"><img src="images/projects/crafting-conviviality/thumbnail.jpg" alt="Crafting Conviviality" draggable="false" /></div>
+        <div class="work-card-media"><img src="images/projects/crafting-conviviality/thumbnail.webp" alt="Crafting Conviviality" draggable="false" width="1920" height="1215" loading="lazy" /></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <div class="work-stack-end" aria-hidden="true"></div>
@@ -868,7 +876,7 @@
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media"><img src="images/projects/powering-resilience/hero-night.jpg" alt="Powering Resilience: the community battery lighting a neighbourhood support point during a blackout" draggable="false" /></div>
+              <div class="shelf-media"><img src="images/projects/powering-resilience/hero-night.webp" alt="Powering Resilience: the community battery lighting a neighbourhood support point during a blackout" draggable="false" width="1804" height="970" fetchpriority="high" /></div>
             </div>
           </div>
           <div class="shelf-item" style="--brick: var(--brick-white); --title-word: 4.09">
@@ -889,7 +897,7 @@
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media"><img src="images/projects/frontline-voices/thumbnail.jpg" alt="Practising Parity" draggable="false" /></div>
+              <div class="shelf-media"><img src="images/projects/frontline-voices/thumbnail.webp" alt="Practising Parity" draggable="false" width="1168" height="875" loading="lazy" /></div>
             </div>
           </div>
           <div class="shelf-item" style="--brick: var(--brick-orange); --title-word: 3.66">
@@ -910,7 +918,7 @@
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media"><img src="images/projects/everyday-allies/thumbnail.jpg" alt="Everyday Allies: the strategic roadmap, three orange ribbons climbing towards 2040 with an illustration of the network on each" draggable="false" /></div>
+              <div class="shelf-media"><img src="images/projects/everyday-allies/thumbnail.webp" alt="Everyday Allies: the strategic roadmap, three orange ribbons climbing towards 2040 with an illustration of the network on each" draggable="false" width="1728" height="929" loading="lazy" /></div>
             </div>
           </div>
           <div class="shelf-item" style="--brick: var(--brick-yellow); --title-word: 3.88">
@@ -931,7 +939,7 @@
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media"><img src="images/projects/indic-keyboard/thumbnail.jpg" alt="Indic Keyboard" draggable="false" /></div>
+              <div class="shelf-media"><img src="images/projects/indic-keyboard/thumbnail.webp" alt="Indic Keyboard" draggable="false" width="1920" height="1215" loading="lazy" /></div>
             </div>
           </div>
           <div class="shelf-item" style="--brick: var(--brick-pink); --title-word: 4.74">
@@ -952,7 +960,7 @@
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media"><img src="images/projects/crafting-conviviality/thumbnail.jpg" alt="Crafting Conviviality" draggable="false" /></div>
+              <div class="shelf-media"><img src="images/projects/crafting-conviviality/thumbnail.webp" alt="Crafting Conviviality" draggable="false" width="1920" height="1215" loading="lazy" /></div>
             </div>
           </div>
           <a class="shelf-all" href="work.html">
@@ -987,7 +995,7 @@
 
       <!-- Centre: portrait over the stud field -->
       <div class="about-photo">
-        <img src="images/profile/ayan-profile.png" alt="Ayan, strategic designer" draggable="false" />
+        <img src="images/profile/ayan-profile.webp" alt="Ayan, strategic designer" draggable="false" width="1920" height="1080" loading="lazy" />
       </div>
 
       <!-- Right: closing copy + link -->

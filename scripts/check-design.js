@@ -17,6 +17,9 @@
       font (--font-label) fails: faint is about 3:1 on paper, too low for text a reader
       needs. Use --text-muted / --pr-dim. Faint is still fine for rules,
       borders and decorative marks (background, border, stroke).
+   5. No image over 500 KB. Every image a page, stylesheet or script points
+      to (images/…, src, poster, url()) is weighed; video files (the
+      Everyday Allies film, the Indic Keyboard clips) are exempt.
 
    Exceptions:
    - Rules inside an embedded product mockup (MOCKUPS below) are skipped:
@@ -120,9 +123,26 @@ for (const file of walk(ROOT)) {
   }
 }
 
+// 5. Image weight: every image the site points to stays under 500 KB
+const IMAGE_LIMIT = 500 * 1024;
+const IMAGE_REF = /((?:\.\.\/)?images\/[^"'`)\s<>*]+?\.(?:png|jpe?g|gif|webp|avif|svg))/gi;
+const sources = [...walk(ROOT), ...fs.readdirSync(ROOT).filter((n) => n.endsWith('.js')).map((n) => path.join(ROOT, n))];
+const weighed = new Set();
+for (const file of sources) {
+  const text = fs.readFileSync(file, 'utf8');
+  for (const m of text.matchAll(IMAGE_REF)) {
+    if (m[1].includes('${')) continue;
+    const abs = path.normalize(path.join(path.dirname(file), m[1]));
+    if (weighed.has(abs) || !fs.existsSync(abs)) continue;
+    weighed.add(abs);
+    const size = fs.statSync(abs).size;
+    if (size > IMAGE_LIMIT) problems.push(`${path.relative(ROOT, abs).split(path.sep).join('/')}\n    ${Math.round(size / 1024)} KB  → images stay under 500 KB: export at twice the shown width as WebP`);
+  }
+}
+
 if (problems.length) {
   console.log(`✗ ${problems.length} design-system problem${problems.length > 1 ? 's' : ''}\n`);
   console.log(problems.join('\n\n'));
   process.exit(1);
 }
-console.log('✓ Type sizes and colours all come from the tokens, and no label-size text is faint.');
+console.log(`✓ Type sizes and colours all come from the tokens, no label-size text is faint, and all ${weighed.size} images are under 500 KB.`);
