@@ -890,7 +890,9 @@
     .pr-units::before {
       content: '';
       position: absolute;
-      inset: -8px -6% 34% -6%;
+      /* bleeds 6% past the drawings, never further than the page gutter,
+         so it can't make the page wider than the screen */
+      inset: -8px max(-6%, calc(-1 * var(--pr-gut))) 34%;
       z-index: -1;
       pointer-events: none;
       background-image: var(--pr-studs);

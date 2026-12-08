@@ -24,6 +24,22 @@
   color: var(--text-muted);
   text-align: left;
 }
-/* as the site's other text links (See all work, CV and Work Experience) */
+/* as the site's other text links (See all work; CV and Work Experience, hidden for now) */
 .footer-top { display: inline-block; font-size: var(--type-button); font-weight: var(--weight-semibold); padding-bottom: 4px; border-bottom: var(--border-width) solid var(--accent); white-space: nowrap; }
-.footer-top:hover { color: var(--accent); }
+.footer-top:hover { color: var(--accent-text); }
+
+/* ── Touch targets on phones ─────────────────────────────────
+   The header links and the theme button get an invisible hit area of at
+   least 44 × 44px; how they look doesn't change. */
+@media (max-width: 640px) {
+  .nav a, .theme-btn { position: relative; }
+  .nav a::after, .theme-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}

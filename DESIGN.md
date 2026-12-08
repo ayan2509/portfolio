@@ -206,8 +206,8 @@ All values live in `tokens/` (`colors.css`, `typography.css`, `spacing.css`, `mo
 Warm, low-chroma neutrals carry almost everything. One saturated pink does the pointing.
 
 ### Primary
-- **Brick Pink, accent** (`pink-500` in light mode, `pink-300` in dark mode): case-study titles at large sizes, the pink offset copy of the hero name, link hover, focus rings, the loader's progress bar, the underline of text links, the `·` between tags.
-- **Small-text Pink** (`accent-body`, exposed as `--accent-text`): pink text under 24px (or under 19px bold). On paper, `pink-500` is 4.3:1 and this step is 5.0:1. It colours **bold phrases in lead text** (`.pr-lead strong`, weight 600), the highlighted span in the landing hero body and About copy, and `cs-index` numbers.
+- **Brick Pink, accent** (`pink-500` in light mode, `pink-300` in dark mode): case-study titles at large sizes, the pink offset copy of the hero name, hover on large links (24px+, or 19px+ bold, such as the previous/next project names), focus rings, the loader's progress bar, the underline of text links, the `·` between tags.
+- **Small-text Pink** (`accent-body`, exposed as `--accent-text`): pink text under 24px (or under 19px bold). On paper, `pink-500` is 4.3:1 and this step is 5.0:1. It colours **bold phrases in lead text** (`.pr-lead strong`, weight 600), the highlighted span in the landing hero body and About copy, `cs-index` numbers, and the hover colour of every small link (the default `a:hover`, the logo, text links and caption links).
 
 ### Neutral
 - **Paper** (`paper-200`, `--bg`): the light page ground. **Paper Light** (`paper-100`, `--surface`) for cards, spines and figure frames. **Paper Deep** (`paper-300`, `--surface-sunken`) for wells and image placeholders.
@@ -280,6 +280,14 @@ All three come from Google Fonts through one `<link rel="stylesheet">` in each p
 - **Figures fill their column.** Images and diagrams take the full width of their column, without a max-width.
 - **Case-study shell:** a sticky section band (title, hairline above and below), then a body. Content sits in a two-column split with a hairline between the columns (40/60; 60/40 for the closing section, 54/46 on short laptop screens). The inner padding is `clamp(20px, 4vw, 52px)`. Wide diagrams scroll inside their own frame on phones.
 - **Breakpoints in use:** 640px (phone type steps, the header without a logo), 767/768px (stacking cards lose their sticky stacking), 1100px (the hero and About stack), 1280px (the Work shelf turns on). Height queries at 800 / 760 / 700px tighten the shelf and the card stack.
+- **Case-study breakpoints that stay** (`case-study.css`). Each one was tested against the set above. Moving it to the nearest of those widths changes the layout, so it keeps its own value:
+  - **560px:** the hero meta and the step list go to one column.
+  - **599 / 600px:** the breadcrumb in the section band hides, and the comparison table (`.pr-cmp-table`) turns into stacked rows.
+  - **639px:** the four-up grid (`.pr-pr-grid`) goes to one column.
+  - **900 / 901px:** the hero, the two-column splits, the Context and closing sections, the activity and versus grids, and the round outcomes all stack.
+  - **1023 / 1024px:** the round cards (`.pr-rnd`) and the four-up grid go side by side, and the photo rows go to one column below it.
+
+  Two pairs sit one pixel apart: 599 next to the 600 query, and 639 next to the shared 640. They differ only at exactly 600px and 640px wide.
 
 **The Full-Bleed Rule.** Pages run edge to edge, with the fluid gutter as the only margin. A section never centres itself in a narrower box.
 
@@ -365,7 +373,8 @@ Two options compared on the same attributes are one table, never two boxes. Each
 - **In use:** Powering Resilience (Why not home batteries?) and Practising Parity (The mismatch). Crafting Conviviality's three photo cards (`.pr-vs`) describe three groups rather than compare options, so they stay cards.
 
 ### Text link
-14px, weight 600, with a 1.5px pink underline and pink on hover.
+14px, weight 600, with a 1.5px pink underline, turning `--accent-text` on hover.
+- **Touch targets:** at 640px and below, the header links, the theme button, the Sections button and the previous/next links get an invisible hit area of at least 44px (an `::after`); how they look doesn't change.
 - **Arrows only where they carry direction:** ↗ for external links, ← / → for previous/next project links, and the All projects spine. Link labels otherwise carry none.
 
 ### Chips / tags

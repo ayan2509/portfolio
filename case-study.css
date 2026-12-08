@@ -21,7 +21,7 @@
 
 /* ── Reset and base ──────────────────────────────────────────── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html { scroll-behavior: smooth; }   /* no fixed font-size: rem sizes follow the reader's browser setting */
 body {
   font-family: var(--font-b);
   background: var(--bg);
@@ -67,7 +67,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 400;
   color: var(--muted);
   padding: 7px 18px;
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   letter-spacing: 0.01em;
   transition: color 0.18s, background 0.18s;
 }
@@ -87,7 +87,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: color 0.2s;
 }
 .logo em { font-style: normal; color: var(--accent); }
-.logo:hover { color: var(--accent); }
+.logo:hover { color: var(--accent-text); }
 .icon-btn {
   width: 38px; height: 38px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -377,8 +377,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border: 1px solid var(--pr-ph-bd);
   border-radius: 999px;
   background: var(--pr-chip);
+  font-family: var(--font-label);   /* the one label style */
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-label);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--cs-tracking-label);
+  text-transform: uppercase;
   color: var(--pr-dim);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -1127,7 +1131,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   list-style: none;
   margin: 0;
   padding: 8px;
-  border-radius: 14px;
+  border-radius: var(--radius-m);   /* 8px, the nearest system radius */
   border: 1px solid var(--pr-line);
   background: var(--surface, var(--bg));
   box-shadow: var(--shadow-layer);
@@ -1142,7 +1146,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-fnav-list a {
   display: block;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-s);   /* one step inside the menu's --radius-m */
   font-size: var(--cs-body-s);
   color: var(--pr-dim);
   transition: background 0.2s ease, color 0.2s ease;
@@ -1247,6 +1251,25 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transform: translateX(5px);
 }
 
+/* Phones: the Sections button and the previous/next links get an invisible
+   hit area of at least 44px; how they look doesn't change. Stacked
+   previous/next links sit 40px apart, so the first one's area grows upward
+   and the second one's downward, and the two never overlap. */
+@media (max-width: 640px) {
+  .pr-fnav-btn, .pr-next-link { position: relative; }
+  .pr-fnav-btn::after, .pr-next-link::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+  .pr-next-link:first-child:not(:last-child)::after { top: auto; bottom: 0; transform: translateX(-50%); }
+  .pr-next-link:last-child:not(:first-child)::after { top: 0; transform: translateX(-50%); }
+}
+
 /* ── Context section (.pr-sec--ctx) ──────────────────────────
    The two-column Context layout: text on the left ending in a closing
    lead, a figure (image + caption) on the right. Opt in with the
@@ -1320,8 +1343,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .pr-lightbox-note {
   padding: clamp(28px, 8vw, 72px);
   border: 1px dashed rgba(239, 232, 216, 0.25);
+  font-family: var(--font-label);   /* the one label style, at caption size */
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cs-ref);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--cs-tracking-label);
   text-transform: uppercase;
   line-height: var(--cs-leading-body-s);
   text-align: center;
@@ -1423,8 +1449,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .pr-step .pr-ph-label { font-size: var(--cs-label); letter-spacing: 0.1em; }
 
-/* thumbnails show the whole artefact on a white card, never cropped */
-.pr-step .pr-ph.is-loaded { background: #fff; }
+/* thumbnails show the whole artefact on a cream paper card in both themes, never cropped */
+.pr-step .pr-ph.is-loaded { background: var(--paper-100); }
 .pr-step .pr-ph > img {
   inset: 8px;
   width: calc(100% - 16px);

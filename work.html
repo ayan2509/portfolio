@@ -38,7 +38,7 @@
        RESET & BASE
        ═══════════════════════════════════════════════════════════════ */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; }   /* no fixed font-size: rem sizes follow the reader's browser setting */
 
     body {
       font-family: var(--font-b);
@@ -88,7 +88,7 @@
       transition: color 0.2s;
     }
     .logo em { font-style: normal; color: var(--accent); }
-    .logo:hover { color: var(--accent); }
+    .logo:hover { color: var(--accent-text); }
 
     .nav { display: flex; align-items: center; gap: 4px; list-style: none; }
     .nav a {
