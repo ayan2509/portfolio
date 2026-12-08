@@ -26,6 +26,42 @@
         ],
         "createdAt": "2026-12-08T16:55:17.147Z",
         "reason": "User confirmed: shelf spine widening (flex-grow) is the specified Work shelf behaviour in DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "3rem",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T16:57:01.993Z",
+        "reason": "User confirmed: loader 'Hello' typing text minimum size (clamp 3rem) is intentional"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T16:57:02.072Z",
+        "reason": "User confirmed: About section mask-gradient colour, sets transparency only"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0,0,0,0.32)",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T16:57:02.157Z",
+        "reason": "User confirmed: About section mask-gradient colour, sets transparency only"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0,0,0,0.1)",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T16:57:02.233Z",
+        "reason": "User confirmed: About section mask-gradient colour, sets transparency only"
       }
     ]
   }
