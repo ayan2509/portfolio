@@ -167,7 +167,7 @@
     }
     .archive-row {
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr) 260px auto;
+      grid-template-columns: 240px minmax(0, 1fr) 260px;
       align-items: center; gap: 32px;
       padding: 28px 0;
       border-top: 1px solid var(--border);
@@ -209,20 +209,13 @@
       text-transform: uppercase; color: var(--text-muted);
     }
     .archive-tags li + li { margin-top: 4px; }
-    .archive-arrow {
-      font-size: 32px; /* ds-ignore: arrow glyph */ line-height: 1; color: var(--accent);
-      transition: transform var(--dur-base) var(--ease-spring);
-    }
-    .archive-row:hover .archive-arrow { transform: translateX(8px); }
 
     @media (max-width: 1100px) {
-      .archive-row { grid-template-columns: 180px minmax(0, 1fr) auto; gap: 24px; }
+      .archive-row { grid-template-columns: 180px minmax(0, 1fr); gap: 24px; }
       .archive-tags { display: none; }
     }
     @media (max-width: 767px) {
-      .archive-row { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 22px 0; align-items: start; }
-      .archive-meta { grid-column: 1 / -1; }
-      .archive-arrow { font-size: 24px; /* ds-ignore: arrow glyph */ align-self: center; }
+      .archive-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; align-items: start; }
     }
 
     /* ═══════════════════════════════════════════════════════════════
@@ -300,7 +293,6 @@
             <li>Green Energy Transition</li>
             <li>Crisis Preparedness</li>
           </ul>
-          <span class="archive-arrow" aria-hidden="true">→</span>
         </a>
       </li>
 
@@ -316,7 +308,6 @@
             <li>Inclusive Participation</li>
             <li>Design for Trust</li>
           </ul>
-          <span class="archive-arrow" aria-hidden="true">→</span>
         </a>
       </li>
 
@@ -332,7 +323,21 @@
             <li>Civic Engagement</li>
             <li>Service Ecosystems</li>
           </ul>
-          <span class="archive-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="archive-row" href="projects/sales-innovation.html" style="--card-accent: var(--brick-grey)">
+          <span class="archive-meta"><span class="archive-stud" aria-hidden="true"></span>2024 · Professional · Group</span>
+          <div>
+            <h2 class="archive-title">Sales Innovation</h2>
+            <p class="archive-line">A holistic sales innovation strategy for an evolving beauty and personal care market.</p>
+          </div>
+          <ul class="archive-tags" role="list">
+            <li>Change Management</li>
+            <li>Sustainable Expansion</li>
+            <li>Operational Transformation</li>
+          </ul>
         </a>
       </li>
 
@@ -348,7 +353,6 @@
             <li>Linguistics</li>
             <li>Mobile</li>
           </ul>
-          <span class="archive-arrow" aria-hidden="true">→</span>
         </a>
       </li>
 
@@ -364,7 +368,6 @@
             <li>Sustainability</li>
             <li>Rural Infrastructure</li>
           </ul>
-          <span class="archive-arrow" aria-hidden="true">→</span>
         </a>
       </li>
 

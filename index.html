@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ayan — Product Designer, Strategist &amp; Artist." />
+  <meta name="description" content="Ayan, a strategic designer in Rotterdam." />
   <title>Portfolio - Ayan</title>
 
   <!-- ─── Google Fonts ─────────────────────────────── -->
@@ -501,11 +501,8 @@
       font-variant-numeric: tabular-nums; font-size: var(--type-caption); font-weight: var(--weight-label); line-height: 1.4;
       letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted);
     }
-    /* The site's text link (.work-all) with the arrow nudging right */
+    /* The site's text link (.work-all) */
     .shelf-link { margin-top: 22px; }
-    .shelf-link span { display: inline-block; transition: transform var(--dur-fast) var(--ease-spring); }
-    .shelf-link:hover span,
-    .shelf-item.is-open:hover .shelf-link span { transform: translateX(4px); }
 
     /* Stud band: the site's stud texture in its own neutral colour.
        --stud-pattern is redeclared here (same formula as tokens/effects.css)
@@ -576,7 +573,7 @@
     @media (max-height: 700px) { .shelf-title-l { font-size: min(var(--type-display-s), calc((100cqw - 2 * var(--shelf-pad-open)) / var(--title-word, 4.74))); } }
     @media (prefers-reduced-motion: reduce) {
       .shelf-item, .shelf-title, .shelf-title > span, .shelf-body, .shelf-item.is-open .shelf-body,
-      .shelf-media, .shelf-all, .shelf-link span, .shelf-all-arrow, .shelf-spine, .shelf-year { transition: none; }
+      .shelf-media, .shelf-all, .shelf-all-arrow, .shelf-spine, .shelf-year { transition: none; }
     }
 
     /* ═══════════════════════════════════════════════════════════════
@@ -1012,7 +1009,7 @@
 
       <!-- Centre: portrait over the stud field -->
       <div class="about-photo">
-        <img src="images/profile/ayan-profile.png" alt="Ayan — Product Designer" draggable="false" />
+        <img src="images/profile/ayan-profile.png" alt="Ayan, strategic designer" draggable="false" />
       </div>
 
       <!-- Right: closing copy + link -->

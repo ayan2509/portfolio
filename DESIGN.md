@@ -329,7 +329,7 @@ Nothing else gets a shadow: not the header, not cards, not thumbnails, not hover
 ### Work shelf (landing page, 1280px and up)
 The signature component: a row of five book-like **brick spines**, driven by scroll, with exactly one open at a time.
 - **Closed spine:** `--spine-w` wide (`clamp(96px, 8.5vw, 132px)`) on `--surface`, with a 2px stroke in that project's brick colour. The colours run green, white, orange, yellow, pink for projects 01–05. Inside: a **large condensed number (01–05)** filling the spine, the title one word per line, the year in the label style, and a **neutral stud band** at the foot in the site's stud colour, never in the brick colour.
-- **Open card:** the spine widens (flex-grow, 0.5s, `--ease-scene`) into the full project card: a large title, a one-liner, theme chips, a "View project →" text link, the stud band, and the cover image bleeding to the stroke on the right. The body fades in about 40% of the way through the widening and fades out fast when the card closes.
+- **Open card:** the spine widens (flex-grow, 0.5s, `--ease-scene`) into the full project card: a large title, a one-liner, theme chips, a "View project" text link, the stud band, and the cover image bleeding to the stroke on the right. The body fades in about 40% of the way through the widening and fades out fast when the card closes.
 - **"All projects" spine:** the same spine model, with a 1px `--border` stroke instead of a brick colour and an arrow in place of the number. It links to `work.html` and slides in at the end of the row when project 05 opens.
 - **Missing cover:** a striped placeholder labelled "Image coming soon".
 - Respects `prefers-reduced-motion` (no transitions).
@@ -381,7 +381,8 @@ Two options compared on the same attributes are one table, never two boxes. Each
 - **In use:** Powering Resilience (Why not home batteries?) and Practising Parity (The mismatch). Crafting Conviviality's three photo cards (`.pr-vs`) describe three groups rather than compare options, so they stay cards.
 
 ### Text link
-14px, weight 600, with a 1.5px pink underline and pink on hover. The arrow nudges right by 4–8px on hover.
+14px, weight 600, with a 1.5px pink underline and pink on hover.
+- **Arrows only where they carry direction:** ↗ for external links, ← / → for previous/next project links, and the All projects spine. Link labels otherwise carry none.
 
 ### Chips / tags
 The label style (Instrument Sans 600, 11px, uppercase, 0.1em), muted, with a 1px hairline border, 4px corners and 4px × 8px padding. In inline tag lists they are separated by a pink `·`.
