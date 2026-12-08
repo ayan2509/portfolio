@@ -391,10 +391,12 @@
     .pr-c-pink  { fill: var(--accent); }
     .pr-c-green { fill: var(--data-5); }
 
+    /* diagram labels stop at their default size, so larger browser text cannot push
+       them out of the drawing; page zoom still scales them with everything else */
     .pr-c-text {
       fill: var(--pr-head);
       font-family: var(--font-sans);
-      font-size: calc(var(--cs-body-s) * max(1, var(--svg-k, 1)));
+      font-size: calc(min(var(--cs-body-s), 15px) * max(1, var(--svg-k, 1)));
     }
 
     .pr-c-draw {
@@ -499,15 +501,15 @@
 
     .pr-d-text {
       font-family: var(--font-sans);
-      font-size: calc(var(--cs-body) * max(1, var(--svg-k, 1)));
+      font-size: calc(min(var(--cs-body), clamp(16px, 1.417vw, 17px)) * max(1, var(--svg-k, 1)));
       fill: var(--pr-head);
     }
 
     .pr-d-text--crisis { fill: var(--project-crisis-text); }
     .pr-d-text--dim    { fill: var(--pr-dim); }
-    .pr-d-title  { font-size: calc(var(--cs-subhead) * max(1, var(--svg-k, 1))); font-weight: 700; }
+    .pr-d-title  { font-size: calc(min(var(--cs-subhead), clamp(21px, 2vw, 24px)) * max(1, var(--svg-k, 1))); font-weight: 700; }
     .pr-d-head   { font-weight: 700; }
-    .pr-d-sub    { font-size: calc(var(--cs-body-s) * max(1, var(--svg-k, 1))); font-style: italic; }
+    .pr-d-sub    { font-size: calc(min(var(--cs-body-s), 15px) * max(1, var(--svg-k, 1))); font-style: italic; }
 
     /* ── 07 Two lives ──────────────────────────────── */
     /* drag to compare: the day render is the base, the night render is
@@ -937,7 +939,7 @@
       font-family: var(--font-label);
       font-weight: var(--weight-label);
       font-variant-numeric: tabular-nums;
-      font-size: calc(var(--cs-label) * max(1, var(--svg-k, 1)));
+      font-size: calc(min(var(--cs-label), 11px) * max(1, var(--svg-k, 1)));
       letter-spacing: var(--cs-tracking-label);
       fill: var(--pr-dim);
     }
@@ -1113,6 +1115,8 @@
 
     /* node, name, roles; then the link to the next stakeholder on its own line */
     .pr-map-row {
+      container-type: inline-size;   /* the link tag measures against the row (cqw) */
+      --link-x: calc(var(--node) + var(--bulge-w) + var(--col-gap));   /* where the link column starts */
       display: grid;
       grid-template-columns: calc(var(--node) + var(--bulge-w)) minmax(0, 1fr) minmax(0, 1.5fr);
       grid-template-areas: "node who roles" ". link link";
@@ -1184,6 +1188,11 @@
 
     .pr-map-link {
       flex: none;
+      /* may run past its row into the page gutter on a narrow screen (as at
+         320px), as it always has, but wraps before the screen edge (large
+         browser text): the map row's width from the link column on, plus 20px */
+      max-width: calc(100cqw - var(--link-x) + min(var(--page-gutter), 20px));
+      min-width: 0;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1292,6 +1301,7 @@
 
     .bp-top {
       display: flex;
+      flex-wrap: wrap;   /* wraps only if it can't fit (large browser text) */
       align-items: center;
       gap: 0.9em;
       padding: 1em 1.6em;
@@ -1470,7 +1480,7 @@
     }
 
     .bp-app-ico svg { width: 58%; height: 58%; }
-    .bp-app-n { flex: 1; min-width: 0; font-weight: 700; }
+    .bp-app-n { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: normal; }   /* the mockup's names stay whole, as in the product */
     .bp-app-v { font-weight: 700; white-space: nowrap; }
     .bp-app-v small { font-weight: 400; color: var(--bp-dim); }
     .bp-app-w { margin-top: -0.3em; font-size: max(var(--cs-label), 0.82em); color: var(--bp-dim); }
@@ -1729,6 +1739,7 @@
     }
 
     .pr-plan-l li {
+      overflow-wrap: break-word;   /* a long word only breaks if it can't fit (large browser text) */
       font-size: var(--cs-body-s);
       line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
@@ -1810,7 +1821,7 @@
 
       .pr-map { grid-template-columns: 1fr; row-gap: 28px; }
       .pr-map-lines, .pr-map-hub { display: none; }
-      .pr-map-row { grid-template-columns: var(--node) minmax(0, 1fr); grid-template-areas: "node who" ". roles" ". link"; row-gap: 10px; }
+      .pr-map-row { --link-x: calc(var(--node) + var(--col-gap)); grid-template-columns: var(--node) minmax(0, 1fr); grid-template-areas: "node who" ". roles" ". link"; row-gap: 10px; }
       .pr-map-row + .pr-map-row { padding-top: 28px; }
       .pr-map-node { margin-left: 0; }
       .pr-map-node::after { display: none; }
@@ -1923,6 +1934,18 @@
       .pr-mode-ring { display: none; }
     }
 
+    /* phones: the day/night switch gets an invisible 44px hit area */
+    @media (max-width: 640px) {
+      .pr-mode::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: max(100%, 44px);
+        transform: translate(-50%, -50%);
+      }
+    }
   </style>
 </head>
 <body>

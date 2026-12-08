@@ -779,7 +779,7 @@
       white-space: nowrap;
     }
     .ea-rm-ov-label { display: flex; flex-direction: column; gap: 8px; }
-    .ea-rm-ov-hd { display: flex; align-items: baseline; gap: 10px; }
+    .ea-rm-ov-hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }   /* wraps only if the row can't fit (large browser text) */
     .ea-rm-ov-sub {
       font-family: var(--font-label);
       font-weight: var(--weight-label);
@@ -1204,6 +1204,21 @@
       .ea-net-viz.is-armed .ea-ring { opacity: 1; transition: none; }
     }
 
+    /* phones: each news clipping gets an invisible 44px hit area; the image
+       takes over the rounded clipping so the area can reach past the link */
+    @media (max-width: 640px) {
+      .ea-clip a { position: relative; overflow: visible; }
+      .ea-clip img { border-radius: inherit; }
+      .ea-clip a::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: max(100%, 44px);
+        transform: translate(-50%, -50%);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1989,6 +2004,11 @@
       if (!ov || !tac || !cards) return;
 
       const IMG = '../images/projects/everyday-allies/';
+      // intrinsic logo sizes, so each tile's image has its proportions before it loads
+      const LOGO = { 'artec': [144, 40], 'bam-wonen': [144, 52], 'dutch-holographic-lab': [144, 37], 'elbit-systems': [144, 50],
+        'elysian': [138, 27], 'gemeente-nu': [144, 25], 'heijmans': [115, 42], 'holofil': [144, 35], 'lockheed-martin': [144, 35],
+        'red-cross': [144, 35], 'stan': [113, 41], 'stmicroelectronics': [144, 22], 'tno': [144, 53], 'veon': [128, 41] };
+      const dims = ([w, h] = []) => w ? ` width="${w}" height="${h}"` : '';
       const H = ROADMAP.horizons;
       const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -1997,7 +2017,7 @@
           <p class="ea-rm-num"><b>${esc(h.alumni)}</b><span>alumni</span></p></div>`;
       const list   = h => `<ul class="ea-rm-list" role="list">${h.products.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
       const logos  = h => `<ul class="ea-rm-logos" role="list">${h.partners.map(([f, n]) =>
-          `<li><img src="${IMG}partners/${f}.webp" alt="${esc(n)}" loading="lazy" decoding="async" /></li>`).join('')}</ul>`;
+          `<li><img src="${IMG}partners/${f}.webp"${dims(LOGO[f])} alt="${esc(n)}" loading="lazy" decoding="async" /></li>`).join('')}</ul>`;
       const grps   = h => `<div class="ea-rm-grps">${h.expertise.map(([why, who]) =>
           `<div class="ea-rm-grp"><p>${esc(why)}</p><p>${who.map(esc).join(' · ')}</p></div>`).join('')}</div>`;
       const years  = h => `<span class="ea-rm-years">${h.from}–${h.to}</span>`;
@@ -2043,23 +2063,29 @@
         if (!matchMedia('(min-width: 1001px)').matches) return;
         if (!('IntersectionObserver' in window)) return;
         const L = IMG + 'roadmap-layers/rm-';
-        // [file, x, y, w, kind, horizon] in Figma frame pixels (1800 × 1345)
+        // [file, x, y, w, h, kind, horizon] in Figma frame pixels (1800 × 1345); w × h is the file's own size
         const layers = [
-          ['waves', 420, 478, 1078, 'wave', 0],
-          ['rib1', 178, 414, 242, 'rib', 0], ['rib2', 561, 263, 480, 'rib', 1], ['rib3', 1180, 126, 479, 'rib', 2],
-          ['ill1', 44, 630, 458, 'ill', 0],  ['ill2', 663, 532, 501, 'ill', 1], ['ill3', 1247, 431, 519, 'ill', 2],
-          ['box1', 197, 298, 338, 'box', 0], ['box2', 822, 190, 338, 'box', 1], ['box3', 1440, 30, 338, 'box', 2],
+          ['waves', 420, 478, 1078, 489, 'wave', 0],
+          ['rib1', 178, 414, 242, 558, 'rib', 0], ['rib2', 561, 263, 480, 932, 'rib', 1], ['rib3', 1180, 126, 479, 1186, 'rib', 2],
+          ['ill1', 44, 630, 458, 215, 'ill', 0],  ['ill2', 663, 532, 501, 322, 'ill', 1], ['ill3', 1247, 431, 519, 431, 'ill', 2],
+          ['box1', 197, 298, 338, 869, 'box', 0], ['box2', 822, 190, 338, 977, 'box', 1], ['box3', 1440, 30, 338, 1115, 'box', 2],
         ];
-        box.innerHTML = layers.map(([f, x, y, w, k, h]) =>
-          `<img class="is-${k}" src="${L}${f}.webp" alt="" decoding="async" style="--x:${x};--y:${y};--w:${w};--d:${h * 0.7}s" />`).join('');
-        const imgs = [...box.querySelectorAll('img')];
-        Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => {
-          art.classList.add('is-anim');
-          const io = new IntersectionObserver(es => {
-            if (es.some(e => e.isIntersecting)) { requestAnimationFrame(() => art.classList.add('is-in')); io.disconnect(); }
-          }, { threshold: 0.3 });
-          io.observe(art);
-        });
+        // the ten layers are only fetched once the section is about a screen away
+        const near = new IntersectionObserver(es => {
+          if (!es.some(e => e.isIntersecting)) return;
+          near.disconnect();
+          box.innerHTML = layers.map(([f, x, y, w, ht, k, h]) =>
+            `<img class="is-${k}" src="${L}${f}.webp" width="${w}" height="${ht}" alt="" decoding="async" style="--x:${x};--y:${y};--w:${w};--d:${h * 0.7}s" />`).join('');
+          const imgs = [...box.querySelectorAll('img')];
+          Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => {
+            art.classList.add('is-anim');
+            const io = new IntersectionObserver(es => {
+              if (es.some(e => e.isIntersecting)) { requestAnimationFrame(() => art.classList.add('is-in')); io.disconnect(); }
+            }, { threshold: 0.3 });
+            io.observe(art);
+          });
+        }, { rootMargin: '100% 0px' });
+        near.observe(art);
       })();
 
       // the artwork's placeholder if the file is missing

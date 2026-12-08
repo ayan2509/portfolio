@@ -104,7 +104,8 @@
     .ik-chart {
       flex: 1;
       display: grid;
-      grid-template-columns: auto auto 1fr;
+      /* the plot column may shrink below its labels' width, so large browser text wraps the year labels instead of widening the chart */
+      grid-template-columns: auto auto minmax(0, 1fr);
       grid-template-rows: 1fr auto auto;
       column-gap: 10px;
       margin-top: 20px;
@@ -233,7 +234,7 @@
 
     .ik-years {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       margin-top: 10px;
       font-family: var(--font-label);
       font-weight: var(--weight-label);
@@ -787,6 +788,7 @@
     .ik-evo-eras .ik-evo-era {
       grid-row: span 5;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);   /* never wider than the era's column (large browser text) */
       grid-template-rows: subgrid;
       row-gap: 12px;
       min-width: 0;
@@ -795,6 +797,7 @@
     /* years: larger than the Process step numbers; the dot and rule from
        .pr-steps stay, centred on the year by its flex row */
     .ik-evo-era .pr-step-num {
+      min-width: 0;   /* the row fits its column even when the year wraps (large browser text) */
       font-family: var(--font-sans);
       font-size: var(--cs-stat);
       font-weight: 700;

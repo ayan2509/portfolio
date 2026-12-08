@@ -284,10 +284,12 @@ All three come from Google Fonts through one `<link rel="stylesheet">` in each p
   - **560px:** the hero meta and the step list go to one column.
   - **599 / 600px:** the breadcrumb in the section band hides, and the comparison table (`.pr-cmp-table`) turns into stacked rows.
   - **639px:** the four-up grid (`.pr-pr-grid`) goes to one column.
-  - **900 / 901px:** the hero, the two-column splits, the Context and closing sections, the activity and versus grids, and the round outcomes all stack.
+  - **900 / 901px:** the hero, the two-column splits, the Context and closing sections (the closing section's photo goes above its text), the activity and versus grids, and the round outcomes all stack.
   - **1023 / 1024px:** the round cards (`.pr-rnd`) and the four-up grid go side by side, and the photo rows go to one column below it.
 
   Two pairs sit one pixel apart: 599 next to the 600 query, and 639 next to the shared 640. They differ only at exactly 600px and 640px wide.
+
+- **Large browser text (150% and 200%):** nothing is cut off at 320px or 390px. Grid columns use `minmax(0, 1fr)` and flex rows may wrap, so a column can shrink below its longest word; text in `main` takes `overflow-wrap: break-word`, so a word that cannot fit breaks instead of running off the screen. None of this changes the layout at the default text size. Below 600px a long section-band title may wrap. Diagram labels inside SVGs stop at their default size, so they stay inside the drawing; page zoom still scales them. Where a row must change shape only for enlarged text, use an `em` media query below any real phone width (`max-width: 15em` is 240px at the default size, 480px at 200%); `em` in media queries follows the browser's text setting.
 
 **The Full-Bleed Rule.** Pages run edge to edge, with the fluid gutter as the only margin. A section never centres itself in a narrower box.
 
@@ -374,7 +376,7 @@ Two options compared on the same attributes are one table, never two boxes. Each
 
 ### Text link
 14px, weight 600, with a 1.5px pink underline, turning `--accent-text` on hover.
-- **Touch targets:** at 640px and below, the header links, the theme button, the Sections button and the previous/next links get an invisible hit area of at least 44px (an `::after`); how they look doesn't change.
+- **Touch targets:** at 640px and below, the header links, the theme button, the Sections button, the previous/next links, the landing page's text links (See my work, See all work, Back to top), Practising Parity's source links and step rows, Everyday Allies' news clippings and Powering Resilience's day/night switch get an invisible hit area of at least 44px (an `::after`); how they look doesn't change. Where links are stacked with no gap (the Practising Parity sources), the area sits behind the links so a tap on a link's own text always reaches that link. The Battery Planner mockup keeps its own small buttons.
 - **Arrows only where they carry direction:** ↗ for external links, ← / → for previous/next project links, and the All projects spine. Link labels otherwise carry none.
 
 ### Chips / tags
@@ -393,7 +395,7 @@ Every icon on the site is a Pixelarticon (the free set, npm `pixelarticons`, MIT
 ### Navigation
 Muted 15px links in pill hit-areas. On hover the link turns to the text colour on a `--border` tint. The theme toggle is a 38px circular icon button. On phones the header drops the logo.
 
-**Header behaviour: three on purpose.** The bar is the same everywhere (logo, nav, theme switch, 68px), but each kind of page moves it differently:
+**Header behaviour: three on purpose.** The bar is the same everywhere (logo, nav, theme switch, 68px), and those shared rules live once in `styles.css`. Each kind of page moves it differently and keeps only that behaviour in its own file:
 - **Landing page:** fixed. It fades in when the loader finishes, and past the hero it slides away so the section label bar takes the top edge.
 - **Case studies:** sits at the top with its hairline showing and scrolls away with the page, so the sticky section bands take the top edge (`case-study.css`).
 - **Work page:** fixed, with the hairline appearing once the page scrolls.

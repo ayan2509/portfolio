@@ -155,7 +155,7 @@
         "below mass";
     }
 
-    .fv-above { grid-area: above; padding: 0 var(--pr-inner) clamp(24px, 3vw, 36px) 0; }
+    .fv-above { grid-area: above; min-width: 0; padding: 0 var(--pr-inner) clamp(24px, 3vw, 36px) 0; }
     .fv-below { grid-area: below; padding: clamp(24px, 3vw, 36px) var(--pr-inner) 0 0; }
     /* about ten words a line at most */
     .fv-ctx .pr-lead { text-wrap: balance; }
@@ -167,6 +167,12 @@
       flex-direction: column;
       gap: 10px;
       margin-top: clamp(16px, 2.4vw, 28px);
+      /* if the eighteen bars and their key can't fit (large browser text on
+         a phone), they scroll together inside the figure; the 6px of padding
+         (taken back by the margin) leaves room for the key's rise-in */
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: -6px;
     }
 
     .fv-bars {
@@ -390,6 +396,7 @@
       line-height: 1.35;
       text-align: center;
       color: var(--pr-head);
+      overflow-wrap: normal;   /* a tag's word stays whole, as it always has */
     }
 
     .fv-tag small {
@@ -665,6 +672,7 @@
       grid-row: 1 / span 5;
       min-width: 0;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);   /* never wider than the card (large browser text) */
       grid-template-rows: subgrid;
       row-gap: 12px;
       align-content: start;
@@ -1897,12 +1905,18 @@
 
     .fi-pilot-f li {
       display: flex;
+      min-width: 0;
       align-items: center;
       gap: 8px;
       font-size: var(--cs-body-s);
       line-height: var(--cs-leading-body-s);
       color: var(--fi-copy);
     }
+    /* the chip never grows wider than its row; a long word wraps inside it (large browser text) */
+    .fi-pilot-f li > .fv-loop-chip { max-width: 100%; }
+    /* 15em is 240px at the default text size, so this only matches a phone
+       when the browser's text is enlarged: the chip then takes its own line */
+    @media (max-width: 15em) { .fi-pilot-f li { flex-wrap: wrap; } }
 
     /* ── what the pilot has to prove ── */
     /* no gap of its own: the line between the pilot and Beyond the pilot
@@ -3004,19 +3018,19 @@
     @media (max-width: 900px) {
       .fv-who .pr-split { grid-template-columns: 1fr; }
       /* stacked: the equation reads top to bottom */
-      .fv-comb { grid-template-columns: 1fr; gap: 10px; }
+      .fv-comb { grid-template-columns: minmax(0, 1fr); gap: 10px; }
       .fv-comb > * { grid-column: 1; grid-row: auto; }
       .fv-comb-quote, .fv-comb-note { margin: 16px 0 8px; }
       .fv-comb-op { justify-self: center; }
       .fv-comb-op--to::before { content: '\2193'; }
       .fv-results { grid-template-columns: 1fr; }
-      .fv-dirs { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 24px; }
+      .fv-dirs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; }
       .fv-dir { grid-row: auto; grid-template-rows: none; }
       .fv-dir-k { margin-right: 0; }
       .fv-photos { grid-template-columns: 1fr; }
       .fv-who .pr-col-l { padding-right: 0; }
       .fv-who .pr-col-r { border-left: 0; padding-left: 0; margin-top: 32px; }
-      .fv-hero { grid-template-columns: 1fr; }
+      .fv-hero { grid-template-columns: minmax(0, 1fr); }   /* may shrink below the title's longest word (large browser text) */
       .fv-hero-media { margin-bottom: 28px; }
       .fv-hero-r { margin-left: 0; padding-left: 0; border-left: 0; }
       .fv-hero-rule { margin-top: 6px; }
@@ -3029,6 +3043,23 @@
       .fv-above, .fv-below { padding-right: 0; }
       .fv-tip, .fv-mass { justify-content: center; }
       .fv-berg { width: min(100%, 520px); margin-inline: auto; }
+    }
+    /* phones: invisible 44px hit areas. The source links are stacked with no
+       gap, so their areas sit behind the links (z-index -1 inside the caption):
+       a tap on a link's own text always reaches that link. */
+    @media (max-width: 640px) {
+      .flf-row, .flg-src a { position: relative; }
+      .flg-src { isolation: isolate; }
+      .flf-row::after, .flg-src a::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: max(100%, 44px);
+        transform: translate(-50%, -50%);
+      }
+      .flg-src a::after { z-index: -1; }
     }
   </style>
 </head>
