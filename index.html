@@ -96,7 +96,7 @@
       to { transform: translateY(-100%); }
     }
     .loader.slide-out {
-      animation: loader-slide-out 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+      animation: loader-slide-out 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
       pointer-events: none;
     }
 
@@ -179,6 +179,8 @@
     :root.header-away { --header-h: 0px; }
     .header { transform: translateY(0); }
     .header-away .header { transform: translateY(-100%); pointer-events: none; }
+    /* keyboard focus inside the header (the skip link, the nav) brings it back */
+    .header:has(:focus-visible) { opacity: 1; transform: translateY(0); pointer-events: all; }
     .header.scrolled {
       border-bottom-color: var(--border);
     }
@@ -708,11 +710,11 @@
   <!-- ══════════════════════════════════════════════════════════
        STAGE 1 — LOADER
        ══════════════════════════════════════════════════════════ -->
-  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading">
+  <div id="loader" class="loader" role="status" aria-label="Loading">
     <!-- Background: Lego tower building itself (drawn by the module script below) -->
     <canvas class="loader-bricks" id="loaderBricks" aria-hidden="true"></canvas>
     <!-- Foreground: typing sequence -->
-    <div class="loader-fg" id="loaderFg">
+    <div class="loader-fg" id="loaderFg" aria-hidden="true">
       <span class="loader-typed" id="loaderTyped"></span><span class="loader-cursor" id="loaderCursor" aria-hidden="true">|</span>
     </div>
     <!-- Progress bar synced to counter -->
@@ -724,6 +726,7 @@
        HEADER
        ══════════════════════════════════════════════════════════ -->
   <header class="header" id="header" role="banner">
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="header-inner">
 
       <!-- Logo -->
@@ -738,7 +741,7 @@
 
       <!-- Theme toggle -->
       <div class="header-right">
-        <button class="theme-btn" id="themeBtn" aria-label="Switch colour scheme">
+        <button class="theme-btn" id="themeBtn" aria-label="Switch to light theme">
           <!-- Sun icon — visible in dark mode -->
           <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
           <!-- Moon icon — visible in light mode -->
@@ -753,6 +756,8 @@
   <!-- ══════════════════════════════════════════════════════════
        STAGE 2 — HERO  (scroll-reactive cube)
        ══════════════════════════════════════════════════════════ -->
+  <main id="main">
+
   <section class="hero-track" aria-label="Hero">
     <div class="hero" id="hero">
       <canvas class="hero-mosaic" id="heroMosaic" role="img" aria-label="Lego mosaic of Ayan"></canvas>
@@ -1051,6 +1056,8 @@
   <!-- ══════════════════════════════════════════════════════════
        FOOTER
        ══════════════════════════════════════════════════════════ -->
+  </main>
+
   <footer class="footer footer--ruled" role="contentinfo">
     <div class="footer-inner">
       <p class="footer-copy">© 2026 Ayan. Crafted with care.</p>
@@ -1115,11 +1122,14 @@
 
     // Apply saved preference immediately (before paint)
     html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+    const themeLabel = () => themeBtn.setAttribute('aria-label', html.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    themeLabel();
 
     themeBtn.addEventListener('click', () => {
       const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       html.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
+      themeLabel();
     });
 
 
@@ -1153,7 +1163,7 @@
       const unlock = () => { navLock = false; onScroll(); };
       if ('onscrollend' in window) window.addEventListener('scrollend', unlock, { once: true });
       else setTimeout(unlock, 1200);
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
 
     document.querySelectorAll('a[href="#work"], a[href="#about"], a[href="#contact"]').forEach(a => {
@@ -1204,7 +1214,7 @@
     const wait = ms => new Promise(r => setTimeout(r, ms));
 
     // Progress bar — runs on the same clock as the background brick build
-    window.__loaderClock = { start: performance.now(), duration: 2200 };
+    window.__loaderClock = { start: performance.now(), duration: 1600 };
     function runCounter() {
       return new Promise(resolve => {
         const barEl = document.getElementById('loaderBar');
@@ -1220,17 +1230,17 @@
       });
     }
 
-    // Foreground: types "Hello", erases, types "I am" — ~2.2 s total
+    // Foreground: types "Hello", erases, types "I am" — ~1.4 s, inside the 1.6 s bar
     function runTyping() {
       return new Promise(resolve => {
         const typedEl  = document.getElementById('loaderTyped');
         const cursorEl = document.getElementById('loaderCursor');
         cursorEl.classList.add('active');
 
-        const TYPE_GAP  = 120;  // ms per char while typing
-        const HOLD      = 420;  // ms to hold "Hello" before erasing
-        const ERASE_GAP = 60;   // ms per char while erasing
-        const TYPE_GAP2 = 130;  // ms per char for "I am"
+        const TYPE_GAP  = 110;  // ms per char while typing
+        const HOLD      = 380;  // ms to hold "Hello" before erasing
+        const ERASE_GAP = 50;   // ms per char while erasing
+        const TYPE_GAP2 = 120;  // ms per char for "I am"
 
         function typeWord(word, gap, cb) {
           let i = 0;
@@ -1255,11 +1265,20 @@
       });
     }
 
+    // The whole loader takes about 2.5 s: the 1.6 s bar, a 0.2 s pause,
+    // the 0.7 s slide. Under reduced motion it is skipped: the page shows at once
     async function runLoader() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        loaderEl.style.display = 'none';
+        document.body.classList.remove('no-scroll');
+        headerEl.classList.add('visible');
+        document.getElementById('hero').classList.add('in');
+        return;
+      }
       // Counter and typing run in parallel; wait for both
       await Promise.all([runCounter(), runTyping()]);
 
-      await wait(300); // brief pause — counter at 100, text reads "I am"
+      await wait(200); // brief pause — counter at 100, text reads "I am"
 
       // Prepare page content underneath before the slide begins
       document.body.classList.remove('no-scroll');
@@ -1268,7 +1287,7 @@
 
       // Slide the loader panel upward off screen, revealing the page beneath
       loaderEl.classList.add('slide-out');
-      await wait(920);
+      await wait(720);
 
       loaderEl.style.display = 'none';
     }
@@ -1397,7 +1416,7 @@
     if (backToTop) {
       backToTop.addEventListener('click', (e) => {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       });
     }
 
@@ -1714,7 +1733,7 @@
       if (!loader || !canvas || loader.style.display === 'none') return;
       const ctx = canvas.getContext('2d');
       const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
-      const clock = window.__loaderClock || { start: performance.now(), duration: 2200 };
+      const clock = window.__loaderClock || { start: performance.now(), duration: 1600 };
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const area = document.getElementById('heroMosaicArea'), POP = 0.12, easeOut = x => 1 - Math.pow(1 - x, 3);
       const hash = (i, j) => ((Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1 + 1) % 1;

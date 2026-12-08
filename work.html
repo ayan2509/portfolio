@@ -227,6 +227,7 @@
        HEADER
        ══════════════════════════════════════════════════════════ -->
   <header class="header" id="header" role="banner">
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="header-inner">
 
       <a href="index.html" class="logo" aria-label="Ayan — home">A<em>.</em></a>
@@ -238,7 +239,7 @@
       </ul>
 
       <div class="header-right">
-        <button class="theme-btn" id="themeBtn" aria-label="Switch colour scheme">
+        <button class="theme-btn" id="themeBtn" aria-label="Switch to light theme">
           <!-- Sun icon — visible in dark mode -->
           <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
           <!-- Moon icon — visible in light mode -->
@@ -265,7 +266,7 @@
   <!-- ══════════════════════════════════════════════════════════
        ARCHIVE
        ══════════════════════════════════════════════════════════ -->
-  <main class="archive" aria-label="All work">
+  <main class="archive" id="main" aria-label="All work">
     <ul class="archive-list" role="list">
 
       <li>
@@ -380,11 +381,14 @@
     const themeBtn = document.getElementById('themeBtn');
 
     html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+    const themeLabel = () => themeBtn.setAttribute('aria-label', html.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    themeLabel();
 
     themeBtn.addEventListener('click', () => {
       const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       html.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
+      themeLabel();
     });
 
     /* ── Header border on scroll ── */

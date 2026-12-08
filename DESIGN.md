@@ -322,7 +322,7 @@ The signature component: a row of five book-like **brick spines**, driven by scr
 The same five projects as cards that stick and stack while scrolling. Each card covers the previous one, with a 48px peek on tall screens and none under 800px tall. Each card has a hairline border in its brick colour, a strip with the year, a brick dot and tags, a condensed title, a one-liner, an arrow and a cover image. Below 768px the cards stop sticking and stack as a simple list with 16:10 images. The shelf markup is hidden whenever this layout is active, and the stack is the mobile view of the same content.
 
 ### Loader (landing page)
-The original behaviour, restyled with the current system. A faint flat stud wall fills the background (about 5% opacity) behind a typed "Hello" → "I am" greeting in **Fraunces italic** in the text colour. A 2px **pink** progress bar runs along the bottom. The loader then slides up off the screen (0.9s, `--ease-snap`) and the header fades in.
+The original behaviour, restyled with the current system. A faint flat stud wall fills the background (about 5% opacity) behind a typed "Hello" → "I am" greeting in **Fraunces italic** in the text colour. A 2px **pink** progress bar runs along the bottom. The loader then slides up off the screen (0.7s, `--ease-snap`) and the header fades in. The whole loader takes about 2.5s (a 1.6s bar, a short pause, the slide). Only "Loading" is announced to screen readers, not the typed words. Under reduced motion there is no loader: the page shows at once.
 
 ### Participant quote (`.pr-quote`, `case-study.css`)
 **One style for every participant quote on every case study.** Only the size changes:

@@ -22,6 +22,48 @@ a:hover { color: var(--accent); }
   white-space: nowrap;
   border: 0;
 }
+/* Skip link: the first item in every header. Out of sight until it
+   takes keyboard focus, then a pill at the header's left edge */
+.skip-link {
+  position: absolute;
+  top: 14px;
+  left: var(--page-gutter, 20px);
+  z-index: 1;
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: var(--type-button);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+/* Reduced motion, on every page: no smooth scrolling, transitions
+   finish at once, and the hover moves (theme button spin, arrow and
+   next-link nudges) stay still. Animations that carry content are
+   handled where they live. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .theme-btn:hover,
+  .pr-next-link:hover .pr-next-v,
+  .work-card:hover .work-card-arrow,
+  .shelf-all:hover .shelf-all-arrow { transform: none !important; }
+}
 /* Pixel icons: Pixelarticons (free set, MIT), inline with
    fill="currentColor", on their 24-unit grid. 24px on every page;
    .px--12 only for the stakeholder link arrows. Any other size lands
