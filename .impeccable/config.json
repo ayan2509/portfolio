@@ -62,6 +62,12 @@
         ],
         "createdAt": "2026-12-08T16:57:02.233Z",
         "reason": "User confirmed: About section mask-gradient colour, sets transparency only"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0, 0, 0, 0.88)",
+        "createdAt": "2026-12-08T17:57:01.507Z",
+        "reason": "User confirmed: lightbox dark scrim (case-study.css .pr-lightbox), dark in both themes"
       }
     ]
   }

@@ -23,15 +23,12 @@ colors:
   brick-pink: "oklch(0.65 0.2 0)"
   brick-yellow: "oklch(0.85 0.15 82)"
   brick-white: "oklch(0.96 0.02 85)"
-  brick-black: "oklch(0.33 0.012 250)"
   brick-grey: "oklch(0.8 0.012 85)"
   data-1: "#2863AB"
   data-2: "#DC701C"
   data-3: "#008F7D"
   data-4: "#CD9C1F"
-  data-5: "#A269C9"
-  data-6: "#346D26"
-  danger: "oklch(0.55 0.18 25)"
+  data-5: "#346D26"
 typography:
   hero-name:
     fontFamily: "'Big Shoulders Display', 'Instrument Sans', sans-serif"
@@ -138,21 +135,9 @@ typography:
     letterSpacing: "0.1em"
     fontFeature: "'tnum'"
 rounded:
-  none: "0"
   s: "4px"
   m: "8px"
   pill: "999px"
-spacing:
-  space-1: "4px"
-  space-2: "8px"
-  space-3: "12px"
-  space-4: "16px"
-  space-5: "22px"
-  space-6: "30px"
-  space-7: "36px"
-  space-8: "64px"
-  space-9: "96px"
-  space-10: "120px"
 components:
   shelf-spine:
     backgroundColor: "{colors.paper-100}"
@@ -232,7 +217,7 @@ Warm, low-chroma neutrals carry almost everything. One saturated pink does the p
 
 ### Illustration and data (not UI)
 - **Brick palette** (`brick-*`): the hero bricks, the mosaics and the **strokes** of the Work shelf spines and work cards. They are never text, data, fills or texture.
-- **Data palette** (`data-1` … `data-6`, each with a `-text` step and a re-stepped dark value in `tokens/colors.css`): case-study diagrams only. Use the slots in order, put a label on every coloured mark, and fill at 22% (`--data-tint`). A page may name up to two `--project-*` colours that point at data slots. Pink is deliberately absent.
+- **Data palette** (`data-1` … `data-5`, each with a re-stepped dark value in `tokens/colors.css`; `data-1` … `data-3` also have a `-text` step): case-study diagrams only. Use the slots in order, put a label on every coloured mark, and fill at 22% (`--data-tint`). A page may name up to two `--project-*` colours that point at data slots. Pink is deliberately absent.
 
 ### Named Rules
 **The One Pink Rule.** Pink is the only accent. It marks Ayan's voice (bold lead phrases, the title offset) and what can be clicked. It is never a data colour, a background block or a decorative fill.
@@ -290,12 +275,11 @@ All three come from Google Fonts through one `<link rel="stylesheet">` in each p
 
 ## Layout
 
-- **Width:** full-width on every page. There is no max-width. (`--page-max` is set to `none` on the landing page, the work page and the case-study layer; the leftover `1440px` / `64px` / `24px` values in `tokens/spacing.css` are unused and are not rules.)
+- **Width:** full-width on every page. There is no max-width. (`--page-max` is set to `none` on the landing page, the work page and the case-study layer; the leftover `1440px` value in `tokens/spacing.css` is unused and is not a rule.)
 - **Side margins:** fluid, from 20px on phones to 72px on wide screens (`--page-gutter: clamp(20px, 5vw, 72px)`), the same on every page. Sections and figures align to this gutter. They do not add their own max-width or centring.
 - **Figures fill their column.** Images and diagrams take the full width of their column, without a max-width.
 - **Case-study shell:** a sticky section band (title, hairline above and below), then a body. Content sits in a two-column split with a hairline between the columns (40/60; 60/40 for the closing section, 54/46 on short laptop screens). The inner padding is `clamp(20px, 4vw, 52px)`. Wide diagrams scroll inside their own frame on phones.
 - **Breakpoints in use:** 640px (phone type steps, the header without a logo), 767/768px (stacking cards lose their sticky stacking), 1100px (the hero and About stack), 1280px (the Work shelf turns on). Height queries at 800 / 760 / 700px tighten the shelf and the card stack.
-- **Spacing scale:** 4, 8, 12, 16, 22, 30, 36, 64, 96, 120px (`--space-1` … `--space-10`).
 
 **The Full-Bleed Rule.** Pages run edge to edge, with the fluid gutter as the only margin. A section never centres itself in a narrower box.
 
@@ -399,6 +383,14 @@ Every icon on the site is a Pixelarticon (the free set, npm `pixelarticons`, MIT
 
 ### Navigation
 Muted 15px links in pill hit-areas. On hover the link turns to the text colour on a `--border` tint. The theme toggle is a 38px circular icon button. On phones the header drops the logo.
+
+**Header behaviour: three on purpose.** The bar is the same everywhere (logo, nav, theme switch, 68px), but each kind of page moves it differently:
+- **Landing page:** fixed. It fades in when the loader finishes, and past the hero it slides away so the section label bar takes the top edge.
+- **Case studies:** sits at the top with its hairline showing and scrolls away with the page, so the sticky section bands take the top edge (`case-study.css`).
+- **Work page:** fixed, with the hairline appearing once the page scrolls.
+
+### Footer
+One line on the landing page and the work page: the credit in the reference style, and on the landing page a "Back to top" text link. Shared rules in `styles.css`; `.footer--ruled` adds the hairline above it on the landing page. Case studies end on their closing section and next/previous project links, with no footer.
 
 ## Do's and Don'ts
 

@@ -153,7 +153,7 @@
     /* ═══════════════════════════════════════════════════════════════
        ARCHIVE — ruled index rows
        ═══════════════════════════════════════════════════════════════ */
-    .archive { position: relative; background: var(--bg); padding-bottom: var(--space-9); }
+    .archive { position: relative; background: var(--bg); padding-bottom: 96px; }
     .archive::before {
       content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background-image: var(--stud-pattern); background-size: var(--stud-size) var(--stud-size);
@@ -218,20 +218,7 @@
       .archive-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; align-items: start; }
     }
 
-    /* ═══════════════════════════════════════════════════════════════
-       FOOTER
-       ═══════════════════════════════════════════════════════════════ */
-    .footer { background: var(--bg); padding: 32px 0; transition: background 0.45s ease; }
-    .footer-inner {
-      max-width: var(--page-max); margin: 0 auto;
-      padding: 0 var(--page-gutter);
-      display: flex; align-items: center; justify-content: flex-start;
-    }
-    .footer-copy {
-      font: var(--weight-regular) var(--cs-ref) var(--font-sans);   /* a sentence: a caption, not a label */
-      color: var(--text-muted);
-      text-align: left;
-    }
+    /* Footer: shared, in styles.css */
   </style>
 </head>
 <body>

@@ -37,16 +37,29 @@
   });
 })();
 
-/* Floating section nav: a page opts in with <nav id="prFnav" data-fnav>.
+/* Floating section nav, on every case study: <nav id="prFnav" data-fnav>.
    It shows from the first listed section until the next-project link
    comes into view; the button opens the list, the section under the
-   middle of the screen is marked current. (Older pages run their own
-   copy of this and don't carry data-fnav.) */
+   middle of the screen is marked current. A page either writes its
+   links or leaves the list empty, and the list is then built from each
+   section's band title, so a new section shows up on its own. */
 (() => {
   const fnav = document.querySelector('#prFnav[data-fnav]');
   if (!fnav) return;
   const btn   = fnav.querySelector('.pr-fnav-btn');
   const list  = fnav.querySelector('.pr-fnav-list');
+  if (!list.querySelector('a')) {
+    document.querySelectorAll('.pr-sec[id]').forEach((sec) => {
+      const title = sec.querySelector('.pr-band-title');
+      if (!title) return;
+      const li = document.createElement('li');
+      const a  = document.createElement('a');
+      a.href = '#' + sec.id;
+      a.textContent = title.textContent.trim();
+      li.append(a);
+      list.append(li);
+    });
+  }
   const links = Array.from(list.querySelectorAll('a'));
   const first = links.length ? document.querySelector(links[0].getAttribute('href')) : null;
   const next  = document.querySelector('.pr-next');
@@ -148,6 +161,56 @@
     pick();
     window.addEventListener('resize', () => { watch(); pick(); });
   });
+})();
+
+/* Lightbox: any .pr-zoom figure (role="button", tabindex="0") opens a
+   full-screen view of its image, or of its data-zoom-label while the
+   image hasn't loaded. Click anywhere or press Escape to close. The
+   overlay is built here, only on pages that have a zoomable figure;
+   its styles are .pr-lightbox in case-study.css. */
+(() => {
+  const boxes = document.querySelectorAll('.pr-zoom');
+  if (!boxes.length) return;
+  const lightbox = document.createElement('div');
+  lightbox.className = 'pr-lightbox';
+  lightbox.id = 'prLightbox';
+  lightbox.hidden = true;
+  lightbox.innerHTML =
+    '<button class="pr-lightbox-close" type="button" aria-label="Close"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z"/></svg></button>' +
+    '<div class="pr-lightbox-body" id="prLightboxBody"></div>';
+  document.body.append(lightbox);
+  const body = lightbox.querySelector('.pr-lightbox-body');
+
+  const open = (box) => {
+    const img = box.querySelector('img');
+    if (img && box.classList.contains('is-loaded')) {
+      const big = document.createElement('img');
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      body.replaceChildren(big);
+    } else {
+      const note = document.createElement('div');
+      note.className = 'pr-lightbox-note';
+      note.textContent = box.dataset.zoomLabel || '';
+      body.replaceChildren(note);
+    }
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  };
+  const close = () => {
+    lightbox.hidden = true;
+    body.replaceChildren();
+    document.body.style.overflow = '';
+  };
+
+  boxes.forEach((box) => {
+    box.addEventListener('click', () => open(box));
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(box); }
+    });
+  });
+  lightbox.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbox.hidden) close(); });
 })();
 
 /* Photo rows: turn each "Nfr" in --cols into minmax(0, Nfr), so a

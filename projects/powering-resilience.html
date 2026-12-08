@@ -286,64 +286,12 @@
     .pr-ref { margin-top: 10px; }
 
     /* ── 03 Process ────────────────────────────────── */
-    .pr-proc-intro { margin-bottom: 26px; }
 
     .pr-proc-note {
       font-size: var(--cs-body-s);
       line-height: var(--cs-leading-body-s);
       color: var(--pr-dim);
     }
-
-    /* every step keeps the same side padding so the columns (and their
-       thumbnails) come out identical; the outer padding is pulled back
-       into the gutter instead of trimmed off the first and last step */
-    .pr-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-inline: -16px;
-    }
-
-    .pr-step {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 18px 16px;
-      border-right: 1px solid var(--pr-line);
-    }
-
-    .pr-step:last-child { border-right: 0; }
-
-    /* timeline look: a dot, the number, then a rule running to the next step */
-    .pr-steps .pr-step { border: 0; padding-block: 14px 26px; }
-
-
-    .pr-steps .pr-step-num::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .pr-steps .pr-step-num::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      margin-left: 4px;
-      background: var(--pr-line);
-    }
-
-
-    .pr-step-t {
-      font-family: var(--font-h);
-      font-size: var(--cs-card-title);
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--pr-head);
-    }
-
-    /* extra room under the thumbnail */
-    .pr-step .pr-ph + .pr-step-c { margin-top: 10px; }
 
     .pr-step-ref {
       display: block;
@@ -354,31 +302,6 @@
 
     .pr-step-ref a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .pr-step-ref a:hover { color: var(--accent-text); }
-
-    .pr-step-c b { font-weight: 600; color: var(--pr-head); }
-
-    .pr-step-c {
-      font-size: var(--cs-body);
-      line-height: var(--cs-leading-body);
-      color: var(--pr-dim);
-    }
-
-    /* wider than any thumbnail, so each one is fitted to the same height */
-    .pr-step .pr-ph {
-      aspect-ratio: 16 / 9;
-      padding: 6px;
-    }
-
-    .pr-step .pr-ph-label { font-size: var(--cs-label); letter-spacing: 0.1em; }
-
-    /* thumbnails show the whole artefact on a white card, never cropped */
-    .pr-step .pr-ph.is-loaded { background: #fff; }
-    .pr-step .pr-ph > img {
-      inset: 8px;
-      width: calc(100% - 16px);
-      height: calc(100% - 16px);
-      object-fit: contain;
-    }
 
     /* two photos side by side, each with its source underneath */
     .pr-batt-pair {
@@ -402,7 +325,6 @@
 
     .pr-cats--3 .pr-cat:first-child { padding-left: 0; border-left: 0; }
     .pr-cats--3 .pr-cat:last-child  { padding-right: 0; }
-
 
     /* ── 05 How it works ───────────────────────────── */
     /* two mechanisms side by side; in each, the explanation comes first and
@@ -459,7 +381,7 @@
     .pr-c-mark  { stroke: var(--pr-head); stroke-width: 1.5; }
     .pr-c-dash  { stroke: color-mix(in srgb, var(--pr-head) 50%, transparent); stroke-width: 1.2; stroke-dasharray: 5 5; }
     .pr-c-pink  { fill: var(--accent); }
-    .pr-c-green { fill: var(--data-6); }
+    .pr-c-green { fill: var(--data-5); }
 
     .pr-c-text {
       fill: var(--pr-head);
@@ -1846,7 +1768,6 @@
     .pr-impact-fig { display: flex; flex-direction: column; }
     .pr-impact-frame { min-height: 0; height: 100%; flex: 1; }
 
-
     .pr-impact-i {
       opacity: 0;
       transform: translateY(12px);
@@ -1856,44 +1777,7 @@
 
     .pr-impact.is-in .pr-impact-i { opacity: 1; transform: none; }
 
-
     .pr-impact-ams { margin-top: auto; padding-top: 14px; }
-
-    /* ── Floating section nav ──────────────────────── */
-    .pr-fnav {
-      position: fixed;
-      right: clamp(16px, 3vw, 32px);
-      bottom: clamp(16px, 3vw, 32px);
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.45s var(--ease-scene);
-    }
-
-    .pr-fnav.is-on { opacity: 1; transform: none; pointer-events: auto; }
-
-
-    .pr-fnav-btn:focus-visible,
-    .pr-fnav-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    /* the menu itself (.pr-fnav-list) is shared, in case-study.css */
-
-    .pr-fnav-list a {
-      display: block;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: var(--cs-body-s);
-      color: var(--pr-dim);
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .pr-fnav-list a:hover { color: var(--pr-head); background: color-mix(in srgb, var(--pr-head) 7%, transparent); }
-    .pr-fnav-list a[aria-current="true"] { color: var(--accent-text); font-weight: 600; }
 
     /* ── Scroll reveal ─────────────────────────────── */
     .pr-reveal {
@@ -1933,23 +1817,8 @@
         border-top: 1px solid var(--pr-line);
       }
 
-
       .pr-ctx-fig { position: static; width: 100%; }
       .pr-fig--pin { position: static; }
-
-      .pr-steps { grid-template-columns: 1fr 1fr; margin-inline: 0; }
-
-      .pr-step {
-        padding: 18px 16px 18px 0;
-        border-right: 1px solid var(--pr-line);
-        border-bottom: 1px solid var(--pr-line);
-      }
-
-      .pr-step:nth-child(2n) {
-        padding-right: 0;
-        padding-left: 16px;
-        border-right: 0;
-      }
 
       .pr-how,
       .pr-lives { grid-template-columns: 1fr; }
@@ -1973,7 +1842,6 @@
         overflow-x: auto;
         padding-bottom: 8px;
       }
-
 
       /* the plan turns vertical: node on the left, text beside it */
       .pr-plan { grid-template-columns: var(--node) minmax(0, 1fr); grid-template-rows: none; column-gap: 18px; row-gap: 26px; }
@@ -2012,16 +1880,6 @@
         border-left: 0;
       }
 
-      .pr-steps { grid-template-columns: 1fr; }
-
-      .pr-step,
-      .pr-step:nth-child(2n) {
-        padding: 18px 0;
-        border-right: 0;
-        border-bottom: 1px solid var(--pr-line);
-      }
-
-      .pr-steps .pr-step:last-child { border-bottom: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2045,7 +1903,6 @@
       .pr-units .bx-dims   { opacity: 1; transition: none; }
       .pr-c-late { opacity: 1; transition: none; }
 
-
       .pr-plan-line::after,
       .pr-plan-node,
       .pr-plan-batt-fill,
@@ -2054,7 +1911,6 @@
       .pr-impact-i { opacity: 1; transform: none; transition: none; }
       .pr-impact-frame > img { transform: none; }
       .pr-mode-ring { display: none; }
-      .pr-fnav, .pr-fnav-list { transition: none; animation: none; }
     }
 
   </style>
@@ -2067,7 +1923,6 @@
        ══════════════════════════════════════════════════════════ -->
   <header class="header" id="header" role="banner">
     <div class="header-inner">
-
 
       <!-- Same header as the landing page: logo, navigation, theme switch -->
       <a href="../index.html" class="logo" aria-label="Ayan — home">A<em>.</em></a>
@@ -2128,7 +1983,6 @@
     </div>
   </section>
 
-
   <!-- ══════════════════════════════════════════════════════════
        CONTEXT
        ══════════════════════════════════════════════════════════ -->
@@ -2166,7 +2020,6 @@
      </div>
     </div>
   </section>
-
 
   <!-- ══════════════════════════════════════════════════════════
        OUR PROCESS
@@ -2269,7 +2122,6 @@
       </div>
     </div>
   </section>
-
 
   <!-- ══════════════════════════════════════════════════════════
        02 · THE 72 HOURS
@@ -2379,7 +2231,6 @@
     </div>
   </section>
 
-
   <!-- ══════════════════════════════════════════════════════════
        04 · THE BATTERY
        ══════════════════════════════════════════════════════════ -->
@@ -2448,7 +2299,6 @@
           </div>
         </div>
       </div>
-
 
   <!-- ══════════════════════════════════════════════════════════
        05 · HOW A COMMUNITY BATTERY WORKS
@@ -2546,7 +2396,6 @@
       </div>
   </div>
 
-
   <!-- ══════════════════════════════════════════════════════════
        WHY NOT HOME BATTERIES
        ══════════════════════════════════════════════════════════ -->
@@ -2594,7 +2443,6 @@
     </div>
   </div>
   </section>
-
 
   <!-- ══════════════════════════════════════════════════════════
        06 · TWO CONTEXTS
@@ -2679,7 +2527,6 @@
         </div>
       </div>
     </div>
-
 
   <!-- ══════════════════════════════════════════════════════════
        07 · ONE BATTERY, TWO LIVES
@@ -2869,7 +2716,6 @@
   </div>
   </section>
 
-
   <!-- ══════════════════════════════════════════════════════════
        08 · GROUNDED IN REALITY
        ══════════════════════════════════════════════════════════ -->
@@ -3053,9 +2899,7 @@
         </figure>
       </div>
 
-
   </section>
-
 
   <!-- ══════════════════════════════════════════════════════════
        STAKEHOLDER DYNAMICS
@@ -3390,10 +3234,8 @@
     </div>
   </section>
 
-
-  <!-- Zoom overlay for diagrams / screenshots -->
   <!-- floating section nav: shows from Context until the next-project link -->
-  <nav class="pr-fnav" id="prFnav" aria-label="Jump to section">
+  <nav class="pr-fnav" id="prFnav" data-fnav aria-label="Jump to section">
     <ul class="pr-fnav-list" id="prFnavList" hidden>
       <li><a href="#pr-context">Context</a></li>
       <li><a href="#pr-03">Our Process</a></li>
@@ -3410,12 +3252,6 @@
       <span>Sections</span>
     </button>
   </nav>
-
-  <div class="pr-lightbox" id="prLightbox" hidden>
-    <button class="pr-lightbox-close" type="button" aria-label="Close"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z"/></svg></button>
-    <div class="pr-lightbox-body" id="prLightboxBody"></div>
-  </div>
-
 
   <script>
     'use strict';
@@ -3437,9 +3273,6 @@
         sessionStorage.setItem('skipLoader', 'true');
       });
     });
-
-    /* ── Elements ── */
-    const headerEl = document.getElementById('header');
 
     /* ═══════════════════════════════════════════════════════════
        IMAGE PLACEHOLDERS
@@ -3659,7 +3492,6 @@
         svg.appendChild(arc);
       };
 
-
       draw();
       if (window.ResizeObserver) new ResizeObserver(draw).observe(map);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
@@ -3827,123 +3659,6 @@
       document.querySelectorAll('.pr-reveal').forEach(el => io.observe(el));
     } else {
       document.querySelectorAll('.pr-reveal').forEach(el => el.classList.add('is-in'));
-    }
-
-    /* ═══════════════════════════════════════════════════════════
-       CLICK TO ZOOM
-       ═══════════════════════════════════════════════════════════ */
-    const lightbox     = document.getElementById('prLightbox');
-    const lightboxBody = document.getElementById('prLightboxBody');
-
-    function openZoom(box) {
-      if (!lightbox || !lightboxBody) return;
-
-      const img = box.querySelector('img');
-      if (img && box.classList.contains('is-loaded')) {
-        const big = document.createElement('img');
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        lightboxBody.replaceChildren(big);
-      } else {
-        const note = document.createElement('div');
-        note.className = 'pr-lightbox-note';
-        note.textContent = box.dataset.zoomLabel || '';
-        lightboxBody.replaceChildren(note);
-      }
-
-      lightbox.hidden = false;
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeZoom() {
-      if (!lightbox) return;
-      lightbox.hidden = true;
-      lightboxBody.replaceChildren();
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('.pr-zoom').forEach(box => {
-      box.addEventListener('click', () => openZoom(box));
-      box.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openZoom(box);
-        }
-      });
-    });
-
-    if (lightbox) lightbox.addEventListener('click', closeZoom);
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeZoom();
-    });
-
-    /* ═══════════════════════════════════════════════════════════
-       SINGLE SCROLL HANDLER
-       ═══════════════════════════════════════════════════════════ */
-    let ticking = false;
-
-    function onScroll() {
-      const scrollY = window.scrollY;
-
-      /* 1. Header border once the page has moved */
-      if (headerEl) headerEl.classList.toggle('scrolled', scrollY > 8);
-    }
-
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        onScroll();
-        ticking = false;
-      });
-    }, { passive: true });
-
-    window.addEventListener('resize', onScroll);
-    onScroll(); /* initialise on load */
-
-
-    /* ═══════════════════════════════════════════════════════════
-       FLOATING SECTION NAV
-       Visible from Context until the next-project link comes into view;
-       the button opens a list of every section.
-       ═══════════════════════════════════════════════════════════ */
-    const fnav = document.getElementById('prFnav');
-
-    if (fnav) {
-      const btn   = fnav.querySelector('.pr-fnav-btn');
-      const list  = document.getElementById('prFnavList');
-      const links = Array.from(list.querySelectorAll('a'));
-      const first = document.getElementById('pr-context');
-      const next  = document.querySelector('.pr-next');
-
-      const setOpen = open => {
-        list.hidden = !open;
-        btn.setAttribute('aria-expanded', String(open));
-      };
-
-      btn.addEventListener('click', () => setOpen(list.hidden));
-      links.forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('click', e => { if (!fnav.contains(e.target)) setOpen(false); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); } });
-
-      const update = () => {
-        const vh = window.innerHeight;
-        const on = first.getBoundingClientRect().top < vh * 0.5 && (!next || next.getBoundingClientRect().top > vh - 24);
-        fnav.classList.toggle('is-on', on);
-        if (!on) setOpen(false);
-        // mark the section currently under the middle of the screen
-        let cur = null;
-        links.forEach(a => {
-          const t = document.querySelector(a.getAttribute('href'));
-          if (t && t.getBoundingClientRect().top < vh * 0.5) cur = a;
-        });
-        links.forEach(a => a.toggleAttribute('aria-current', a === cur));
-        if (cur) cur.setAttribute('aria-current', 'true');
-      };
-
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
     }
 
     /* ═══════════════════════════════════════════════════════════

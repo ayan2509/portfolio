@@ -2930,45 +2930,6 @@
       .flf-step.is-on .flf-body { transition: none; }
     }
 
-    /* ── Floating section nav (as on Powering Resilience) ── */
-    .pr-fnav {
-      position: fixed;
-      right: clamp(16px, 3vw, 32px);
-      bottom: clamp(16px, 3vw, 32px);
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.45s var(--ease-scene);
-    }
-
-    .pr-fnav.is-on { opacity: 1; transform: none; pointer-events: auto; }
-
-
-    .pr-fnav-btn:focus-visible,
-    .pr-fnav-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    /* the menu itself (.pr-fnav-list) is shared, in case-study.css */
-
-    .pr-fnav-list a {
-      display: block;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: var(--cs-body-s);
-      color: var(--pr-dim);
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .pr-fnav-list a:hover { color: var(--pr-head); background: color-mix(in srgb, var(--pr-head) 7%, transparent); }
-    .pr-fnav-list a[aria-current="true"] { color: var(--accent-text); font-weight: 600; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pr-fnav, .pr-fnav-list { transition: none; animation: none; }
-    }
 
 
     /* ── Impact & Outcomes ─────────────────────────── */
@@ -4711,7 +4672,7 @@
        ══════════════════════════════════════════════════════════ -->
   <!-- floating section nav: shows from Context until the next-project link.
        The list fills itself from each section's band title. -->
-  <nav class="pr-fnav" id="prFnav" aria-label="Jump to section">
+  <nav class="pr-fnav" id="prFnav" data-fnav aria-label="Jump to section">
     <ul class="pr-fnav-list" id="prFnavList" hidden></ul>
     <button class="pr-fnav-btn" type="button" aria-expanded="false" aria-controls="prFnavList">
       <svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 5h12v2H10zm0 4h8v2h-8zm0 4h12v2H10zm0 4h8v2h-8zm-4-6H4V9h2v2ZM4 9H2V7h2v2Zm4 0H6V7h2v2ZM6 7H4V5h2v2Zm-2 6h2v2H4zm0 4h2v2H4zm-2 0v-2h2v2zm4 0v-2h2v2z"/></svg>
@@ -4719,10 +4680,6 @@
     </button>
   </nav>
 
-  <div class="pr-lightbox" id="prLightbox" hidden>
-    <button class="pr-lightbox-close" type="button" aria-label="Close"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z"/></svg></button>
-    <div class="pr-lightbox-body" id="prLightboxBody"></div>
-  </div>
 
 
 
@@ -4789,54 +4746,6 @@
       new ResizeObserver(even).observe(stages);
       wide.addEventListener('change', even);
     })();
-
-    /* ═══════════════════════════════════════════════════════════
-       CLICK TO ZOOM, as on Powering Resilience
-       ═══════════════════════════════════════════════════════════ */
-    const lightbox     = document.getElementById('prLightbox');
-    const lightboxBody = document.getElementById('prLightboxBody');
-
-    function openZoom(box) {
-      if (!lightbox || !lightboxBody) return;
-
-      const img = box.querySelector('img');
-      if (img && box.classList.contains('is-loaded')) {
-        const big = document.createElement('img');
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        lightboxBody.replaceChildren(big);
-      } else {
-        const note = document.createElement('div');
-        note.className = 'pr-lightbox-note';
-        note.textContent = box.dataset.zoomLabel || '';
-        lightboxBody.replaceChildren(note);
-      }
-
-      lightbox.hidden = false;
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeZoom() {
-      if (!lightbox) return;
-      lightbox.hidden = true;
-      lightboxBody.replaceChildren();
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('.pr-zoom').forEach(box => {
-      box.addEventListener('click', () => openZoom(box));
-      box.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openZoom(box);
-        }
-      });
-    });
-
-    if (lightbox) lightbox.addEventListener('click', closeZoom);
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeZoom();
-    });
 
     /* ═══════════════════════════════════════════════════════════
        THE LOOP · STAGE HEIGHT
@@ -4925,63 +4834,6 @@
     })();
 
     /* REVEALS · each .fv-anim figure plays once in view: shared, in case-study.js */
-
-    /* ═══════════════════════════════════════════════════════════
-       FLOATING SECTION NAV
-       Visible from the first section until the next-project link
-       comes into view; the button opens a list of every section.
-       The list is built from each section's band title, so a new
-       section shows up here on its own.
-       ═══════════════════════════════════════════════════════════ */
-    const fnav = document.getElementById('prFnav');
-
-    if (fnav) {
-      const btn  = fnav.querySelector('.pr-fnav-btn');
-      const list = document.getElementById('prFnavList');
-      const secs = Array.from(document.querySelectorAll('.pr-sec[id]'))
-        .filter(sec => sec.querySelector('.pr-band-title'));
-
-      secs.forEach(sec => {
-        const li = document.createElement('li');
-        const a  = document.createElement('a');
-        a.href = '#' + sec.id;
-        a.textContent = sec.querySelector('.pr-band-title').textContent.trim();
-        li.appendChild(a);
-        list.appendChild(li);
-      });
-
-      const links = Array.from(list.querySelectorAll('a'));
-      const first = secs[0];
-      const next  = document.querySelector('.pr-next');
-
-      const setOpen = open => {
-        list.hidden = !open;
-        btn.setAttribute('aria-expanded', String(open));
-      };
-
-      btn.addEventListener('click', () => setOpen(list.hidden));
-      links.forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('click', e => { if (!fnav.contains(e.target)) setOpen(false); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); } });
-
-      const update = () => {
-        const vh = window.innerHeight;
-        const on = !!first && first.getBoundingClientRect().top < vh * 0.5 && (!next || next.getBoundingClientRect().top > vh - 24);
-        fnav.classList.toggle('is-on', on);
-        if (!on) setOpen(false);
-        // mark the section currently under the middle of the screen
-        let cur = null;
-        secs.forEach((sec, i) => {
-          if (sec.getBoundingClientRect().top < vh * 0.5) cur = links[i];
-        });
-        links.forEach(a => a.removeAttribute('aria-current'));
-        if (cur) cur.setAttribute('aria-current', 'true');
-      };
-
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    }
   </script>
 
   <script src="../case-study.js"></script>

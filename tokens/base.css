@@ -10,6 +10,18 @@ a:hover { color: var(--accent); }
 /* The pink phrase in a lead: one rule on every page (case studies use
    <strong> inside .pr-lead, which takes the same values) */
 .ds-phrase { font-weight: var(--weight-emphasis); color: var(--accent-text); }
+/* Read by screen readers, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 /* Pixel icons: Pixelarticons (free set, MIT), inline with
    fill="currentColor", on their 24-unit grid. 24px on every page;
    .px--12 only for the stakeholder link arrows. Any other size lands
