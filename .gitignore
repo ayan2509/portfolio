@@ -8,7 +8,8 @@ review/
 .agents/
 .claude/
 .codex/
-.impeccable/
+.impeccable/*
+!.impeccable/config.json
 skills-lock.json
 
 # OS junk

@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "projects/indic-keyboard.html"
+        ],
+        "createdAt": "2026-11-16T18:49:57.286Z",
+        "reason": "User confirmed: page uses the shared case-study type roles plus specified 11-12px mono labels"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-08T16:55:17.067Z",
+        "reason": "User confirmed Instrument Sans is intentional: it is the site's sans in DESIGN.md"
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T16:55:17.147Z",
+        "reason": "User confirmed: shelf spine widening (flex-grow) is the specified Work shelf behaviour in DESIGN.md"
+      }
+    ]
+  }
+}
