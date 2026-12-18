@@ -185,7 +185,7 @@ components:
 
 **Creative North Star: "The Flat Brick Mosaic"**
 
-The site is a LEGO mosaic seen from straight above. Studs are drawn as flat outline circles, bricks as coloured strokes, and the hero portrait as a grid of flat tonal tiles. No faces of bricks are shown, and nothing is lit like a toy photograph. The material comes from the warm paper ground, the hairline rules and the square stud grid, never from bevels, gloss or perspective. The playfulness lives in a few places (the loader, the hero mosaic, the brick strokes on the Work shelf). Everything people read is quiet and editorial, so the case studies read as serious work.
+The site is a LEGO mosaic seen from straight above. Studs are drawn as flat outline circles, bricks as coloured strokes, and the hero pictures as round 1×1 plates whose stud rings sit exactly on the background wall's rings. No faces of bricks are shown, and nothing is lit like a toy photograph. The material comes from the warm paper ground, the hairline rules and the square stud grid, never from bevels, gloss or perspective. The playfulness lives in a few places (the loader, the hero mosaic, the brick strokes on the Work shelf). Everything people read is quiet and editorial, so the case studies read as serious work.
 
 The palette is warm paper and ink in light mode, night and bone in dark mode, and one pink accent. Type does the hierarchy. Condensed Instrument Sans carries the headings, regular Instrument Sans with pink 600 phrases carries the leads, Fraunces italic is reserved for other people's voices, and short labels are uppercase Instrument Sans 600.
 
@@ -194,7 +194,7 @@ All values live in `tokens/` (`colors.css`, `typography.css`, `spacing.css`, `mo
 **The code and this file are the source of truth.** The "Ayan Portfolio Type & Colour" design-system artifact in Claude Design is out of date. It still says case-study titles are pink (they are in the text colour) and that captions and labels are mono (there is no mono on the site: captions are Instrument Sans at 13px, dimmed, and labels are uppercase Instrument Sans 600). Where it disagrees with the code or this file, ignore it.
 
 **Key Characteristics:**
-- Flat LEGO: outline studs, brick-coloured strokes, tonal mosaic tiles. No 3D bricks, isometric shading or toy-photo lighting in UI chrome.
+- Flat LEGO: outline studs, brick-coloured strokes, tonal mosaic plates. No 3D bricks, isometric shading or toy-photo lighting in UI chrome.
 - Warm paper ground, hairline borders, tonal surfaces. No decorative shadows.
 - One pink accent, used for the things that are Ayan's voice or can be clicked.
 - Condensed (80%), tightly tracked sans display titles. Regular-weight leads with pink 600 phrases.
@@ -206,8 +206,8 @@ All values live in `tokens/` (`colors.css`, `typography.css`, `spacing.css`, `mo
 Warm, low-chroma neutrals carry almost everything. One saturated pink does the pointing.
 
 ### Primary
-- **Brick Pink, accent** (`pink-500` in light mode, `pink-300` in dark mode): case-study titles at large sizes, the pink offset copy of the hero name, hover on large links (24px+, or 19px+ bold, such as the previous/next project names), focus rings, the loader's progress bar, the underline of text links, the `·` between tags.
-- **Small-text Pink** (`accent-body`, exposed as `--accent-text`): pink text under 24px (or under 19px bold). On paper, `pink-500` is 4.3:1 and this step is 5.0:1. It colours **bold phrases in lead text** (`.pr-lead strong`, weight 600), the highlighted span in the landing hero body and About copy, `cs-index` numbers, and the hover colour of every small link (the default `a:hover`, the logo, text links and caption links).
+- **Brick Pink, accent** (`pink-500` in light mode, `pink-300` in dark mode): case-study titles at large sizes, the pink offset copy of the hero name, hover on large links (24px+, or 19px+ bold, such as the previous/next project names), focus rings, the underline of text links, the `·` between tags.
+- **Small-text Pink** (`accent-body`, exposed as `--accent-text`): pink text under 24px (or under 19px bold). On paper, `pink-500` is 4.3:1 and this step is 5.0:1. It colours **bold phrases in lead text** (`.pr-lead strong`, weight 600), the highlighted span in the About and contact copy (the hero lines have none), `cs-index` numbers, and the hover colour of every small link (the default `a:hover`, the logo, text links and caption links).
 
 ### Neutral
 - **Paper** (`paper-200`, `--bg`): the light page ground. **Paper Light** (`paper-100`, `--surface`) for cards, spines and figure frames. **Paper Deep** (`paper-300`, `--surface-sunken`) for wells and image placeholders.
@@ -310,7 +310,7 @@ Nothing else gets a shadow: not the header, not cards, not thumbnails, not hover
 
 **The Layering-Only Rule.** A shadow has to answer "what is this on top of?" If nothing is underneath, use a hairline or a tonal step instead.
 
-**The Flat Brick Rule.** Bricks and studs are drawn flat: outline circles and tonal squares. The hero name cube is the only 3D transform, and it is a protected exception (see Intentional exceptions). Nothing else gets perspective, bevels or isometric shading.
+**The Flat Brick Rule.** Bricks and studs are drawn flat: outline circles and tonal round plates. The hero name cube is the only 3D transform, and it is a protected exception (see Intentional exceptions). Nothing else gets perspective, bevels or isometric shading.
 
 ## Shapes
 
@@ -332,7 +332,7 @@ The signature component: a row of five book-like **brick spines**, driven by scr
 The same five projects as cards that stick and stack while scrolling. Each card covers the previous one, with a 48px peek on tall screens and none under 800px tall. Each card has a hairline border in its brick colour, a strip with the year, a brick dot and tags, a condensed title, a one-liner, an arrow and a cover image. Below 768px the cards stop sticking and stack as a simple list with 16:10 images. The shelf markup is hidden whenever this layout is active, and the stack is the mobile view of the same content.
 
 ### Loader (landing page)
-The original behaviour, restyled with the current system. A faint flat stud wall fills the background (about 5% opacity) behind a typed "Hello" → "I am" greeting in **Fraunces italic** in the text colour. A 2px **pink** progress bar runs along the bottom. The loader then slides up off the screen (0.7s, `--ease-snap`) and the header fades in. The whole loader takes about 2.5s (a 1.6s bar, a short pause, the slide). Only "Loading" is announced to screen readers, not the typed words. Under reduced motion there is no loader: the page shows at once.
+The original behaviour, restyled with the current system. A faint flat stud wall fills the background (about 5% opacity) behind a typed "Hello" → "I am" greeting in **Fraunces italic** in the text colour. There is no progress bar. The loader then slides up off the screen (0.7s, `--ease-snap`) and the header fades in. The whole loader takes about 2.5s (the 1.6s clock the stud wall builds on, a short pause, the slide). Only "Loading" is announced to screen readers, not the typed words. Under reduced motion there is no loader: the page shows at once.
 
 ### Participant quote (`.pr-quote`, `case-study.css`)
 **One style for every participant quote on every case study.** Only the size changes:
@@ -412,7 +412,7 @@ One line on the landing page and the work page: the credit in the reference styl
 - **Do** set every participant quote with `.pr-quote` (original, then translation), changing only its size with `--feature`.
 - **Do** set subheads with `.pr-subhead` (700, regular width), so they never read as a lead.
 - **Do** set captions, sources, references and links in Instrument Sans at 13px, dimmed. Set short labels in the one label style; never add a second label face or tracking.
-- **Do** keep bricks and studs flat: outline studs, brick strokes, tonal mosaic tiles.
+- **Do** keep bricks and studs flat: outline studs, brick strokes, tonal mosaic plates.
 - **Do** blur every face in case-study photos before they go on the site, including adults and team members.
 
 ### Don't:
@@ -436,6 +436,10 @@ These are deliberate. Slop and pattern checks should not flag them.
 
 - **Numbered project spines (01–05).** The large condensed numbers on the Work shelf spines are the shelf's identity, like the volume numbers on book spines. They are not decorative numbering.
 - **Hero name cube: PROTECTED. DO NOT TOUCH.** The hero name rotates on a 3D cube (Ayan / Designer / Strategist / Innovator; `rotateX`, `preserve-3d` in `index.html`). It is a deliberate exception to "flat, not 3D". No command, audit, polish or redesign may change its markup, CSS, JS, font, size, motion or words unless Ayan explicitly asks for that specific change.
+  - **Motion (as of December 2026):** five states, 0 Ayan → 1 Designer → 2 Strategist → 3 Innovator → 4 Ayan (the back). The hero pins for four 50vh steps, and one wheel gesture, swipe or key press (↓/↑, PageDown/PageUp, Space) moves exactly one state, with the same gesture model as the Work shelf (`createStepGestures` in `index.html`, shared by both), plus a stricter wheel rule for the hero only (`quietGap: 150`). Nothing during the 750ms lock can start a new wheel gesture. After it, a new gesture is a 150ms pause, a direction change, or a swipe rising out of a decayed tail: the tail has fallen to half its peak or less, then two rises in a row reach twice the recent floor and at least 6px above it. A momentum tail only falls and a mouse spin holds steady (whole notches never count as a rise), so one swipe or spin is one state, while a new swipe on top of a long tail still steps or releases, and the hero can't trap the page. The Work shelf uses the same rule with its own shorter lock (350ms). Both attach their gesture listeners only while live: the hero while its track is within 200px of the viewport, the shelf while it is the Work layout. The mosaic redraws only while its canvas is on screen and the tab is visible, and its clock pauses with it. Scroll position is the source of truth: a step jumps the page, and the cube then rolls there on its own clock (700ms, smoothstep); gestures are ignored until it lands. The mosaic changes with it. Down on state 4 and up on state 0 scroll normally, and nav and hash links jump straight past. Under reduced motion the face, line and mosaic swap instantly.
+  - **Word alignment:** every word sits on the bottom of its face (`align-items: flex-end`), and the script nudges each one so its ink baseline plus its pink offset copy ends exactly where AYAN's does. The gap down to the body line is the same on all five states. Each word is also shifted sideways so its ink (not the pink offset) starts on the body line's left edge, allowing for the h1's perspective, which enlarges the face on show by P / (P − tz).
+  - **Hero mosaic** (`components/brand/mosaic.js`): an 80×80 grid of round 1×1 plates (disc 0.49 × pitch, stud ring at the background ring's 0.3 × pitch), the dark-mode patch behind the portrait included. The grid is centred across `.hero-mosaic-area`, and its bottom row sits on the hero's bottom edge, in the stacked layout too. Strategist is a 4×4 patch of 16-stud squares, all at full strength with crisp edges; its squares are ink-700 and paper-300 in light mode, bone and ink-900 in dark mode (`PAL.darkBoard`), inside a one-stud frame (ink-500 in light mode, the darkArt mid tone in dark mode) so the board's edge reads against the background. The knight (0.70× the original, about 13.6 studs tall with its outline) fills most of one square. It is pink inside, and its own outermost ring of studs is ink-900 in light mode and the mid tone (#77726A) in dark mode, so it reads on both the black start square and the bone landing square; the ring is part of the shape, not studs added outside it. It is snapped to a stud sprite once and moved in whole-stud steps, so its studs never change while it moves. It hops an L leaving 2×2 pink dots, one every 4 studs; a one-stud pink ring just outside its landing square marks where it lands. The loader draws its own outline studs and doesn't share this tile.
+  - **Body line:** one line per state, stacked in one grid cell so the box always holds the longest line at the current width and "See my work" never moves. The old line fades out and up (250ms) in the first half of the roll; the new one fades in from 8px below as the face lands. Screen readers get a visually hidden list of all five lines; the animated copy is `aria-hidden`.
 - **Big Shoulders Display** for the hero name only, with its pink offset copy. It is the third font family, used in exactly one place, and it is part of the protected cube.
 - **Embedded product mockups** (the Battery Planner, the chat assistant, the Indic Keyboard screens) keep their product's own type and colour, with an 11px floor. `check-design.js` skips them.
 - **Indic Keyboard type hierarchy:** the detector's `flat-type-hierarchy` rule is ignored for `projects/indic-keyboard.html` (already in `.impeccable/config.json`).

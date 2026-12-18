@@ -1,6 +1,7 @@
 // Lego-mosaic tree that grows from a single seed brick at the base.
-// Same tile language as the hero mosaic (components/brand/mosaic.js): a square
-// brick lit top-left, shadowed bottom-right, with a raised stud on top.
+// Uses the hero mosaic's original square tile language (components/brand/mosaic.js has
+// since moved to round plates): a square brick lit top-left, shadowed bottom-right,
+// with a raised stud on top.
 //
 // The tree is generated once into a cell grid — each cell carries a tone and a
 // birth time — then the frame loop simply reveals cells whose birth time has

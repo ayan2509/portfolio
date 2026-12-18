@@ -118,17 +118,6 @@
     }
     [data-theme="dark"] .loader-bricks { opacity: 0.05; }
 
-    /* Progress bar — orange, fills left to right at screen bottom */
-    .loader-bar {
-      position: absolute; bottom: 0; left: 0;
-      height: 2px;
-      width: 100%;
-      transform: scaleX(0);   /* scaled, not resized: no layout per frame */
-      transform-origin: left center;
-      will-change: transform;
-      background: var(--accent);
-    }
-
     /* Foreground typing text */
     .loader-fg {
       position: relative; z-index: 1;
@@ -207,7 +196,8 @@
     /* ═══════════════════════════════════════════════════════════════
        HERO — scroll-driven name cube + Lego mosaic
        ═══════════════════════════════════════════════════════════════ */
-    .hero-track { position: relative; height: 500vh; }
+    /* the hero pins for four steps of 50vh: five cube states, the last at the end of the range */
+    .hero-track { position: relative; height: calc(max(100vh, 680px) + 200vh); }
     .hero { position: sticky; top: 0; height: 100vh; min-height: 680px; max-width: var(--page-max); margin: 0 auto; overflow: hidden; }
     .hero-mosaic { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
     .hero-mosaic-area { position: absolute; right: var(--page-gutter); top: 100px; bottom: 56px; width: min(760px, max(calc(100% - 672px), 40%)); pointer-events: none; }
@@ -215,14 +205,18 @@
     .hero.in .hero-copy { opacity: 1; transform: none; }
     .hero-name { margin: 0 0 0 -4px; perspective: 1400px; perspective-origin: 50% 50%; font-family: var(--font-name); font-weight: 900; font-size: var(--type-name); line-height: var(--leading-name); }
     .hero-cube { position: relative; width: 440px; height: 184px; transform-style: preserve-3d; will-change: transform; }
-    .hero-face { position: absolute; inset: 0; display: flex; align-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .hero-face { position: absolute; inset: 0; display: flex; align-items: flex-end; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .hero-word { position: relative; display: block; line-height: var(--leading-name); letter-spacing: -0.01em; white-space: nowrap; }
     .hero-name-offset { position: absolute; left: var(--name-offset); top: var(--name-offset); color: var(--accent); }
     .hero-name-ink { position: relative; color: var(--text); }
-    .hero-body { margin: 64px 0 0; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); color: var(--text); max-width: 520px; text-wrap: pretty; }
+    .hero-body { margin: 64px 0 0; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); color: var(--text); max-width: 520px; text-wrap: pretty; display: grid; }
+    .hero-line { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; }
+    .hero-line.is-on { opacity: 1; visibility: visible; }
+    .hero-lines-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
     .hero-cta { margin-top: 36px; align-self: flex-start; font-size: var(--type-button); font-weight: 600; padding-bottom: 4px; border-bottom: var(--border-width) solid var(--accent); }
     .hero-cta:hover { color: var(--accent-text); }
     @media (max-width: 1100px) {
+      .hero-track { height: 300vh; }
       .hero { display: flex; flex-direction: column; min-height: 0; padding-top: 96px; }
       .hero-copy { order: 1; flex: none; position: relative; left: auto; top: auto; bottom: auto; width: auto; max-width: var(--hero-text-width); padding: 0 var(--page-gutter); justify-content: flex-start; }
       .hero-body { margin-top: 28px; font-size: var(--type-lead-s); }
@@ -242,7 +236,6 @@
 
     /* Loader — original behaviour, design-system colours and type */
     .loader { background: var(--bg); }
-    .loader-bar { background: var(--accent); }
     .loader-typed, .loader-cursor { font-family: var(--font-serif); font-style: italic; font-weight: var(--weight-regular); letter-spacing: var(--tracking-display); color: var(--text); }
 
     /* ═══════════════════════════════════════════════════════════════
@@ -563,6 +556,7 @@
     .about-copy--lead { padding: 48px 40px 40px 0; }
     .about-copy--end { padding: 48px 0 40px 40px; justify-content: flex-end; align-items: flex-start; }
     .about-copy p { margin: 0; font-size: var(--type-lead); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); color: var(--text); text-wrap: pretty; }
+    .about-copy .no-break { white-space: nowrap; }   /* keeps "e-commerce" off a line break at the hyphen */
     .about-link { font-size: var(--type-button); font-weight: 600; padding-bottom: 4px; border-bottom: var(--border-width) solid var(--accent); }
     .about-link:hover { color: var(--accent-text); }
 
@@ -685,8 +679,6 @@
     <div class="loader-fg" id="loaderFg" aria-hidden="true">
       <span class="loader-typed" id="loaderTyped"></span><span class="loader-cursor" id="loaderCursor" aria-hidden="true">|</span>
     </div>
-    <!-- Progress bar synced to counter -->
-    <div class="loader-bar" id="loaderBar" aria-hidden="true"></div>
   </div>
 
 
@@ -739,7 +731,23 @@
             <div class="hero-face" data-face="3"><span class="hero-word" data-word><span class="hero-name-offset" data-off>INNOVATOR</span><span class="hero-name-ink">INNOVATOR</span></span></div>
           </div>
         </h1>
-        <p class="hero-body">I enjoy working where <span class="ds-phrase">complex problems meet ambitious ideas</span>, questioning assumptions and connecting the dots.</p>
+        <!-- One line per cube state (0 AYAN … 4 AYAN, back). All five share one grid cell, so the box
+             always holds the longest at the current width and the CTA never moves. Screen readers get
+             the list; the animated copy is hidden from them. -->
+        <ul class="hero-lines-sr">
+          <li>I like understanding how things came to be, questioning the assumptions behind them, and exploring what they could become.</li>
+          <li>My approach is hands-on, and I work best in teams, making things together.</li>
+          <li>I enjoy connecting the dots between what's changing today and the choices that could shape tomorrow.</li>
+          <li>Bold ideas excite me, and so does figuring out how to make them work in the real world.</li>
+          <li>A designer, a strategist, an innovator. Rarely one at a time.</li>
+        </ul>
+        <div class="hero-body" id="heroLines" aria-hidden="true">
+          <p class="hero-line is-on" data-line="0">I like understanding how things came to be, questioning the assumptions behind them, and exploring what they could become.</p>
+          <p class="hero-line" data-line="1">My approach is hands-on, and I work best in teams, making things together.</p>
+          <p class="hero-line" data-line="2">I enjoy connecting the dots between what's changing today and the choices that could shape tomorrow.</p>
+          <p class="hero-line" data-line="3">Bold ideas excite me, and so does figuring out how to make them work in the real world.</p>
+          <p class="hero-line" data-line="4">A designer, a strategist, an innovator. Rarely one at a time.</p>
+        </div>
         <a class="hero-cta" href="#work">See my work</a>
       </div>
     </div>
@@ -788,7 +796,7 @@
       <a class="work-card" href="projects/everyday-allies.html" style="--i: 2; --card-accent: var(--brick-orange)" aria-label="View Everyday Allies case study">
         <div class="work-card-strip"><span>2025</span><ul class="work-card-tags"><li>Strategic Foresight</li><li>Civic Engagement</li><li>Service Ecosystems</li></ul></div>
         <div class="work-card-head">
-          <div><h3 class="work-card-title">Everyday Allies</h3><p class="work-card-line">Building a culture of collective responsibility and mutual support for a more resilient society.</p></div>
+          <div><h3 class="work-card-title">Everyday Allies</h3><p class="work-card-line">Reimagining how citizens contribute to national resilience beyond military training.</p></div>
           <span class="work-card-arrow" aria-hidden="true">→</span>
         </div>
         <div class="work-card-media"><img src="images/projects/everyday-allies/thumbnail.webp" alt="Everyday Allies: the strategic roadmap, three orange ribbons climbing towards 2040 with an illustration of the network on each" draggable="false" width="1728" height="929" loading="lazy" /></div>
@@ -871,7 +879,7 @@
                   </button>
                 </h3>
                 <div class="shelf-body" id="shelfBody3">
-                  <p class="shelf-line">Building a culture of collective responsibility and mutual support for a more resilient society.</p>
+                  <p class="shelf-line">Reimagining how citizens contribute to national resilience beyond military training.</p>
                   <p class="shelf-themes-label">Project themes</p>
                   <ul class="shelf-chips"><li>Strategic Foresight</li><li>Civic Engagement</li><li>Service Ecosystems</li></ul>
                   <a class="work-all shelf-link" href="projects/everyday-allies.html">View project</a>
@@ -950,7 +958,7 @@
 
       <!-- Left: lead copy -->
       <div class="about-copy about-copy--lead">
-        <p>Based in Rotterdam/NL. 5 years of experience across UX Design and Research, Project Management, and Systems Thinking – I move between <span class="ds-phrase">the finer details and the bigger picture.</span></p>
+        <p>I'm based in Rotterdam, with nearly five years of experience designing digital products for enterprises across <span class="no-break">e-commerce</span>, insurance and real estate.</p>
       </div>
 
       <!-- Centre: portrait over the stud field -->
@@ -960,9 +968,9 @@
 
       <!-- Right: closing copy + link -->
       <div class="about-copy about-copy--end">
-        <p>I bring a hands-on approach to my projects, working directly with people to shape ideas into tangible outcomes.</p>
-        <!-- Hidden until experience.html exists; restore this link when the CV page is built (see PRODUCT.md)
-        <a class="about-link" href="experience.html">CV and Work Experience</a>
+        <p>Working closely with clients sparked my interest in <span class="ds-phrase">how organisations make decisions and shape their future</span>. This led me to TU Delft, where I'm now pursuing an MSc in Strategic Product Design.</p>
+        <!-- Hidden until about.html exists; restore this link when the About page is built (see PRODUCT.md)
+        <a class="about-link" href="about.html">More about me</a>
         -->
       </div>
 
@@ -1041,6 +1049,162 @@
        ══════════════════════════════════════════════════════════ -->
   <script>
     'use strict';
+
+    /* ─────────────────────────────────────────────────────────
+       STEP GESTURES — one gesture = one step. Shared by the hero
+       cube and the Work shelf. While a section is pinned, one wheel
+       gesture, swipe or key press moves exactly one step, by jumping
+       the page to it, so scroll position stays the source of truth.
+       Down on the last step and up on the first are never held back,
+       and nothing outside the pinned range is ever prevented.
+       After a step, a minimum lock (minLock). After that, only a NEW
+       gesture can step. With quietGap (the hero and the shelf both
+       pass it): a pause of quietGap ms, a direction change, or a swipe
+       rising out of a decayed momentum tail (see isNewGesture). Without
+       it, the older rule: a gap of NEW_GAP ms, or a NEW_RISE× rise after
+       three decaying events. The rest of a gesture that has already
+       stepped, including momentum, is swallowed while pinned.
+       progress(): px travelled into the pinned range (negative before
+       it); stepAt(p), isPinned(p), last, goTo(n) jump the page to step
+       n; lockKeys: key presses during the lock are swallowed too.
+       Returns [type, handler, options] listeners for window, plus reset().
+       ───────────────────────────────────────────────────────── */
+    function createStepGestures({ progress, stepAt, isPinned, last, goTo, minLock, lockKeys = false, quietGap = 0 }) {
+      const WHEEL_STEP = 30;      // px of wheel travel within a gesture that takes a step
+      const SWIPE_STEP = 40;      // px of finger travel that takes a step
+      const NEW_GAP    = 80;      // ms between wheel events that starts a new gesture
+      const NEW_RISE   = 1.3;     // a delta this much bigger than the last, after decay, is a fresh flick
+      const releases = (p, dir) => (dir > 0 && stepAt(p) === last) || (dir < 0 && stepAt(p) === 0);
+      // quietGap (ms) turns on the new-gesture rule (hero and shelf). Nothing during the lock can start a new gesture.
+      // After it, a new gesture is any of: a pause of quietGap with no wheel events; a direction change
+      // (momentum never reverses); or a swipe rising out of a decayed tail, read from the deltas: the
+      // tail has fallen to half its peak or less, then two rises in a row reach twice the recent floor
+      // and at least RISE_MIN px above it. A tail only falls (with small wobbles), and a mouse spin
+      // holds steady, so neither passes; the NEW_RISE rule is off
+      const RISE_MIN = 6, FLOOR_N = 6;
+      let lockEnd = 0, spent = false, acc = 0, lastWheel = -Infinity, lastPinned = false;
+      let peak = 0, rises = 0, prevMag = 0, tailDir = 0;
+      let dirOf = 0;
+      const floorHist = [];   // |deltaY| of the last FLOOR_N wheel events (quietGap rule)
+      const recent = [];   // |deltaY| of the last three wheel events, oldest first
+
+      // Input is timed by the event's own timestamp (when the input happened),
+      // so a busy main thread can't stretch gaps into false new gestures
+      const timeOf = e => e.timeStamp || performance.now();
+
+      function take(dir, now) {
+        goTo(stepAt(progress()) + dir);
+        lockEnd = now + minLock();
+        spent = true; acc = 0; peak = 0; tailDir = dir;
+      }
+
+      function isNewGesture(now, mag) {
+        if (quietGap) {
+          if (now < lockEnd) return false;
+          if (now - lastWheel >= quietGap) return true;
+          if (!spent) return false;
+          if (tailDir && dirOf && dirOf !== tailDir) return true;
+          // mouse-wheel notches (multiples of 100, 120 or 16 px) never count as a rise: a fast spin
+          // can coalesce into 100, 200, 300
+          const notch = v => v >= 16 && (v % 100 === 0 || v % 120 === 0 || v % 16 === 0);
+          if (notch(mag) && floorHist.every(notch)) return false;
+          const floor = Math.min(...floorHist);
+          if (peak > 0 && floor <= peak / 2 && rises >= 2 && mag >= Math.max(2 * floor, floor + RISE_MIN)) return true;
+          return false;
+        }
+        if (now - lastWheel >= NEW_GAP) return true;
+        if (recent.length < 3 || mag < 4) return false;
+        // three decaying events, then a rise of NEW_RISE× that also clears the
+        // start of the decay: a fresh flick, not the noise of a slow drag
+        const [a, b, c] = recent;
+        return a > b && b > c && mag >= NEW_RISE * c && mag > a;
+      }
+
+      function onWheel(e) {
+        if (e.ctrlKey) return;   // pinch zoom
+        const now = timeOf(e);
+        const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+        const mag = Math.abs(dy);
+        dirOf = Math.sign(dy);
+        rises = mag > prevMag ? rises + 1 : 0; prevMag = mag;
+        const fresh = isNewGesture(now, mag);
+        lastWheel = now;
+        floorHist.push(mag); if (floorHist.length > FLOOR_N) floorHist.shift();
+        if (spent) peak = Math.max(peak, mag);
+        recent.push(mag); if (recent.length > 3) recent.shift();
+
+        const p = progress(), pinned = isPinned(p);
+        const entered = pinned && !lastPinned;
+        lastPinned = pinned;
+        if (!pinned) { spent = false; acc = 0; return; }
+        if (!dy) return;
+        if (fresh) { spent = false; acc = 0; }
+        else if (entered) { spent = true; peak = 0; tailDir = Math.sign(dy); }   // momentum that carried the page in
+
+        if (spent || now < lockEnd) { e.preventDefault(); return; }
+        const dir = Math.sign(dy);
+        if (releases(p, dir)) { acc = 0; return; }
+        e.preventDefault();
+        if (Math.sign(acc) !== dir) acc = 0;     // direction change starts over
+        acc += dy;
+        if (Math.abs(acc) >= WHEEL_STEP) take(dir, now);
+      }
+
+      function onKey(e) {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        const t = e.target instanceof Element ? e.target : null;
+        if (t && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+        let dir = 0;
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') dir = 1;
+        else if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
+        else if (e.key === ' ') {
+          if (t && t.closest('button, a')) return;   // Space still activates a focused button or link
+          dir = e.shiftKey ? -1 : 1;
+        } else return;
+        const p = progress();
+        if (!isPinned(p)) return;
+        // one step per press; a held key's repeats (with lockKeys, every press) wait for the lock
+        if ((e.repeat || lockKeys) && timeOf(e) < lockEnd) { e.preventDefault(); return; }
+        if (releases(p, dir)) return;
+        e.preventDefault();
+        take(dir, timeOf(e));
+      }
+
+      // Touch: the first move decides. Inside the pinned range (and not a
+      // release at an end) the whole swipe is held and steps once at 40px
+      let touchY = null, touchMode = null, touchDone = false;
+      function onTouchStart(e) {
+        touchY = e.touches.length === 1 ? e.touches[0].clientY : null;
+        touchMode = null; touchDone = false;
+      }
+      function onTouchMove(e) {
+        if (touchY === null) return;
+        const dy = touchY - e.touches[0].clientY;   // finger up = scroll down
+        if (touchMode === null) {
+          if (!dy) return;
+          const p = progress();
+          touchMode = isPinned(p) && !releases(p, Math.sign(dy)) ? 'step' : 'pass';
+        }
+        if (touchMode === 'pass') return;
+        e.preventDefault();
+        if (touchDone || Math.abs(dy) < SWIPE_STEP) return;
+        touchDone = true;
+        if (timeOf(e) < lockEnd) return;
+        take(Math.sign(dy), timeOf(e));
+      }
+      function onTouchEnd() { touchY = null; }
+
+
+      // reset(): forget the last gesture, for when the listeners are attached again
+      return Object.assign([
+        ['wheel', onWheel, { passive: false }],
+        ['keydown', onKey, undefined],
+        ['touchstart', onTouchStart, { passive: true }],
+        ['touchmove', onTouchMove, { passive: false }],
+        ['touchend', onTouchEnd, { passive: true }],
+        ['touchcancel', onTouchEnd, { passive: true }],
+      ], { reset() { lastPinned = false; spent = false; acc = 0; touchY = null; } });
+    }
 
     /* ─────────────────────────────────────────────────────────
        0. SKIP LOADER — arriving from a project page
@@ -1159,16 +1323,15 @@
       });
     };
 
+    // The sections inside the detection band. The last of them in page order is the active one.
+    // With none in the band, the highlight clears if the page is above Work (back in the hero, also
+    // after a jump straight from About or Contact to the top) and otherwise stays as it was
+    const inBand = new Set();
     const navIO = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveNav(entry.target.id);
-        } else if (entry.target.id === 'work' &&
-                   entry.boundingClientRect.top > entry.rootBounds.top) {
-          // Work has dropped below the detection band — we're back in the hero
-          setActiveNav(null);
-        }
-      });
+      entries.forEach(entry => entry.isIntersecting ? inBand.add(entry.target.id) : inBand.delete(entry.target.id));
+      const ids = Array.from(sections, s => s.id).filter(id => inBand.has(id));
+      if (ids.length) setActiveNav(ids[ids.length - 1]);
+      else if (sections[0].getBoundingClientRect().top > window.innerHeight * 0.3) setActiveNav(null);
     }, {
       threshold: 0,
       rootMargin: '-30% 0px -60% 0px'
@@ -1183,24 +1346,20 @@
     const loaderEl = document.getElementById('loader');
     const wait = ms => new Promise(r => setTimeout(r, ms));
 
-    // Progress bar — runs on the same clock as the background brick build
+    // The loader's 1.6 s clock: the background stud wall builds on it, and the
+    // slide waits for it to run out
     window.__loaderClock = { start: performance.now(), duration: 1600 };
-    function runCounter() {
+    function runClock() {
       return new Promise(resolve => {
-        const barEl = document.getElementById('loaderBar');
         const { start, duration } = window.__loaderClock;
-        function tick(now) {
-          const t     = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - t, 3);
-          barEl.style.transform = 'scaleX(' + eased + ')';
-          if (t < 1) requestAnimationFrame(tick);
+        (function tick(now) {
+          if (now - start < duration) requestAnimationFrame(tick);
           else resolve();
-        }
-        requestAnimationFrame(tick);
+        })(performance.now());
       });
     }
 
-    // Foreground: types "Hello", erases, types "I am" — ~1.4 s, inside the 1.6 s bar
+    // Foreground: types "Hello", erases, types "I am" — ~1.4 s, inside the 1.6 s clock
     function runTyping() {
       return new Promise(resolve => {
         const typedEl  = document.getElementById('loaderTyped');
@@ -1235,7 +1394,7 @@
       });
     }
 
-    // The whole loader takes about 2.5 s: the 1.6 s bar, a 0.2 s pause,
+    // The whole loader takes about 2.5 s: the 1.6 s clock, a 0.2 s pause,
     // the 0.7 s slide. Under reduced motion it is skipped: the page shows at once
     async function runLoader() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1245,10 +1404,10 @@
         document.getElementById('hero').classList.add('in');
         return;
       }
-      // Counter and typing run in parallel; wait for both
-      await Promise.all([runCounter(), runTyping()]);
+      // Clock and typing run in parallel; wait for both
+      await Promise.all([runClock(), runTyping()]);
 
-      await wait(200); // brief pause — counter at 100, text reads "I am"
+      await wait(200); // brief pause — the wall is built, text reads "I am"
 
       // Prepare page content underneath before the slide begins
       document.body.classList.remove('no-scroll');
@@ -1481,9 +1640,8 @@
        position is the source of truth: the script maps it to the open
        project, and CSS does the width changes.
        While the row is pinned, one wheel gesture, swipe or key press
-       moves exactly one project, by jumping the page to the next
-       step. Down on 05 and up on 01 are never held back, and nothing
-       outside the pinned range is ever prevented.
+       moves exactly one project (STEP GESTURES, shared with the hero).
+       Down on 05 and up on 01 are never held back.
        ───────────────────────────────────────────────────────── */
     (function () {
       const shelf = document.getElementById('workShelf');
@@ -1493,10 +1651,6 @@
       const spines = items.map(it => it.querySelector('.shelf-spine'));
       const last   = items.length - 1;
       const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const WHEEL_STEP = 30;      // px of wheel travel within a gesture that takes a step
-      const SWIPE_STEP = 40;      // px of finger travel that takes a step
-      const NEW_GAP    = 80;      // ms between wheel events that starts a new gesture
-      const NEW_RISE   = 1.3;     // a delta this much bigger than the last, after decay, is a fresh flick
       let step = -1, ticking = false, active = false;
 
       const stepPx = () => window.innerHeight * 0.5;
@@ -1564,118 +1718,19 @@
         else img.addEventListener('error', missing);
       });
 
-      /* ── One gesture = one project ──
-         After a step, a short minimum lock (transitions retarget smoothly
-         if the next step starts mid-way). After that, only a NEW gesture
-         can step: a gap of NEW_GAP ms since the last wheel event, or a
-         delta NEW_RISE× the last one right after three decaying events
-         (a fresh flick on top of momentum). The rest of a gesture that has
-         already stepped, including momentum, is swallowed while pinned. */
-      const minLock = () => reduceMQ.matches ? 200 : 350;
-      const releases = (p, dir) => (dir > 0 && stepAt(p) === last) || (dir < 0 && stepAt(p) === 0);
-      let lockEnd = 0, spent = false, acc = 0, lastWheel = -Infinity, lastPinned = false;
-      const recent = [];   // |deltaY| of the last three wheel events, oldest first
-
-      // Input is timed by the event's own timestamp (when the input happened),
-      // so a busy main thread can't stretch gaps into false new gestures
-      const timeOf = e => e.timeStamp || performance.now();
-
-      function take(dir, now) {
-        goTo(stepAt(progress()) + dir);
-        lockEnd = now + minLock();
-        spent = true; acc = 0;
-      }
-
-      function isNewGesture(now, mag) {
-        if (now - lastWheel >= NEW_GAP) return true;
-        if (recent.length < 3 || mag < 4) return false;
-        // three decaying events, then a rise of NEW_RISE× that also clears the
-        // start of the decay: a fresh flick, not the noise of a slow drag
-        const [a, b, c] = recent;
-        return a > b && b > c && mag >= NEW_RISE * c && mag > a;
-      }
-
-      function onWheel(e) {
-        if (e.ctrlKey) return;   // pinch zoom
-        const now = timeOf(e);
-        const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
-        const mag = Math.abs(dy);
-        const fresh = isNewGesture(now, mag);
-        lastWheel = now;
-        recent.push(mag); if (recent.length > 3) recent.shift();
-
-        const p = progress(), pinned = isPinned(p);
-        const entered = pinned && !lastPinned;
-        lastPinned = pinned;
-        if (!pinned) { spent = false; acc = 0; return; }
-        if (!dy) return;
-        if (fresh) { spent = false; acc = 0; }
-        else if (entered) spent = true;          // momentum that carried the page in
-
-        if (spent || now < lockEnd) { e.preventDefault(); return; }
-        const dir = Math.sign(dy);
-        if (releases(p, dir)) { acc = 0; return; }
-        e.preventDefault();
-        if (Math.sign(acc) !== dir) acc = 0;     // direction change starts over
-        acc += dy;
-        if (Math.abs(acc) >= WHEEL_STEP) take(dir, now);
-      }
-
-      function onKey(e) {
-        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-        const t = e.target instanceof Element ? e.target : null;
-        if (t && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
-        let dir = 0;
-        if (e.key === 'ArrowDown' || e.key === 'PageDown') dir = 1;
-        else if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
-        else if (e.key === ' ') {
-          if (t && t.closest('button, a')) return;   // Space still activates a focused spine or link
-          dir = e.shiftKey ? -1 : 1;
-        } else return;
-        const p = progress();
-        if (!isPinned(p)) return;
-        // one step per press; a held key's repeats wait for the lock
-        if (e.repeat && timeOf(e) < lockEnd) { e.preventDefault(); return; }
-        if (releases(p, dir)) return;
-        e.preventDefault();
-        take(dir, timeOf(e));
-      }
-
-      // Touch: the first move decides. Inside the pinned range (and not a
-      // release at an end) the whole swipe is held and steps once at 40px
-      let touchY = null, touchMode = null, touchDone = false;
-      function onTouchStart(e) {
-        touchY = e.touches.length === 1 ? e.touches[0].clientY : null;
-        touchMode = null; touchDone = false;
-      }
-      function onTouchMove(e) {
-        if (touchY === null) return;
-        const dy = touchY - e.touches[0].clientY;   // finger up = scroll down
-        if (touchMode === null) {
-          if (!dy) return;
-          const p = progress();
-          touchMode = isPinned(p) && !releases(p, Math.sign(dy)) ? 'step' : 'pass';
-        }
-        if (touchMode === 'pass') return;
-        e.preventDefault();
-        if (touchDone || Math.abs(dy) < SWIPE_STEP) return;
-        touchDone = true;
-        if (timeOf(e) < lockEnd) return;
-        take(Math.sign(dy), timeOf(e));
-      }
-      function onTouchEnd() { touchY = null; }
+      // One gesture = one project (STEP GESTURES), with the same new-gesture rule as the hero
+      // (quietGap) but a short lock: the width transitions retarget smoothly if the next step starts mid-way
+      const gestures = createStepGestures({
+        progress, stepAt, isPinned, last, goTo, quietGap: 150,
+        minLock: () => reduceMQ.matches ? 200 : 350,
+      });
 
       const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
       const onResize = () => { measureTitles(); onScroll(); };
       const listeners = [
         ['scroll', onScroll, { passive: true }],
         ['resize', onResize, undefined],
-        ['wheel', onWheel, { passive: false }],
-        ['keydown', onKey, undefined],
-        ['touchstart', onTouchStart, { passive: true }],
-        ['touchmove', onTouchMove, { passive: false }],
-        ['touchend', onTouchEnd, { passive: true }],
-        ['touchcancel', onTouchEnd, { passive: true }],
+        ...gestures,
       ];
       // runs only while the shelf is the live layout
       function sync() {
@@ -1683,7 +1738,7 @@
         if (on === active) return;
         active = on;
         listeners.forEach(([type, fn, opts]) => on ? window.addEventListener(type, fn, opts) : window.removeEventListener(type, fn, opts));
-        if (on) { measureTitles(); update(); }
+        if (on) { gestures.reset(); measureTitles(); update(); }
       }
       onWorkModeChange(sync);
       sync();
@@ -1743,7 +1798,7 @@
         if (loader.style.display === 'none' || loader.classList.contains('slide-out')) return;
         if (!ready && !(ready = setup())) { raf = requestAnimationFrame(frame); return; }
 
-        // the top row lands as the bar reaches 100%
+        // the top row lands as the clock runs out
         const t = reduced ? 1 : Math.min((now - clock.start) / clock.duration, 1) * 0.98;
         const fresh = new Path2D(); let anyFresh = false;
         const drops = Array.from({ length: LEVELS }, () => new Path2D()); let anyDrop = false;
@@ -1773,11 +1828,17 @@
       raf = requestAnimationFrame(frame);
     })();
 
-    // Hero — name cube rolls AYAN → DESIGNER → STRATEGIST → INNOVATOR → AYAN on scroll; the mosaic follows
+    // Hero — name cube steps AYAN → DESIGNER → STRATEGIST → INNOVATOR → AYAN (states 0–4), one
+    // state per gesture (STEP GESTURES, shared with the Work shelf). Scroll position is the source
+    // of truth: the track pins for four 50vh steps and the script maps the position to a state,
+    // then rolls the cube there on its own clock (smoothstep). The body line and the mosaic follow
     (() => {
-      const track = document.querySelector('.hero-track'), cube = document.getElementById('heroCube');
-      if (!track || !cube) return;
+      const track = document.querySelector('.hero-track'), hero = document.getElementById('hero'), cube = document.getElementById('heroCube');
+      if (!track || !hero || !cube) return;
       const words = cube.querySelectorAll('[data-word]'), faces = cube.querySelectorAll('[data-face]');
+      const lines = Array.from(document.querySelectorAll('#heroLines [data-line]'));
+      const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const LAST = 4, ROLL = 700, FADE = 250, RISE = 8;   // ms, ms, px
       const heroState = { mode: 0, get theme() { return document.documentElement.getAttribute('data-theme'); } };
       mountMosaic(document.getElementById('heroMosaic'), () => heroState, document.getElementById('heroMosaicArea'));
       function measure() {
@@ -1790,23 +1851,125 @@
           const off = s.querySelector('[data-off]'), o = Math.max(2, 7 * fs / 236);
           off.style.left = o + 'px'; off.style.top = o + 'px';
         });
+        // Every word sits on the face's bottom edge, but a smaller word's baseline lands lower
+        // in its box, and its pink offset is smaller. Nudge each word so its visible bottom
+        // (ink baseline + the offset copy) sits exactly where AYAN's does
+        const ctx = document.createElement('canvas').getContext('2d');
+        // (from the font's own metrics, so nothing is rounded to whole pixels; capitals sit on the
+        // baseline, and the round letters' small overshoot below it is left alone, as type does)
+        const gapBelow = s => {
+          const cs = getComputedStyle(s), lh = parseFloat(cs.lineHeight);
+          ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          const m = ctx.measureText('H');
+          const baseline = (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+          return lh - (baseline + parseFloat(s.querySelector('[data-off]').style.top));
+        };
+        const gapA = gapBelow(words[0]);
+        words.forEach((s, i) => { if (i) s.style.top = (gapBelow(s) - gapA).toFixed(2) + 'px'; });
+        // Left edge: the face on show sits tz px toward the viewer, so the h1's perspective enlarges
+        // it by P / (P − tz) around the h1's centre, and each word's first letter has its own side
+        // bearing. Shift each word so its ink (not the pink offset) lands on the body line's left edge
+        const h1 = cube.parentElement, P = parseFloat(getComputedStyle(h1).perspective) || 1400;
+        const grow = P / (P - tz), cx = h1.offsetWidth / 2;
+        const lineLeft = document.getElementById('heroLines').offsetLeft - h1.offsetLeft;
+        const target = cx + (lineLeft - cx) / grow;   // where the ink must start, before the enlargement
+        words.forEach(s => {
+          const cs = getComputedStyle(s);
+          ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          const inkStart = -ctx.measureText(s.querySelector('.hero-name-ink').textContent).actualBoundingBoxLeft;
+          s.style.left = (target - inkStart).toFixed(2) + 'px';
+        });
         faces.forEach((f, i) => { f.style.transform = `rotateX(${-90 * i}deg) translateZ(${tz}px)`; });
         cube.style.width = wA + 'px'; cube.style.height = h + 'px';
       }
-      function update() {
-        const r = track.getBoundingClientRect(), range = Math.max(1, track.offsetHeight - window.innerHeight);
-        const p = Math.min(1, Math.max(0, -r.top / range)) * 4;
-        const k = Math.min(3, Math.floor(p)), f = p - k;
-        const x = Math.min(1, Math.max(0, (f - 0.2) / 0.6)), e = x * x * (3 - 2 * x);
-        const seg = p >= 4 ? 4 : k + e;
-        cube.style.transform = `rotateX(${seg * 90}deg)`;
-        faces.forEach((fc, i) => { const d = Math.abs(((seg - i) % 4 + 6) % 4 - 2); fc.style.opacity = d < 1 ? Math.min(1, (1 - d) / 0.08) : 0; });
-        heroState.mode = Math.round(seg) % 4;
+
+      // ── scroll position → state
+      const stepPx = () => Math.max(1, (track.offsetHeight - hero.offsetHeight) / LAST);
+      const progress = () => -track.getBoundingClientRect().top;
+      const stepAt = p => Math.max(0, Math.min(LAST, Math.round(p / stepPx())));
+      const isPinned = p => p > -1 && p < LAST * stepPx() + 1;
+      const goTo = n => window.scrollTo({ top: window.scrollY - progress() + Math.max(0, Math.min(LAST, n)) * stepPx(), behavior: 'instant' });
+
+      // ── drawing: the cube at a (fractional) state, and one line at an opacity
+      let seg = -1, line = -1, roll = null, raf = 0;
+      function drawCube(v) {
+        seg = v;
+        cube.style.transform = `rotateX(${v * 90}deg)`;
+        faces.forEach((fc, i) => { const d = Math.abs(((v - i) % 4 + 6) % 4 - 2); fc.style.opacity = d < 1 ? Math.min(1, (1 - d) / 0.08) : 0; });
+        heroState.mode = Math.round(v) % 4;
       }
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', () => { measure(); update(); });
-      (document.fonts && document.fonts.load ? document.fonts.load('900 236px "Big Shoulders Display"') : Promise.resolve()).then(() => { measure(); update(); }, () => { measure(); update(); });
-      measure(); update();
+      function drawLine(n, op, y) {
+        if (n !== line) {
+          lines.forEach((el, i) => { el.classList.toggle('is-on', i === n); el.style.opacity = el.style.transform = ''; });
+          line = n;
+        }
+        const el = lines[n];
+        el.style.opacity = op >= 1 ? '' : op;
+        el.style.transform = y ? `translateY(${y}px)` : '';
+      }
+      const lineOp = () => { const v = parseFloat(lines[line] && lines[line].style.opacity); return isNaN(v) ? 1 : v; };
+
+      function snap(n) {
+        roll = null; cancelAnimationFrame(raf); raf = 0;
+        drawCube(n); drawLine(n, 1, 0);
+      }
+      // Roll from wherever the cube is now. The old line fades out (up) over the first FADE ms,
+      // swaps at the halfway point, and the new one fades in (from below) as the face lands
+      function rollTo(n) {
+        roll = { from: seg, to: n, start: performance.now(), op0: lineOp(), keep: line === n };
+        if (!raf) raf = requestAnimationFrame(frame);
+      }
+      function frame(now) {
+        raf = 0;
+        if (!roll) return;
+        const t = now - roll.start, x = Math.min(1, t / ROLL), e = x * x * (3 - 2 * x);
+        drawCube(roll.from + (roll.to - roll.from) * e);
+        const fin = Math.min(1, Math.max(0, (t - (ROLL - FADE)) / FADE)), easeIn = 1 - (1 - fin) * (1 - fin);
+        if (roll.keep) {
+          // rolling back to the line already showing: just bring it back up
+          const op = Math.max(roll.op0, easeIn);
+          drawLine(roll.to, op, RISE * (1 - op));
+        } else if (t < ROLL / 2) {
+          const out = Math.min(1, t / FADE), op = roll.op0 * (1 - out);
+          drawLine(line, op, -RISE * out * out);
+        } else {
+          drawLine(roll.to, easeIn, RISE * (1 - easeIn));
+        }
+        if (x < 1) raf = requestAnimationFrame(frame);
+        else { roll = null; drawCube(seg); drawLine(line, 1, 0); }
+      }
+
+      // The state the page is at; a new one rolls there (one step) or snaps (a jump of more than
+      // one, a first paint, or reduced motion)
+      let target = -1;
+      function update(instant) {
+        const n = stepAt(progress());
+        if (n === target && !instant) return;
+        const near = target >= 0 && Math.abs(n - seg) <= 1;
+        target = n;
+        if (instant === true || reduceMQ.matches || !near) snap(n); else rollTo(n);
+      }
+
+      // ignore gestures until the roll has landed
+      const gestures = createStepGestures({
+        progress, stepAt, isPinned, last: LAST, goTo, lockKeys: true, quietGap: 150,
+        minLock: () => reduceMQ.matches ? 200 : ROLL + 50,
+      });
+      // The gesture and scroll listeners (the wheel one is non-passive and reads layout) are attached
+      // only while the track is on screen or within 200px of it, so the rest of the page never waits on them
+      const listeners = [...gestures, ['scroll', () => update(), { passive: true }]];
+      let live = false;
+      function setLive(on) {
+        if (on === live) return;
+        live = on;
+        listeners.forEach(([type, fn, opts]) => on ? window.addEventListener(type, fn, opts) : window.removeEventListener(type, fn, opts));
+        if (on) { gestures.reset(); update(); }
+      }
+      setLive(true);
+      if (window.IntersectionObserver) new IntersectionObserver(es => setLive(es[es.length - 1].isIntersecting), { rootMargin: '200px 0px' }).observe(track);
+      window.addEventListener('resize', () => { measure(); if (live) update(); });
+      (document.fonts && document.fonts.load ? document.fonts.load('900 236px "Big Shoulders Display"') : Promise.resolve()).then(measure, measure);
+      measure(); update(true);
     })();
 
   </script>

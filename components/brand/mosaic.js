@@ -10,7 +10,11 @@ const KEY = ['#24262A', '#57534B', '#8A8478', '#E7DECB', '#F6F1E6', '#E2467C'];
 const PAL = {
   light:     ['#24262A', '#57534B', '#8A8478', '#E7DECB', null, 'oklch(0.56 0.2 0)'],
   darkPhoto: ['#0E0D0C', '#4A4740', '#8A857B', '#E4DCCB', null, 'oklch(0.72 0.17 0)'],
-  darkArt:   ['#EFE8D8', '#A8A296', '#77726A', '#2A2925', null, 'oklch(0.72 0.17 0)']
+  darkArt:   ['#EFE8D8', '#A8A296', '#77726A', '#2A2925', null, 'oklch(0.72 0.17 0)'],
+  // the Strategist board in dark mode: light squares (tone 1) bone, dark squares (tone 3) ink-900,
+  // and the board's one-stud frame (tone 2) the mid tone, so the board's edge reads against night.
+  // Tone 0 is the knight's outermost ring of studs, the mid tone too
+  darkBoard: ['#77726A', '#EFE8D8', '#77726A', '#24262A', null, 'oklch(0.72 0.17 0)']
 };
 const PATCH = '#2C2A26', PATCH_R = 5;
 const BG = 4, PINK = 5;
@@ -24,11 +28,13 @@ const KEYRGB = KEY.map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5)
 // Pictures are drawn as vectors on an 80×80 canvas, then snapped to the nearest tone per stud.
 const pc = document.createElement('canvas'); pc.width = pc.height = N;
 const p = pc.getContext('2d', { willReadFrequently: true });
-function snap() {
+// tones: the tone indices a stud may snap to (all six unless a picture narrows them)
+const ALL_TONES = [0, 1, 2, 3, 4, 5];
+function snap(tones = ALL_TONES) {
   const d = p.getImageData(0, 0, N, N).data, g = [];
   for (let j = 0; j < N; j++) { const row = []; for (let i = 0; i < N; i++) {
     const k = (j * N + i) * 4; let best = BG, bd = 1e9;
-    for (let c = 0; c < 6; c++) { const q = KEYRGB[c], dd = (d[k] - q[0]) ** 2 + (d[k + 1] - q[1]) ** 2 + (d[k + 2] - q[2]) ** 2; if (dd < bd) { bd = dd; best = c; } }
+    for (const c of tones) { const q = KEYRGB[c], dd = (d[k] - q[0]) ** 2 + (d[k + 1] - q[1]) ** 2 + (d[k + 2] - q[2]) ** 2; if (dd < bd) { bd = dd; best = c; } }
     row.push(best);
   } g.push(row); }
   return g;
@@ -67,7 +73,9 @@ function designer(t, still) {
   return snap();
 }
 
-// Strategist — full 8×8 board, knight hops an L leaving a pink trail
+// Strategist — a 4×4 patch of 16-stud squares around the knight's move, all at full strength. The
+// knight fills most of one square and hops an L, two squares up and one right, leaving a trail of
+// single pink studs; a one-stud pink outline marks the square it lands on
 function knightPath(s) {
   p.beginPath();
   p.moveTo(-0.5 * s, 0.5 * s); p.lineTo(0.5 * s, 0.5 * s); p.lineTo(0.4 * s, 0.32 * s);
@@ -77,23 +85,67 @@ function knightPath(s) {
   p.quadraticCurveTo(-0.28 * s, -0.1 * s, -0.08 * s, -0.18 * s); p.quadraticCurveTo(-0.3 * s, 0.1 * s, -0.36 * s, 0.32 * s);
   p.lineTo(-0.5 * s, 0.32 * s); p.closePath();
 }
-function strategist(t, still) {
+// square size and the patch's top-left, in studs. KS is the knight's size against the original
+// 14-stud knight: 0.70 makes it about 13.6 studs tall with its outline, a margin of about 1.2 studs
+// in its square (1.0 would be 17, taller than the square). TS scales the hop with the squares
+// (16 vs the old 10)
+const SQ = 16, PATCH0 = 8, TS = 1.6, KS = 0.70, TRAIL_GAP = 4;
+const sqCen = (i, j) => [PATCH0 + i * SQ + SQ / 2, PATCH0 + j * SQ + SQ / 2];
+// the move: from square (1,3) up to (1,1), then right to (2,1). An L of 2×3 squares can't sit dead
+// centre in 4×4: this is centred across and half a square low, as close as it gets
+const KA = sqCen(1, 3), KB = sqCen(1, 1), KE = sqCen(2, 1);
+const boardGrid = (() => {
   clear();
-  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { p.fillStyle = (i + j) % 2 ? KEY[0] : KEY[3]; p.fillRect(i * 10, j * 10, 10, 10); }
-  const cen = (i, j) => [i * 10 + 5, j * 10 + 5];
-  const a = cen(3, 6), b = cen(3, 4), e = cen(4, 4), total = 30;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { p.fillStyle = (i + j) % 2 ? KEY[1] : KEY[3]; p.fillRect(PATCH0 + i * SQ, PATCH0 + j * SQ, SQ, SQ); }
+  // a one-stud frame (tone 2: ink-500, or the mid tone in dark mode) just outside the 4×4 board
+  const g = snap(), a = PATCH0 - 1, b = PATCH0 + 4 * SQ;
+  for (let k = a; k <= b; k++) g[a][k] = g[b][k] = g[k][a] = g[k][b] = 2;
+  return g;
+})();
+// The knight as a stud sprite, snapped once at rest (to pink or background), its own outermost ring of
+// studs then turned tone 0 (ink-900, or the mid tone in dark mode), with no studs added outside; then
+// moved in whole-stud steps, so its studs are identical in every frame. Offsets are from its anchor,
+// the stud at the centre of the square it stands on
+const knightSprite = (() => {
+  const ks = 14 * KS, cx = 40, cy = 40;
+  clear();
+  p.save(); p.translate(cx + 0.03 * ks, cy + 0.11 * ks);   // its outline box centred on the anchor
+  // filled and stroked in pink at the old outline's width, so it keeps the outlined knight's size
+  knightPath(ks); p.fillStyle = p.strokeStyle = KEY[PINK]; p.fill(); p.lineWidth = 1.1; p.stroke();
+  p.restore();
+  const g = snap([BG, PINK]), studs = [];
+  const out = (i, j) => i < 0 || j < 0 || i >= N || j >= N || g[j][i] === BG;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (g[j][i] !== BG) {
+    const edge = out(i - 1, j) || out(i + 1, j) || out(i, j - 1) || out(i, j + 1);   // a stud with an empty side
+    studs.push([i - cx, j - cy, edge ? 0 : PINK]);
+  }
+  return studs;
+})();
+// the target ring: one stud wide, just outside the landing square, so the knight never touches it
+const targetRing = (() => {
+  const x0 = KE[0] - SQ / 2 - 1, y0 = KE[1] - SQ / 2 - 1, n = SQ + 2, r = [];
+  for (let k = 0; k < n; k++) r.push([x0 + k, y0], [x0 + k, y0 + n - 1], [x0, y0 + k], [x0 + n - 1, y0 + k]);
+  return r;
+})();
+function strategist(t, still) {
+  const total = 3 * SQ;
   const c = still ? 2.6 : t % 4.4;
   const pr = c < 0.8 ? 0 : c < 2.2 ? easeIO((c - 0.8) / 1.4) : c < 3.8 ? 1 : 1 - easeIO(clamp01((c - 3.8) / 0.5));
-  const at = d => d <= 20 ? [a[0], a[1] - d] : [b[0] + (d - 20), b[1]];
-  const L = pr * total;
-  if (c < 3.8) { p.fillStyle = KEY[PINK]; for (let d = 0; d <= L; d += 3.4) { const q = at(d); p.beginPath(); p.arc(q[0], q[1], 1.2, 0, Math.PI * 2); p.fill(); } }
-  if (pr > 0.98 && c < 3.8) { p.strokeStyle = KEY[PINK]; p.lineWidth = 1.2; p.strokeRect(e[0] - 4.4, e[1] - 4.4, 8.8, 8.8); }
-  const pos = at(L), hop = c > 0.8 && c < 2.2 ? Math.sin(Math.PI * pr) * 5 : 0;
-  p.save(); p.translate(pos[0], pos[1] - 3 - hop);
-  knightPath(14); p.fillStyle = KEY[PINK]; p.fill(); p.strokeStyle = KEY[0]; p.lineWidth = 1.3; p.stroke();
-  p.fillStyle = KEY[0]; p.beginPath(); p.arc(-1, -5.6, 0.9, 0, Math.PI * 2); p.fill();
-  p.restore();
-  return snap();
+  const at = d => d <= 2 * SQ ? [KA[0], KA[1] - d] : [KB[0] + (d - 2 * SQ), KB[1]];
+  const L = pr * total, pos = at(L), hop = c > 0.8 && c < 2.2 ? Math.sin(Math.PI * pr) * 5 * TS : 0;
+  const g = blankGrid.map(r => r.slice());
+  // the knight, stamped at the nearest whole stud along the path and hop
+  const ax = Math.round(pos[0]), ay = Math.round(pos[1] - hop);
+  for (const [dx, dy, tone] of knightSprite) { const i = ax + dx, j = ay + dy; if (i >= 0 && j >= 0 && i < N && j < N) g[j][i] = tone; }
+  // the trail is 2×2 dots centred on the path, one every 4 studs; the target ring is one stud wide.
+  // Both fill only empty studs, so neither covers the knight; the trail stops short of the ring
+  const put = (i, j) => { if (g[j][i] === BG) g[j][i] = PINK; };
+  const trailEnd = Math.min(L, total - SQ / 2 - 3);
+  if (c < 3.8) for (let d = 0; d <= trailEnd; d += TRAIL_GAP) { const q = at(d), i = Math.round(q[0]) - 1, j = Math.round(q[1]) - 1; put(i, j); put(i + 1, j); put(i, j + 1); put(i + 1, j + 1); }
+  if (pr > 0.98 && c < 3.8) for (const [i, j] of targetRing) put(i, j);
+  // then the board underneath everything
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (g[j][i] === BG) g[j][i] = boardGrid[j][i];
+  return g;
 }
 
 // Innovator — bulb flickers, then glows pink with pulsing rays
@@ -132,19 +184,23 @@ const patchA = (() => {
   return a;
 })();
 
-// one flat Lego stud tile, s px square; shared with the loader
+// One round 1×1 plate, s px square (the hero mosaic only; the loader draws its own outline
+// studs). The coloured disc (radius 0.49 × pitch) nearly touches its neighbours and lets the
+// background show in the corners. Its stud ring sits at exactly the background wall's radius
+// (0.3 × pitch), position and line width, so coloured studs line up with the wall's rings.
+// Light top-left, shade bottom-right, on the disc
 export function makeTile(s, base, dark) {
   const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d');
-  x.fillStyle = base; x.fillRect(0, 0, s, s);
-  const e = Math.max(1, Math.round(s * 0.06));
-  x.fillStyle = dark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.3)'; x.fillRect(0, 0, s, e); x.fillRect(0, 0, e, s);
-  x.fillStyle = dark ? 'rgba(0,0,0,0.4)' : 'rgba(36,38,42,0.12)'; x.fillRect(0, s - e, s, e); x.fillRect(s - e, 0, e, s);
-  const r = s * 0.32, cx = s / 2, cy = s / 2;
-  x.fillStyle = dark ? 'rgba(0,0,0,0.45)' : 'rgba(36,38,42,0.18)'; x.beginPath(); x.arc(cx + s * 0.05, cy + s * 0.07, r, 0, Math.PI * 2); x.fill();
-  x.fillStyle = base; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
-  const g = x.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-  g.addColorStop(0, dark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.55)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, dark ? 'rgba(0,0,0,0.3)' : 'rgba(36,38,42,0.16)');
-  x.strokeStyle = g; x.lineWidth = Math.max(1, s * 0.08); x.beginPath(); x.arc(cx, cy, r - x.lineWidth / 2, 0, Math.PI * 2); x.stroke();
+  const cx = s / 2, cy = s / 2, R = s * 0.49, r = s * 0.3, ringW = Math.max(1, s * 0.09);
+  x.fillStyle = base; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fill();
+  // rim: highlight top-left, shade bottom-right
+  const rw = Math.max(1, s * 0.06), g = x.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  g.addColorStop(0, dark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.5)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, dark ? 'rgba(0,0,0,0.4)' : 'rgba(36,38,42,0.16)');
+  x.strokeStyle = g; x.lineWidth = rw; x.beginPath(); x.arc(cx, cy, R - rw / 2, 0, Math.PI * 2); x.stroke();
+  // stud ring: a soft shade ring, lit on its top-left
+  x.lineWidth = ringW;
+  x.strokeStyle = dark ? 'rgba(0,0,0,0.32)' : 'rgba(36,38,42,0.16)'; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = dark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.5)'; x.beginPath(); x.arc(cx, cy, r, Math.PI * 0.9, Math.PI * 1.6); x.stroke();
   return c;
 }
 export { PAL };
@@ -173,16 +229,32 @@ export function mountMosaic(canvas, getState, areaEl) {
     return c;
   }
   const gridOf = m => m < 0 ? blankGrid : PICS[m](t - picStart[m], reduced);
-  function frame(n) { raf = schedule(frame); render(n); }
+  // The canvas and area boxes are read once and cached (CSS px; the area relative to the canvas, which
+  // scrolling doesn't change), then refreshed on resize and whenever the hero comes back on screen
+  let box = null;
+  function measure() {
+    const cr = canvas.getBoundingClientRect(), ar = areaEl ? areaEl.getBoundingClientRect() : cr;
+    box = { w: canvas.clientWidth, h: canvas.clientHeight, ax: ar.left - cr.left, ay: ar.top - cr.top, aw: ar.width, ah: ar.height };
+  }
+  // The loop runs only while the canvas is on screen and the tab is visible. Pausing freezes the
+  // animation clock (t), and resuming restarts the frame timer, so nothing jumps ahead
+  let onScreen = true, running = false;
+  function start() {
+    if (running || !onScreen || document.hidden) return;
+    running = true; prev = performance.now(); measure(); raf = schedule(frame);
+  }
+  function stop() { running = false; if (raf) { raf.cancel(); raf = null; } }
+  function frame(n) { if (!running) return; raf = schedule(frame); render(n); }
   function render(now) {
-    const dt = Math.min(0.05, (now - prev) / 1000); prev = now; t += dt;
-    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    const dt = Math.min(0.05, Math.max(0, now - prev) / 1000); prev = now; t += dt;
+    if (!box || !box.w || !box.h) measure();
+    const w = box.w, h = box.h; if (!w || !h) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    const cr = canvas.getBoundingClientRect(), ar = areaEl ? areaEl.getBoundingClientRect() : cr;
-    const ax = (ar.left - cr.left) * dpr, ay = (ar.top - cr.top) * dpr, aw = ar.width * dpr, ah = ar.height * dpr;
+    const ax = box.ax * dpr, ay = box.ay * dpr, aw = box.aw * dpr, ah = box.ah * dpr;
     const p = Math.max(2, Math.floor(Math.min(aw, ah) / N)), side = p * N;
-    const ox = Math.round(ax + (aw - side) / 2), oy = Math.round(ay + (ah - side) / 2);
+    // centred across the area; the bottom row sits on the canvas's (the hero's) bottom edge
+    const ox = Math.round(ax + (aw - side) / 2), oy = H - side;
     const st = getState ? getState() : {}, dark = st.theme === 'dark';
     if (p !== tileSize) { tileSize = p; tileCache.clear(); }
     const k2 = [W, H, p, ox, oy, dark].join();
@@ -190,7 +262,7 @@ export function mountMosaic(canvas, getState, areaEl) {
     const m = st.mode == null ? 0 : st.mode;
     if (m !== to) { from = to; to = m; swapAt = t; picStart[m] = t; }
     const A = from === -1 && t - swapAt > 2 ? null : gridOf(from), B = gridOf(to), k = t - swapAt;
-    const palFor = src => dark ? (src === 0 ? PAL.darkPhoto : PAL.darkArt) : PAL.light;
+    const palFor = src => dark ? (src === 0 ? PAL.darkPhoto : src === 2 ? PAL.darkBoard : PAL.darkArt) : PAL.light;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.drawImage(bgLayer, 0, 0);
     const maxD = Math.hypot(N / 2, N / 2), spread = 0.8, flip = 0.18, patchTile = dark ? tile(PATCH, true) : null;
@@ -215,6 +287,21 @@ export function mountMosaic(canvas, getState, areaEl) {
     const to2 = setTimeout(() => { if (!done) { done = true; cancelAnimationFrame(id); cb(performance.now()); } }, 40);
     return { cancel() { done = true; cancelAnimationFrame(id); clearTimeout(to2); } };
   }
-  raf = schedule(frame);
-  return { destroy() { raf && raf.cancel(); }, step(sec) { for (let i = 0; i < sec * 30; i++) render(prev + 1000 / 30); } };
+  const onResize = () => { measure(); };
+  window.addEventListener('resize', onResize);
+  const ro = window.ResizeObserver ? new ResizeObserver(onResize) : null;
+  if (ro) { ro.observe(canvas); if (areaEl) ro.observe(areaEl); }
+  if (document.fonts) document.fonts.ready.then(onResize);   // web fonts can move the area
+  const io = window.IntersectionObserver ? new IntersectionObserver(entries => {
+    onScreen = entries[entries.length - 1].isIntersecting;
+    if (onScreen) { measure(); start(); } else stop();
+  }) : null;
+  if (io) io.observe(canvas);
+  const onVisibility = () => { if (document.hidden) stop(); else start(); };
+  document.addEventListener('visibilitychange', onVisibility);
+  start();
+  return {
+    destroy() { stop(); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVisibility); ro && ro.disconnect(); io && io.disconnect(); },
+    step(sec) { if (!box) measure(); for (let i = 0; i < sec * 30; i++) render(prev + 1000 / 30); }
+  };
 }
