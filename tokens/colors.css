@@ -28,7 +28,7 @@
   --brick-orange: oklch(0.72 0.16 52);
   --brick-pink:   oklch(0.65 0.2 0);
   --brick-yellow: oklch(0.85 0.15 82);
-  --brick-white:  oklch(0.96 0.02 85);
+  --brick-blue:   oklch(0.62 0.15 250);
   --brick-grey:   oklch(0.8 0.012 85);
 
   /* Diagram / data palette: categorical, for diagrams and charts in

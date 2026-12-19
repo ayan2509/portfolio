@@ -22,7 +22,7 @@ colors:
   brick-orange: "oklch(0.72 0.16 52)"
   brick-pink: "oklch(0.65 0.2 0)"
   brick-yellow: "oklch(0.85 0.15 82)"
-  brick-white: "oklch(0.96 0.02 85)"
+  brick-blue: "oklch(0.62 0.15 250)"
   brick-grey: "oklch(0.8 0.012 85)"
   data-1: "#2863AB"
   data-2: "#DC701C"
@@ -322,14 +322,22 @@ Nothing else gets a shadow: not the header, not cards, not thumbnails, not hover
 
 ### Work shelf (landing page, 1280px and up)
 The signature component: a row of five book-like **brick spines**, driven by scroll, with exactly one open at a time.
-- **Closed spine:** `--spine-w` wide (`clamp(96px, 8.5vw, 132px)`) on `--surface`, with a 2px stroke in that project's brick colour. The colours run green, white, orange, yellow, pink for projects 01–05. Inside: a **large condensed number (01–05)** filling the spine, the title one word per line, the year in the label style, and a **neutral stud band** at the foot in the site's stud colour, never in the brick colour.
-- **Open card:** the spine widens (flex-grow, 0.5s, `--ease-scene`) into the full project card: a large title, a one-liner, theme chips, a "View project" text link, the stud band, and the cover image bleeding to the stroke on the right. The body fades in about 40% of the way through the widening and fades out fast when the card closes.
+- **Closed spine:** `--spine-w` wide (`clamp(96px, 8.5vw, 132px)`) on `--surface`, with a 2px stroke in that project's brick colour. The colours run green, blue, orange, yellow, pink for projects 01–05. Inside: a **large condensed number (01–05)** filling the spine, the title one word per line, the year in the label style, and a **neutral stud band** at the foot in the site's stud colour, never in the brick colour. The band fades out when the card opens, so the only studs on an open card are the picture's.
+- **Open card:** the spine widens (flex-grow, 0.5s, `--ease-scene`) into the full project card: a large title, a one-liner, theme chips, a "View project" text link, and the cover image bleeding to the stroke on the right. The body fades in about 40% of the way through the widening and fades out fast when the card closes.
 - **"All projects" spine:** the same spine model, with a 1px `--border` stroke instead of a brick colour and an arrow in place of the number. It links to `work.html` and slides in at the end of the row when project 05 opens.
 - **Missing cover:** a striped placeholder labelled "Image coming soon".
 - Respects `prefers-reduced-motion` (no transitions).
 
 ### Stacking work cards (below 1280px)
-The same five projects as cards that stick and stack while scrolling. Each card covers the previous one, with a 48px peek on tall screens and none under 800px tall. Each card has a hairline border in its brick colour, a strip with the year, a brick dot and tags, a condensed title, a one-liner, an arrow and a cover image. Below 768px the cards stop sticking and stack as a simple list with 16:10 images. The shelf markup is hidden whenever this layout is active, and the stack is the mobile view of the same content.
+The same five projects as cards that stick and stack while scrolling. Each card fully covers the previous one, at every window height. In landscape windows from 768px wide, the text sits on the left and the picture runs the card's full height on the right, as on the open shelf card; at 660px tall or less those cards scroll normally instead of sticking, so none covers text that hasn't been read. Each card has a hairline border in its brick colour, a strip with a brick dot and the year, a condensed title, a one-liner, the theme chips under it, an arrow and a cover image. Below 768px the cards stop sticking and stack as a simple list with 16:10 images. The shelf markup is hidden whenever this layout is active, and the stack is the mobile view of the same content.
+
+### Stud-mosaic thumbnails (`components/brand/thumbMosaic.js`)
+The Work section's cover pictures, in both the shelf and the stacking cards. Powering Resilience, Practising Parity and Everyday Allies have one so far; Indic Keyboard and Crafting Conviviality still use images.
+- **Look:** the hero's own round plates (`makeTile` in `mosaic.js`) on the night ground in both themes, with faint background rings. Bone plus the project's brick colour, with two greys for support. No yellow light: lit areas are bone. In Practising Parity, blue belongs only to the voice that goes unheard; the building is bone, and the ministry's voice and the flag are grey.
+- **Idea:** one main object or gesture and one human moment that carry the project's core idea, not its product.
+- **Up to four drawings per project, chosen by the shape of the panel and not by the device:** `full` (99×124 studs), `narrow` (60×98), `tablet` (139×48), `phone` (73×46). The landing page no longer has a panel wide enough for `tablet`, so new projects don't need one. Practising Parity is the same building at every size, in two stud counts: `full`, and `small` (50×62) where the full one's studs would drop under 2.5px. The pitch is a whole number of device pixels (7px at 1920) and spare room is filled with more studs, so nothing is stretched.
+- **Motion:** studs flip in once, from the centre, the first time the card comes into view, with the brick colour last (1.2s in all). Then they stay still. A drawing can give a tone its own `waves` origin, so Practising Parity's two ripples spread from their corners and slow to a stop. Under reduced motion the picture is simply there.
+- **Use:** `<canvas class="thumb-mosaic" data-mosaic="…" role="img" aria-label="…">` inside the card's media box, which also takes `--mosaic`.
 
 ### Loader (landing page)
 The original behaviour, restyled with the current system. A faint flat stud wall fills the background (about 5% opacity) behind a typed "Hello" → "I am" greeting in **Fraunces italic** in the text colour. There is no progress bar. The loader then slides up off the screen (0.7s, `--ease-snap`) and the header fades in. The whole loader takes about 2.5s (the 1.6s clock the stud wall builds on, a short pause, the slide). Only "Loading" is announced to screen readers, not the typed words. Under reduced motion there is no loader: the page shows at once.
@@ -428,7 +436,7 @@ One line on the landing page and the work page: the credit in the reference styl
 - **Don't** bring back a monospace face for labels or numbers. Tabular figures in Instrument Sans line numbers up.
 - **Don't** go below 11px anywhere, including SVG diagram labels (scale them with `--svg-k`).
 - **Don't** add a max-width or centring to a section, or narrow a figure inside its column.
-- **Don't** decide the Work card cover images by rule. That choice is still open.
+- **Don't** replace a Work card's stud mosaic with a photo or render. The projects without a mosaic yet keep their current image until theirs is drawn.
 
 ## Intentional exceptions
 
