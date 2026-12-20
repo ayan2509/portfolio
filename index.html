@@ -1822,19 +1822,24 @@
       let W = 0, H = 0, p = 0, cols = 0, rows = 0, ox = 0, starts = null, landed = null, left = 0;
       function setup() {
         const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return false;
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        // stud size matches the hero mosaic (its area / 80 studs), about 8px if it isn't laid out yet.
+        // Above 1440px wide the mosaic draws at its exact size (components/brand/mosaic.js), so the loader
+        // uses the same canvas scale and the same stud; at 1440px and below both round down to whole pixels
+        const ar = area && area.getBoundingClientRect(), sideCss = ar ? Math.min(ar.width, ar.height) : 0;
+        const screen = Math.min(2, window.devicePixelRatio || 1), wide = window.innerWidth > 1440 && sideCss * screen > 160;
+        const dpr = wide ? Math.max(2, Math.ceil(sideCss * 2 / 80 - 0.01)) * 80 / sideCss : screen;
         W = Math.round(w * dpr); H = Math.round(h * dpr);
         canvas.width = layer.width = W; canvas.height = layer.height = H;
         // grid anchored to the bottom edge so the first row sits flush on the floor
-        // stud size matches the hero mosaic (its area / 80 studs), about 8px if it isn't laid out yet
-        const ar = area && area.getBoundingClientRect(), mw = ar ? Math.min(ar.width, ar.height) * dpr : 0;
-        p = mw > 160 ? Math.max(2, Math.floor(mw / 80)) : Math.round(8 * dpr);
+        const mw = sideCss * dpr;
+        p = mw > 160 ? Math.max(2, (wide ? Math.round : Math.floor)(mw / 80)) : Math.round(8 * dpr);
         cols = Math.ceil(W / p); rows = Math.ceil(H / p); ox = Math.round((W - cols * p) / 2);
         // rows rise bottom to top with a little scatter
         starts = new Float32Array(cols * rows); landed = new Uint8Array(cols * rows); left = cols * rows;
         for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) starts[r * cols + i] = (r / rows) * 0.74 + hash(i, r) * 0.12;
         const ink = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#24262A';
-        ctx.strokeStyle = lctx.strokeStyle = ink; ctx.lineWidth = lctx.lineWidth = 1;
+        // outlines stay one screen pixel wide at the finer canvas scale
+        ctx.strokeStyle = lctx.strokeStyle = ink; ctx.lineWidth = lctx.lineWidth = dpr / screen;
         return true;
       }
 
