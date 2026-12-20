@@ -249,10 +249,14 @@ export function mountMosaic(canvas, getState, areaEl) {
     const dt = Math.min(0.05, Math.max(0, now - prev) / 1000); prev = now; t += dt;
     if (!box || !box.w || !box.h) measure();
     const w = box.w, h = box.h; if (!w || !h) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(w * dpr), H = Math.round(h * dpr);
+    // Above 1440px wide the canvas is drawn at about twice the screen's resolution, at the exact scale where a stud
+    // is a whole number of canvas pixels and the grid is the area's full size, so any size works, not only steps
+    // of 80px. At 1440px and below it keeps the screen's resolution and whole CSS-pixel studs, as before
+    const wide = window.innerWidth > 1440, screen = Math.min(2, window.devicePixelRatio || 1), sideCss = Math.min(box.aw, box.ah);
+    const dpr = wide ? Math.max(2, Math.ceil(sideCss * 2 / N - 0.01)) * N / sideCss : screen, W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     const ax = box.ax * dpr, ay = box.ay * dpr, aw = box.aw * dpr, ah = box.ah * dpr;
-    const p = Math.max(2, Math.floor(Math.min(aw, ah) / N)), side = p * N;
+    const p = Math.max(2, (wide ? Math.round : Math.floor)(Math.min(aw, ah) / N)), side = p * N;
     // centred across the area; the bottom row sits on the canvas's (the hero's) bottom edge
     const ox = Math.round(ax + (aw - side) / 2), oy = H - side;
     const st = getState ? getState() : {}, dark = st.theme === 'dark';

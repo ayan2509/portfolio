@@ -233,6 +233,25 @@
       .hero-body { font-size: var(--type-lead-compact); margin-top: 16px; }
       .hero-cta { margin-top: 14px; }
     }
+    /* Wider than 1440px: a larger name and mosaic, both sized from the window (approved December 2026).
+       Nothing here applies at 1440px and below. To resize either one: px at 1920 / 19.2 = vw */
+    @media (min-width: 1441px) {
+      .hero {
+        --hero-h: max(100vh, 680px);
+        --content: calc(100vw - 2 * var(--page-gutter));
+        --gap: clamp(142px, 7.4vw, 200px);          /* smallest space allowed between AYAN and the portrait's shoulder */
+        --side: min(max(720px, 44.27vw), var(--hero-h) - 56px);   /* mosaic: 850px at 1920. On short windows the hair stops just under the header */
+        --name: clamp(236px, min(15.625vw, (var(--content) - 0.955 * var(--side) - var(--gap)) / 1.96, 0.42 * var(--hero-h)), 560px);   /* AYAN: 300px at 1920 */
+        /* Where the name starts: just above the portrait's eyebrows, 23% down the grid (the grid stands on the hero's bottom edge) */
+        --start-y: calc(var(--hero-h) - 0.77 * var(--side));
+      }
+      .hero-mosaic-area { right: var(--page-gutter); width: var(--side); top: auto; bottom: 0; height: var(--side); }
+      .hero-copy { width: auto; max-width: calc(0.45 * var(--content)); top: calc(var(--start-y) + 0.055 * var(--name)); bottom: auto; justify-content: flex-start; }   /* the top of the letters on that line */
+      .hero-name { font-size: var(--name); perspective: calc(5.932 * var(--name)); }   /* 1400px at 236px, so the cube turns the same at any size */
+      .hero-word { letter-spacing: 0.00333em; }   /* +1px on AYAN at 300px; the other words keep the same proportion */
+      /* The body line and "See my work" keep their sizes (26px and 14px); only the space under the name follows its size */
+      .hero-body { margin-top: calc(0.24 * var(--name)); }
+    }
 
     /* Loader — original behaviour, design-system colours and type */
     .loader { background: var(--bg); }
@@ -762,16 +781,16 @@
              the list; the animated copy is hidden from them. -->
         <ul class="hero-lines-sr">
           <li>I like understanding how things came to be, questioning the assumptions behind them, and exploring what they could become.</li>
-          <li>My approach is hands-on, and I work best in teams, making things together.</li>
+          <li>My approach is hands-on, and I work best in teams, building on each other's ideas and making things together.</li>
           <li>I enjoy connecting the dots between what's changing today and the choices that could shape tomorrow.</li>
-          <li>Bold ideas excite me, and so does figuring out how to make them work in the real world.</li>
+          <li>Bold ideas excite me, and so does figuring out how to turn them into tangible solutions that work at scale.</li>
           <li>A designer, a strategist, an innovator. Rarely one at a time.</li>
         </ul>
         <div class="hero-body" id="heroLines" aria-hidden="true">
           <p class="hero-line is-on" data-line="0">I like understanding how things came to be, questioning the assumptions behind them, and exploring what they could become.</p>
-          <p class="hero-line" data-line="1">My approach is hands-on, and I work best in teams, making things together.</p>
+          <p class="hero-line" data-line="1">My approach is hands-on, and I work best in teams, building on each other's ideas and making things together.</p>
           <p class="hero-line" data-line="2">I enjoy connecting the dots between what's changing today and the choices that could shape tomorrow.</p>
-          <p class="hero-line" data-line="3">Bold ideas excite me, and so does figuring out how to make them work in the real world.</p>
+          <p class="hero-line" data-line="3">Bold ideas excite me, and so does figuring out how to turn them into tangible solutions that work at scale.</p>
           <p class="hero-line" data-line="4">A designer, a strategist, an innovator. Rarely one at a time.</p>
         </div>
         <a class="hero-cta" href="#work">See my work</a>
