@@ -426,6 +426,9 @@ Logo left, the three links right, the last one's text on the page margin. Muted 
 - **Case studies:** sits at the top with its hairline showing and scrolls away with the page, so the sticky section bands take the top edge (`case-study.css`).
 - **Work page:** fixed, with the hairline appearing once the page scrolls.
 
+### Favicon
+The header logo as an icon: "A" in Instrument Sans 700, bone-100, with the full stop in pink-500 (#C92970), on a night-900 rounded square. `favicon.svg` (master), `favicon.ico` (16, 32, 48px) and `apple-touch-icon.png` (180px, square, no rounding) sit in the site root; every page links all three right after its `<title>`, with `../` from `projects/`.
+
 ### Footer
 One line on the landing page and the work page: the credit in the reference style, and on the landing page a "Back to top" text link. Shared rules in `styles.css`; `.footer--ruled` adds the hairline above it on the landing page. Case studies end on their closing section and next/previous project links, with no footer.
 
