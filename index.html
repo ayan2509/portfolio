@@ -546,7 +546,7 @@
     }
     .shelf-all-inner > .shelf-all-arrow, .shelf-all-inner > .shelf-title-s { margin-left: calc(var(--shelf-pad) + 1px); }
     /* the old work cards' arrow, in the number's box so the title lines up with the project titles */
-    .shelf-all-arrow { display: flex; align-items: center; height: calc(var(--type-spine-num) * 0.9); }
+    .shelf-all-arrow { display: flex; align-items: center; align-self: flex-start; height: calc(var(--type-spine-num) * 0.9); }   /* flex-start: the side-by-side work cards push .work-card-arrow to the right */
     .shelf-all:hover .shelf-all-arrow { transform: translateX(8px); }
     .shelf-all-inner > .shelf-title-s { margin-top: 12px; }
     .shelf-all-inner > .shelf-studs { margin-top: auto; }
