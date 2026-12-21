@@ -304,7 +304,7 @@ Shadows are allowed **only where they show layering**, meaning one thing physica
 
 Nothing else gets a shadow: not the header, not cards, not thumbnails, not hover states.
 
-**The one exception: printed matter resting on a surface.** The Practising Parity flyer prints (`.flf-shot img`) lie flat on their mount, so they get `--shadow-contact`, a tight 1px contact shadow in the same `--shadow-layer-color`, not the lift of `--shadow-layer`. Use it only for prints, paper or cut-outs shown lying on a surface.
+**The one exception: printed matter resting on a surface.** `--shadow-contact`, a tight 1px contact shadow in the same `--shadow-layer-color`, not the lift of `--shadow-layer`, is kept for prints, paper or cut-outs shown lying flat on a surface. Nothing uses it at the moment: the Practising Parity "On the floor" images sit on plain mounts.
 
 **Mockups are exempt.** Shadows inside an embedded product mockup (the Battery Planner iPad and its slider knob, the chat assistant's cards, input and language buttons) are the product's own UI and stay. So do outline-style inset shadows used as strokes (brick strokes, logo hairlines, keyboard bezels): they are borders, not shadows.
 
@@ -377,6 +377,13 @@ Everything else is shared and fixed:
 
 A page may place a quote (grid row, padding, vertical centring) but never re-set its type.
 
+### Pinned sideways rail (Practising Parity, "On the floor")
+- **Desktop (1024px wide and 620px tall and up, motion not reduced):** the lead and the seven step cards pin under the section band (`top: 58px + 24px`), and scrolling down slides the cards sideways, one pixel across per pixel scrolled, before the page carries on. No counter, progress bar or scroll hint: readers scroll anyway. Left/Right arrow keys (with the rail focused) and sideways trackpad swipes move the page by one card.
+- **Card:** a mount (`--surface`, hairline, image contained) whose height fills what the screen leaves (`--flp-img`), then the step number on its own line (label type in `--accent-text`), the title (`--cs-subhead`, 700), one short paragraph with two or so key phrases in `<b>` (600, `--pr-head`, never pink), and, for concept visuals, a label under the text: "Concept visual (Unsplash)" or "Concept visual – Generated with AI".
+- **Fit:** the whole pinned block must fit the window at every size from 1024×640 up; on short screens the cards widen so the copy wraps less. Check a new step's copy length against 1280×720.
+- **Below 1024px, very short windows, or reduced motion:** nothing pins; the cards stack.
+- **Images:** 16:10 (step 07: 2000×1125), transparent background, no outer margin; the mount adds the padding. The largest image area is about 990×560 CSS px, so export at about 2000px wide.
+
 ### Subsection breadcrumb (site-wide default)
 Every case study's sticky band title can read **SECTION / SUBSECTION** on one line: the section part unchanged, a faint 400 slash, and the subsection part at the same size, condensed width and uppercase, weight 500 in `--text-muted`. It crossfades (150ms, none under reduced motion), is hidden below 600px and is `aria-hidden`. A page with no named subsections (Crafting Conviviality, Sales Innovation) looks exactly as before.
 - **The rule:** a section's opening content, everything before its first separator, never shows a breadcrumb. Only a named subsection (`data-sub="Name"`) that comes after a separator does, and it takes over when that separator reaches the bottom of the band. A section with no separator never shows one, and a `data-sub` in an opening is ignored.
@@ -395,7 +402,7 @@ Two options compared on the same attributes are one table, never two boxes. Each
 
 ### Text link
 14px, weight 600, with a 1.5px pink underline, turning `--accent-text` on hover.
-- **Touch targets:** at 640px and below, the logo, the header links, the Sections button, the previous/next links, the landing page's text links (See my work, See all work, Back to top), Practising Parity's source links and step rows, Everyday Allies' news clippings and Powering Resilience's day/night switch get an invisible hit area of at least 44px (an `::after`); how they look doesn't change. Where links are stacked with no gap (the Practising Parity sources), the area sits behind the links so a tap on a link's own text always reaches that link. The Battery Planner mockup keeps its own small buttons.
+- **Touch targets:** at 640px and below, the logo, the header links, the Sections button, the previous/next links, the landing page's text links (See my work, See all work, Back to top), Practising Parity's source links, Everyday Allies' news clippings and Powering Resilience's day/night switch get an invisible hit area of at least 44px (an `::after`); how they look doesn't change. Where links are stacked with no gap (the Practising Parity sources), the area sits behind the links so a tap on a link's own text always reaches that link. The Battery Planner mockup keeps its own small buttons.
 - **Arrows only where they carry direction:** ↗ for external links, ← / → for previous/next project links, and the All projects spine. Link labels otherwise carry none.
 
 ### Chips / tags

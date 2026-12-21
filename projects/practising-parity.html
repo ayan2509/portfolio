@@ -2567,332 +2567,10 @@
       .flg-stage:not(:last-child) .flg-seg { display: none; }
     }
 
-    /* ── On the floor: the loop from the inside ────── */
-    /* Option 1a, the index accordion. On desktop the stage pins under
-       the section band: the eyebrow, counter and lead over the image on
-       the left (55%), so the lead stays in view, and all seven steps
-       listed right (45%). Invisible triggers set the active step as they
-       cross the middle of the viewport; its row opens in place and the
-       rest close to one line. Scrolling stays native, and the pin is only
-       as tall as its content, so the next subsection follows at the usual
-       rule spacing. Below 1024px nothing pins: seven numbered tabs switch
-       the step shown under them. Then the design principles */
-    .flf-head { max-width: var(--pr-measure); margin-bottom: clamp(14px, 2.6vw, 26px); }
-    .flf-head .pr-lead { text-wrap: pretty; }
-
-    /* the eyebrow, with the counter at the right end on desktop */
-
-    .flf-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-
-    .flf-scroll {
-      --flf-band: 58px;                            /* the sticky section band */
-      --flf-pin: calc(var(--flf-band) + 24px);     /* where the block pins */
-      --flf-d: clamp(220px, 30vh, 300px);          /* scroll per step: 2–3 wheel notches */
-      --flf-inset: clamp(12px, 1.4vw, 20px);       /* the mount, top and bottom */
-      position: relative;
-    }
-
-    .flf-triggers { display: none; }
-
-    .flf-stage { display: flex; flex-direction: column; gap: 14px; }
-
-    /* ── images as prints on a mount: the raised surface, a hairline
-       edge, each image scaled to fit (never cropped) and centred with
-       a soft shadow under it. The inset is 1.6× wider at the sides, so
-       the print area is 16:10 like the frame: images 5–7 (exactly
-       16:10) fill it, the wider 1–4 sit centred with slim bands ── */
-    .flf-media { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-
-    .flf-shots {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: var(--surface);
-      box-shadow: inset 0 0 0 1px var(--pr-line);   /* the hairline, without eating into the print area */
-      border-radius: 4px;
-    }
-
-    .flf-shot {
-      position: absolute;
-      inset: var(--flf-inset) calc(var(--flf-inset) * 1.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .flf-shot.is-on { opacity: 1; }
-
-    /* the cut-outs have no canvas of their own, so no print edge either */
-    .flf-shot--cut img { border-radius: 0; box-shadow: none; }
-
-    .flf-shot img {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      object-position: center center;
-      border-radius: 2px;
-      box-shadow: var(--shadow-contact);
-    }
-
-    .flf-cap[hidden] { display: block; visibility: hidden; }
-
-    /* ── mobile tabs: seven numbers, the active one underlined ── */
-    .flf-tabs { display: none; }
-
-    /* ── one row: number · title · step tag, then the step's bullets
-       and extras, opened only on the active row ── */
-    .flf-steps { list-style: none; }
-
-    .flf-row {
-      all: unset;
-      box-sizing: border-box;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 40px minmax(0, 1fr) auto;
-      align-items: baseline;
-      column-gap: 0;
-    }
-
-    .flf-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .flf-n,
-    .flf-tag {
-      font-family: var(--font-label);
-      font-weight: var(--weight-label);
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: var(--cs-tracking-label);
-      color: var(--pr-dim);
-      transition: color 0.25s ease;
-    }
-
-    .flf-n { font-size: var(--cs-index); }
-
-    .flf-tag {
-      margin-left: 12px;
-      font-size: var(--cs-label);
-      font-weight: 500;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .flf-t {
-      font-family: var(--font-h);
-      font-size: var(--cs-card-title);
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--pr-dim);
-      transition: color 0.25s ease;
-    }
-
-    .flf-step.is-on .flf-n,
-    .flf-step.is-on .flf-tag { color: var(--accent-text); }
-    .flf-step.is-on .flf-t { color: var(--pr-head); }
-
-    /* open and close by height and opacity; a closed body is hidden
-       from focus once it has faded */
-    .flf-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      visibility: hidden;
-      transition: grid-template-rows 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
-    }
-
-    .flf-step.is-on .flf-body {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      visibility: visible;
-      transition: grid-template-rows 0.25s ease, opacity 0.25s ease;
-    }
-
-    .flf-body-in { min-height: 0; overflow: hidden; }
-
-    .flf-body-c { display: flex; flex-direction: column; gap: 12px; padding: 2px 0 18px 40px; }
-
-    /* bullets as on Powering Resilience: discs with an accent marker */
-    .flf-bullets {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-left: 1.1em;
-      list-style: disc;
-    }
-
-    .flf-bullets li {
-      font-size: var(--cs-body-s);
-      line-height: var(--cs-leading-body-s);
-      color: var(--text);
-      text-wrap: pretty;
-    }
-
-    .flf-bullets li::marker { color: var(--accent); }
-    .flf-bullets strong { font-weight: 600; color: var(--pr-head); }
-
-    /* step 6's sorting: a nested list, hollow markers */
-    .flf-bullets ul {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      margin-top: 5px;
-      padding-left: 1.1em;
-      list-style: circle;
-    }
-
-    .flf-skills { display: flex; flex-direction: column; gap: 8px; }
-    .flf-skills ul { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; }
-
-    .flf-skills li {
-      padding: 3px 10px;
-      font-size: var(--cs-ref);
-      line-height: var(--cs-leading-body-s);
-      color: var(--pr-head);
-      border: 1px solid var(--fl-line);
-      border-radius: 999px;
-    }
-
-    .flf-status { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; }
-
     /* ── what sets it apart: the lead, then the design principles as
        boxes after Powering Resilience's operating modes (.pr-op) ── */
     .flf-apart { max-width: var(--pr-measure); }
     .flf-apart .pr-lead { text-wrap: pretty; }
-
-    /* ── desktop: the pinned block ── */
-    @media (min-width: 1024px) {
-      /* the pinned travel: half a step of run-out after the last one */
-      .flf-scroll::after { content: ''; display: block; height: calc(var(--flf-d) * 6.5); }
-
-      /* step k owns the scroll from (k − ½) to (k + ½) steps after the
-         pin; the middle of the viewport is (50vh − pin) into the block
-         when it pins, so the first trigger covers that run-in too */
-      .flf-triggers {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        pointer-events: none;
-        visibility: hidden;
-      }
-
-      .flf-triggers span { flex: none; height: var(--flf-d); }
-      .flf-triggers span:first-child { height: calc(var(--flf-d) * 0.5 + 50vh - var(--flf-pin)); }
-      .flf-triggers span:last-child { flex: 1 1 auto; }
-
-      .flf-pin { position: sticky; top: var(--flf-pin); }
-
-      /* the head over the frame on the left; the list beside the frame,
-         starting level with its top */
-      .flf-stage {
-        display: grid;
-        grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-        align-items: start;
-        gap: clamp(24px, 2.6vw, 36px) clamp(28px, 3vw, 44px);
-      }
-
-      .flf-side { display: contents; }
-      .flf-head  { grid-area: 1 / 1; margin-bottom: 0; }
-      .flf-media { grid-area: 2 / 1; }
-      .flf-steps { grid-area: 2 / 2; }
-
-      .flf-head { max-width: none; }
-      .flf-head .pr-lead { max-width: var(--pr-measure); }
-
-      /* 16:10 of the column, never taller than the viewport leaves
-         under the lead */
-      .flf-shots { width: min(100%, calc((100vh - 300px) * 1.6)); }
-
-      /* the caption hangs under the frame without taking space, so the
-         stage ends at the frame and the rule below keeps its spacing */
-      .flf-media { position: relative; }
-      .flf-media .flf-cap { position: absolute; top: 100%; left: 0; margin-top: 10px; }
-
-      /* the step tags stay on mobile only */
-      .flf-tag { display: none; }
-
-      /* the index: hairlines between the rows */
-      .flf-steps { align-self: start; border-bottom: 1px solid var(--pr-line); }
-      .flf-step { border-top: 1px solid var(--pr-line); }
-
-      .flf-row { cursor: pointer; padding: 13px 0; }
-      .flf-row:hover .flf-t { color: var(--pr-head); }
-    }
-
-    /* a short viewport (1280×720): smaller bullets and tighter rows, so
-       the longest step (02) still opens beside the frame */
-    @media (min-width: 1024px) and (max-height: 820px) {
-      .flf-stage { row-gap: 20px; }
-      .flf-row { padding: 6px 0; }
-      .flf-bullets li { font-size: var(--cs-body-s); }
-    }
-
-    /* ── below 1024px: tabs, the image, the active step ── */
-    @media (max-width: 1023px) {
-      .flf-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-
-      .flf-tab {
-        all: unset;
-        box-sizing: border-box;
-        cursor: pointer;
-        height: 44px;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        gap: 9px;
-        font-family: var(--font-label);
-        font-weight: var(--weight-label);
-        letter-spacing: var(--cs-tracking-label);
-        text-transform: uppercase;
-        font-variant-numeric: tabular-nums;
-        font-size: var(--cs-label);
-        text-align: center;
-        color: var(--pr-dim);
-        transition: color 0.25s ease;
-      }
-
-      .flf-tab::after {
-        content: '';
-        height: 3px;
-        background: color-mix(in srgb, var(--text) 18%, transparent);
-        transition: background 0.25s ease;
-      }
-
-      .flf-tab[aria-selected="true"] { color: var(--pr-head); }
-      .flf-tab[aria-selected="true"]::after { background: var(--accent); }
-      .flf-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-      /* only the active step, open, with its tag above its title */
-      .flf-steps { margin-top: 6px; }
-      .flf-step { display: none; }
-      .flf-step.is-on { display: block; }
-
-      .flf-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-      .flf-n { display: none; }
-      .flf-tag { order: -1; margin-left: 0; font-size: var(--cs-label); }
-      .flf-t { font-size: var(--cs-card-title); font-weight: 700; }
-
-      .flf-body,
-      .flf-step.is-on .flf-body { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: none; }
-      .flf-body-c { padding: 0; gap: 14px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .flf-shot,
-      .flf-n,
-      .flf-tag,
-      .flf-t,
-      .flf-tab,
-      .flf-tab::after,
-      .flf-body,
-      .flf-step.is-on .flf-body { transition: none; }
-    }
-
-
 
     /* ── Impact & Outcomes ─────────────────────────── */
     /* as on Powering Resilience: the strike photo leads on the left
@@ -2984,9 +2662,9 @@
        gap, so their areas sit behind the links (z-index -1 inside the caption):
        a tap on a link's own text always reaches that link. */
     @media (max-width: 640px) {
-      .flf-row, .flg-src a { position: relative; }
+      .flg-src a { position: relative; }
       .flg-src { isolation: isolate; }
-      .flf-row::after, .flg-src a::after {
+      .flg-src a::after {
         content: '';
         position: absolute;
         top: 50%;
@@ -2996,6 +2674,32 @@
         transform: translate(-50%, -50%);
       }
       .flg-src a::after { z-index: -1; }
+    }
+  
+    /* ── On the floor: pinned sideways rail ── */
+    .flp { --flp-pin: calc(58px + 24px); position: relative; }
+    .flp-lead { max-width: var(--pr-measure); margin-bottom: clamp(24px, 3vw, 40px); }
+    .flp-rail { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(48px, 7vw, 72px); }
+    .flp-rail:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 6px; }
+    .flp-card { min-width: 0; }
+    .flp-shot { position: relative; margin: 0; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
+      padding: clamp(12px, 1.4vw, 20px) clamp(19px, 2.2vw, 32px); background: var(--surface); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--pr-line); }
+    .flp-shot img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .flp-tag { margin: 14px 0 0; font-family: var(--font-label); font-weight: var(--weight-label); font-size: var(--cs-label); letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--pr-dim); white-space: nowrap; }
+    .flp-n { margin: clamp(22px, 2.2vw, 34px) 0 6px; }
+    .flp-t { margin: 0 0 8px; font-family: var(--font-h); font-size: var(--cs-subhead); font-weight: 700; line-height: 1.25; color: var(--pr-head); }
+    .flp-n { font-family: var(--font-label); font-weight: var(--weight-label); font-size: var(--cs-index); letter-spacing: var(--cs-tracking-label); font-variant-numeric: tabular-nums; line-height: 1.3; color: var(--accent-text); }
+    .flp-p { max-width: 62ch; text-wrap: pretty; }
+    .flp-p b { font-weight: 600; color: var(--pr-head); }
+
+    /* desktop: the block pins and the rail travels with the page's scroll */
+    @media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+      .flp.is-rail .flp-pin { position: sticky; top: var(--flp-pin); }
+      .flp.is-rail .flp-view { position: relative; overflow: hidden; margin-inline: calc(-1 * var(--pr-gut)); }
+      .flp.is-rail .flp-rail { display: flex; align-items: flex-start; gap: clamp(28px, 2.6vw, 44px); padding-inline: var(--pr-gut); will-change: transform; }
+      .flp.is-rail .flp-card { flex: none; width: max(calc(var(--flp-img) * 1.75), min(34rem, 42vw)); }  /* short screens: wider, so the copy wraps less */
+      .flp.is-rail .flp-shot { aspect-ratio: auto; height: var(--flp-img); }
+      .flp { --flp-img: min(calc(100svh - var(--flp-pin) - 27rem), 40vw, 600px); }
     }
   </style>
 </head>
@@ -4043,160 +3747,75 @@
       <!-- On the floor: the loop as the people inside it meet it. On
            desktop the stage, lead included, pins while the triggers
            behind it scroll past -->
-      <div class="flf-scroll" data-sub="On the floor">
-        <div class="flf-triggers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-
-        <div class="flf-pin">
-          <div class="flf-stage">
-            <div class="flf-side">
-            <div class="pr-stack flf-head">
-              <p class="pr-lead">What the loop looks like to <strong class="cs-key">the people inside it</strong>, from the first poster to the printed flyer.</p>
-            </div>
-
-            <div class="flf-tabs" role="tablist" aria-label="Steps">
-              <button class="flf-tab" type="button" role="tab" id="flf-tab-1" aria-controls="flf-step-1" aria-selected="true" aria-label="Outreach posters">01</button>
-              <button class="flf-tab" type="button" role="tab" id="flf-tab-2" aria-controls="flf-step-2" aria-selected="false" aria-label="The People Partner">02</button>
-              <button class="flf-tab" type="button" role="tab" id="flf-tab-3" aria-controls="flf-step-3" aria-selected="false" aria-label="The analysis tool">03</button>
-              <button class="flf-tab" type="button" role="tab" id="flf-tab-4" aria-controls="flf-step-4" aria-selected="false" aria-label="The public dashboard">04</button>
-              <button class="flf-tab" type="button" role="tab" id="flf-tab-5" aria-controls="flf-step-5" aria-selected="false" aria-label="The voting station">05</button>
-              <button class="flf-tab" type="button" role="tab" id="flf-tab-6" aria-controls="flf-step-6" aria-selected="false" aria-label="Quarterly session">06</button>
-              <button class="flf-tab" type="button" role="tab" id="flf-tab-7" aria-controls="flf-step-7" aria-selected="false" aria-label="Closing the loop">07</button>
-            </div>
-
-            <div class="flf-media">
-              <div class="flf-shots">
-                <div class="flf-shot flf-shot--cut is-on"><img src="../images/projects/frontline-voices/loop/loop-01-posters.webp" alt="Outreach posters for the People Partner’s drop-in hours" loading="lazy" width="1600" height="1000" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-02-people-partner.webp" alt="The People Partner with the feedback form, beside the chatbot on a phone" loading="lazy" width="1600" height="1000" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-03-analysis-pipeline.webp" alt="The analysis pipeline: handwritten notes read, grouped into signals and summarised as themes" loading="lazy" width="1600" height="1000" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-04-dashboard.webp" alt="The public dashboard showing themes as employee voices, with a QR code to vote" loading="lazy" width="1600" height="904" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-05-voting-station.webp" alt="The physical voting station: labelled tubes filling with ping-pong balls" loading="lazy" width="1600" height="1000" /></div>
-                <div class="flf-shot" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-06-quarterly-session.webp" alt="The quarterly session: employees, People Partners, managers and employee reps prioritising the voted issues together" loading="lazy" width="1203" height="752" /></div>
-                <div class="flf-shot flf-shot--cut" aria-hidden="true"><img src="../images/projects/frontline-voices/loop/loop-07-dashboard-flyer.webp" alt="The dashboard with each issue’s status, beside the printed results flyer" loading="lazy" width="1600" height="1000" /></div>
+      <!-- On the floor: on desktop the block pins and scrolling down slides
+           the seven touchpoints sideways; elsewhere they stack -->
+      <div class="flp-wrap" data-sub="On the floor">
+      <div class="flp">
+        <div class="flp-pin">
+          <div class="pr-stack flp-lead"><p class="pr-lead">What the loop looks like to <strong class="cs-key">the people inside it</strong>, from the first poster to the printed flyer.</p></div>
+          <div class="flp-view">
+            <ol class="flp-rail" tabindex="0" aria-label="The loop, step by step">
+            <li class="flp-card">
+              <figure class="flp-shot"><img src="../images/projects/frontline-voices/loop/loop-01-posters.webp" alt="Outreach posters for the People Partner’s drop-in hours" width="1600" height="1000" /></figure>
+              <div class="flp-text">
+                <p class="flp-n">01</p>
+                <h3 class="flp-t">Outreach posters</h3>
+                <p class="pr-p flp-p">At the start of each quarter, the People Partner puts up <b>posters in shared spaces</b> and briefs managers. Worded in <b>plain Dutch</b>, the posters give the People Partner’s name, room and drop-in hours, with a QR code to the chatbot.</p>
               </div>
-              <span class="pr-cap pr-cap--label flf-cap" hidden>Concept visual</span>
-            </div>
-            </div>
-
-            <ol class="flf-steps">
-              <li class="flf-step is-on" id="flf-step-1">
-                <h3><button class="flf-row" type="button"><span class="flf-n">01</span><span class="flf-t">Outreach posters</span><span class="flf-tag">Step 01</span></button></h3>
-                <div class="flf-body">
-                  <div class="flf-body-in">
-                    <div class="flf-body-c">
-                      <ul class="flf-bullets">
-                        <li>The People Partner distributes posters in <strong>common areas</strong> at the start of each quarter, and briefs managers</li>
-                        <li>In <strong>plain Dutch</strong>, with their name, room, drop-in hours and a QR code to the chatbot</li>
-                        <li><strong>Emotion-led</strong> posters drew more attention than information-heavy ones; team leaders back it up at morning briefings</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li class="flf-step" id="flf-step-2" data-flf-concept>
-                <h3><button class="flf-row" type="button"><span class="flf-n">02</span><span class="flf-t">The People Partner</span><span class="flf-tag">Steps 02–04</span></button></h3>
-                <div class="flf-body">
-                  <div class="flf-body-in">
-                    <div class="flf-body-c">
-                      <ul class="flf-bullets">
-                        <li>Creates a <strong>safe space</strong> to talk about daily work, concerns and ambitions; <strong>not HR</strong>, with no disciplinary role</li>
-                        <li><strong>Active on the floor</strong>, not behind a desk; employees drop in, or use the chatbot if they’d rather type</li>
-                        <li>Notes concerns <strong>by hand</strong>, without names, and <strong>keeps them confidential</strong></li>
-                        <li>A <strong>colleague in the same role</strong> checks the notes reflect what was meant, before the structured form goes to the tool</li>
-                      </ul>
-                      <div class="flf-skills">
-                        <span class="pr-eyebrow">Skills</span>
-                        <ul><li>Active listening</li><li>Empathy</li><li>Trust-building</li><li>Confidentiality</li><li>Knowledge of the CLA</li><li>Navigating power dynamics</li></ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li class="flf-step" id="flf-step-3">
-                <h3><button class="flf-row" type="button"><span class="flf-n">03</span><span class="flf-t">The analysis tool</span><span class="flf-tag">Step 05</span></button></h3>
-                <div class="flf-body">
-                  <div class="flf-body-in">
-                    <div class="flf-body-c">
-                      <ul class="flf-bullets">
-                        <li>The People Partner starts each run, and only <strong>checked notes</strong> go in</li>
-                        <li><strong>Reading:</strong> character recognition turns handwriting into text, which is cleaned up and scanned for key signals</li>
-                        <li><strong>Grouping:</strong> similar signals are clustered, weighted by how often they come up, and summarised as plain-language themes</li>
-                        <li><strong>Raw note images are deleted</strong>, and employees never see the tool</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li class="flf-step" id="flf-step-4">
-                <h3><button class="flf-row" type="button"><span class="flf-n">04</span><span class="flf-t">The public dashboard</span><span class="flf-tag">Step 06</span></button></h3>
-                <div class="flf-body">
-                  <div class="flf-body-in">
-                    <div class="flf-body-c">
-                      <ul class="flf-bullets">
-                        <li>The People Partner publishes the <strong>key issues</strong> to the dashboard</li>
-                        <li>Themes appear as <strong>employee voices</strong>: “What your colleagues are saying”</li>
-                        <li>Scan the QR code and vote on your phone, with <strong>no login</strong>; counts update <strong>every 30 minutes</strong>, so no one in a small team can be identified by when they voted</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li class="flf-step" id="flf-step-5" data-flf-concept>
-                <h3><button class="flf-row" type="button"><span class="flf-n">05</span><span class="flf-t">The voting station</span><span class="flf-tag">Step 06</span></button></h3>
-                <div class="flf-body">
-                  <div class="flf-body-in">
-                    <div class="flf-body-c">
-                      <ul class="flf-bullets">
-                        <li>The People Partner sets up and maintains the stations, and <strong>logs the counts</strong> on a whiteboard</li>
-                        <li>Drop a <strong>ping-pong ball</strong> into the tube for the issue that matters most; the <strong>fill level</strong> shows priority from across the room</li>
-                        <li>Open for <strong>four to five weeks</strong>, so every shift can take part</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li class="flf-step" id="flf-step-6" data-flf-concept>
-                <h3><button class="flf-row" type="button"><span class="flf-n">06</span><span class="flf-t">Quarterly session</span><span class="flf-tag">Step 07</span></button></h3>
-                <div class="flf-body">
-                  <div class="flf-body-in">
-                    <div class="flf-body-c">
-                      <ul class="flf-bullets">
-                        <li>The People Partner rallies employees to join through <strong>posters, emails and the work app</strong></li>
-                        <li>Voted issues are reviewed <strong>together</strong> by employees, People Partners, managers and employee reps</li>
-                        <li>Issues are <strong>prioritised together</strong> and sorted into:
-                          <ul>
-                            <li><strong>Quick fixes</strong>: acted on now</li>
-                            <li><strong>Intermediate</strong>: need resources or cross-team alignment</li>
-                            <li><strong>Systemic</strong>: need higher-level approval, or the CLA table</li>
-                          </ul>
-                        </li>
-                        <li>Over time, this becomes <strong>quarterly input for CLA negotiations</strong></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li class="flf-step" id="flf-step-7">
-                <h3><button class="flf-row" type="button"><span class="flf-n">07</span><span class="flf-t">Closing the loop</span><span class="flf-tag">Step 08</span></button></h3>
-                <div class="flf-body">
-                  <div class="flf-body-in">
-                    <div class="flf-body-c">
-                      <ul class="flf-bullets">
-                        <li>The People Partner prints and hands out the <strong>“what happened with your input”</strong> flyers</li>
-                        <li>Within <strong>three to four weeks</strong>, every issue gets a <strong>status</strong>, with an expected date where possible</li>
-                        <li>On the <strong>dashboard</strong> and on a <strong>printed flyer</strong> in plain Dutch; both stay, because some people would rather read, others would rather speak</li>
-                      </ul>
-                      <ul class="flf-status" aria-label="Statuses">
-                        <li class="fv-loop-pill fv-loop-pill--b">In progress</li>
-                        <li class="fv-loop-pill fv-loop-pill--a">Resolved &amp; active</li>
-                        <li class="fv-loop-pill">Under policy review</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
+            </li>
+            <li class="flp-card">
+              <figure class="flp-shot"><img src="../images/projects/frontline-voices/loop/loop-02-people-partner.webp" alt="The People Partner with the feedback form, beside the chatbot on a phone" width="1600" height="1000" /></figure>
+              <div class="flp-text">
+                <p class="flp-n">02</p>
+                <h3 class="flp-t">The People Partner</h3>
+                <p class="pr-p flp-p">The People Partner creates a <b>safe space</b> to talk about daily work, concerns and ambitions. They work on the floor, aren’t associated with HR and have <b>no disciplinary role</b>. They note concerns by hand without names, and an <b>employee representative</b> reads the notes to check that they say what the employee meant and that nothing was misinterpreted. Anyone who would rather not talk in person can use the chatbot instead.</p><p class="flp-tag">Concept visual (Unsplash)</p>
+              </div>
+            </li>
+            <li class="flp-card">
+              <figure class="flp-shot"><img src="../images/projects/frontline-voices/loop/loop-03-analysis-pipeline.webp" alt="The analysis pipeline: handwritten notes read, grouped into signals and summarised as themes" width="1600" height="1000" loading="lazy" /></figure>
+              <div class="flp-text">
+                <p class="flp-n">03</p>
+                <h3 class="flp-t">The analysis tool</h3>
+                <p class="pr-p flp-p">Once the employee representative has checked the notes, the People Partner runs them through the tool. It reads the handwriting, <b>groups recurring concerns</b> into plain-language themes and <b>deletes the original images</b>. Employees never see the tool.</p>
+              </div>
+            </li>
+            <li class="flp-card">
+              <figure class="flp-shot"><img src="../images/projects/frontline-voices/loop/loop-04-dashboard.webp" alt="The public dashboard showing themes as employee voices, with a QR code to vote" width="1600" height="1000" loading="lazy" /></figure>
+              <div class="flp-text">
+                <p class="flp-n">04</p>
+                <h3 class="flp-t">The public dashboard</h3>
+                <p class="pr-p flp-p">After the feedback-gathering phase, the People Partner publishes the <b>key issues</b> to the dashboard. Employees can see which issues their colleagues raised and vote on their phone by scanning a QR code, with <b>no login</b>. Vote counts update every 30 minutes, so no one in a small team can be identified by when they voted.</p>
+              </div>
+            </li>
+            <li class="flp-card">
+              <figure class="flp-shot"><img src="../images/projects/frontline-voices/loop/loop-05-voting-station.webp" alt="The physical voting station: labelled tubes filling with ping-pong balls" width="1600" height="1000" loading="lazy" /></figure>
+              <div class="flp-text">
+                <p class="flp-n">05</p>
+                <h3 class="flp-t">The voting station</h3>
+                <p class="pr-p flp-p">For employees on <b>odd shifts</b>, or who would rather not vote by QR code, there is a <b>physical voting station</b>. A ping-pong ball dropped into an issue’s tube counts as a vote, and the fill level shows priority from across the room. The station stays open for four to five weeks.</p><p class="flp-tag">Concept visual – Generated with AI</p>
+              </div>
+            </li>
+            <li class="flp-card">
+              <figure class="flp-shot"><img src="../images/projects/frontline-voices/loop/loop-06-quarterly-session.webp" alt="The quarterly session: employees, People Partners, managers and employee reps prioritising the voted issues together" width="1600" height="1000" loading="lazy" /></figure>
+              <div class="flp-text">
+                <p class="flp-n">06</p>
+                <h3 class="flp-t">Quarterly session</h3>
+                <p class="pr-p flp-p">Employees, representatives, managers and the People Partner <b>review the voted issues together</b>. They sort them into quick fixes, issues that need more resources and issues that belong at the <b>CLA table</b>. Over time, these sessions become input for CLA negotiations.</p><p class="flp-tag">Concept visual (Unsplash)</p>
+              </div>
+            </li>
+            <li class="flp-card">
+              <figure class="flp-shot"><img src="../images/projects/frontline-voices/loop/loop-07-dashboard-flyer.webp?v=20261221" alt="The dashboard with each issue’s status, beside the printed results flyer" width="2000" height="1125" loading="lazy" /></figure>
+              <div class="flp-text">
+                <p class="flp-n">07</p>
+                <h3 class="flp-t">Closing the loop</h3>
+                <p class="pr-p flp-p">Within three to four weeks, <b>every issue gets a status</b> and, where possible, an expected date. The dashboard and a <b>printed flyer</b> in plain Dutch show which issues are resolved, in progress or under policy review.</p>
+              </div>
+            </li>
             </ol>
           </div>
         </div>
+      </div>
+
       </div>
 
       <hr class="pr-hr pr-sub-rule" />
@@ -4726,68 +4345,6 @@
       wide.addEventListener('change', fit);
     })();
 
-    /* ═══════════════════════════════════════════════════════════
-       ON THE FLOOR
-       On desktop the stage pins while invisible triggers scroll past
-       behind it. The trigger crossing the middle of the viewport sets
-       the active step: its image fades in, its row opens and the
-       others close, and the counter moves on. The wheel and touch are
-       never intercepted; clicking a row scrolls (smoothly, unless
-       motion is reduced) to that step's trigger. Below 1024px nothing
-       pins and the tabs switch the step instead.
-       ═══════════════════════════════════════════════════════════ */
-    (() => {
-      const scroller = document.querySelector('.flf-scroll');
-      if (!scroller) return;
-
-      const triggers = [...scroller.querySelectorAll('.flf-triggers span')];
-      const steps    = [...scroller.querySelectorAll('.flf-step')];
-      const rows     = [...scroller.querySelectorAll('.flf-row')];
-      const tabs     = [...scroller.querySelectorAll('.flf-tab')];
-      const shots    = [...scroller.querySelectorAll('.flf-shot')];
-      const pin      = scroller.querySelector('.flf-pin');
-      const concept  = scroller.querySelector('.flf-media .flf-cap');
-      const wide     = window.matchMedia('(min-width: 1024px)');
-      const calm     = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let io = null;
-
-      const set = (a) => {
-        steps.forEach((el, i) => el.classList.toggle('is-on', i === a));
-        shots.forEach((el, i) => { el.classList.toggle('is-on', i === a); el.toggleAttribute('aria-hidden', i !== a); });
-        tabs.forEach((el, i)  => el.setAttribute('aria-selected', i === a));
-        rows.forEach((el, i)  => el.setAttribute('aria-expanded', i === a));
-        concept.hidden = !('flfConcept' in steps[a].dataset);
-      };
-
-      // step k sits k steps of travel after the stage pins, which puts
-      // the middle of the viewport in the middle of its trigger
-      const go = (k) => {
-        const top  = scroller.getBoundingClientRect().top + window.scrollY;
-        const step = triggers[1].offsetHeight;
-        window.scrollTo({ top: top - parseFloat(getComputedStyle(pin).top) + k * step, behavior: calm.matches ? 'auto' : 'smooth' });
-      };
-
-      rows.forEach((el, i) => el.addEventListener('click', () => { if (wide.matches) go(i); }));
-      tabs.forEach((el, i) => el.addEventListener('click', () => set(i)));
-
-      const arm = () => {
-        if (io) { io.disconnect(); io = null; }
-        // the rows only act as links to their triggers on desktop
-        rows.forEach(el => { el.tabIndex = wide.matches ? 0 : -1; });
-        if (!wide.matches || !('IntersectionObserver' in window)) return;
-
-        // a zero-height band across the middle of the viewport
-        io = new IntersectionObserver(entries => {
-          entries.forEach(e => { if (e.isIntersecting) set(triggers.indexOf(e.target)); });
-        }, { rootMargin: '-50% 0px -50% 0px' });
-        triggers.forEach(el => io.observe(el));
-      };
-
-      set(0);
-      arm();
-      wide.addEventListener('change', arm);
-    })();
-
     /* REVEALS · each .fv-anim figure plays once in view: shared, in case-study.js */
   </script>
 
@@ -4795,6 +4352,54 @@
   <script type="module">
     import { mountThumbs } from '../components/brand/thumbMosaic.js?v=20261221';
     mountThumbs();   // the hero's stud drawing
+  </script>
+
+  <script>
+    /* On the floor: with the pinned layout, the block's height is its own plus
+       the rail's travel, and scrolling through that extra height slides the rail.
+       Arrow keys and sideways trackpad swipes move the page by one card. */
+    (() => {
+      const root = document.querySelector('.flp'); if (!root) return;
+      const pin = root.querySelector('.flp-pin'), view = root.querySelector('.flp-view'), rail = root.querySelector('.flp-rail');
+      const cards = [...rail.children];
+      const mq = matchMedia('(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+      let travel = 0, on = false;
+      const top = () => parseFloat(getComputedStyle(pin).top) || 0;
+      function update() {
+        if (!on) return;
+        const f = Math.max(0, Math.min(1, (top() - root.getBoundingClientRect().top) / travel));
+        rail.style.transform = `translate3d(${-travel * f}px,0,0)`;
+      }
+      function layout() {
+        on = mq.matches; root.classList.toggle('is-rail', on);
+        if (!on) { root.style.height = ''; rail.style.transform = ''; return; }
+        rail.style.transform = 'none';
+        const last = cards[cards.length - 1];
+        travel = Math.max(1, last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(rail).paddingRight) - view.clientWidth);
+        root.style.height = (pin.offsetHeight + travel) + 'px';
+        update();
+      }
+      const per = () => travel / (cards.length - 1);
+      rail.addEventListener('keydown', e => {
+        if (!on) return;
+        const d = { ArrowRight: 1, ArrowLeft: -1, PageDown: 1, PageUp: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const f = (top() - root.getBoundingClientRect().top) / travel, n = cards.length - 1, i = Math.max(0, Math.min(n, Math.round(n * f) + d));
+        scrollTo({ top: scrollY + root.getBoundingClientRect().top - top() + i * per(), behavior: 'smooth' });
+      });
+      root.addEventListener('wheel', e => {
+        if (!on || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        const r = root.getBoundingClientRect(), f = (top() - r.top) / travel;
+        if ((f <= 0 && e.deltaX < 0) || (f >= 1 && e.deltaX > 0)) return;
+        e.preventDefault(); scrollBy(0, e.deltaX);
+      }, { passive: false });
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', layout);
+      mq.addEventListener('change', layout);
+      addEventListener('load', layout);
+      layout();
+    })();
   </script>
 </body>
 </html>
