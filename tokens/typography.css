@@ -23,8 +23,9 @@
   --type-display-m: clamp(44px, 5.2vw, 68px);      /* work card titles */
   --type-display-s: clamp(32px, 3.4vw, 46px);      /* work page archive titles */
   --type-spine-num: calc(var(--spine-w) * 0.76);   /* shelf spine number: two condensed digits filling the spine (0.76 leaves room for 04/05 at 1280) */
-  --type-spine-title: calc(var(--spine-w) * 0.165); /* shelf spine title: one word per line, two lines (0.165 keeps "Conviviality" inside the spine at 80% width) */
+  --type-spine-title: calc(var(--spine-w) * 0.159); /* shelf spine title: one word per line, two lines (0.159 keeps "Conviviality" inside the spine at 80% width) */
   --tracking-display: -0.02em;
+  --tracking-card-title: 0.01em;   /* project titles on the shelf (spine and open card) and the stacking cards */
 
   /* Note — Fraunces italic, the sticky section-label aside */
   --type-note: 22px;

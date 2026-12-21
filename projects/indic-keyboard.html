@@ -2,8 +2,6 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
-  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Indic Keyboard: reimagining the typing experience in Indic languages for the next billion smartphone users." />
   <title>Indic Keyboard · Ayan</title>
@@ -11,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
-  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/colors.css?v=20261221h" />
   <link rel="stylesheet" href="../tokens/typography.css" />
   <link rel="stylesheet" href="../tokens/spacing.css" />
   <link rel="stylesheet" href="../tokens/motion.css" />
   <link rel="stylesheet" href="../tokens/effects.css" />
   <link rel="stylesheet" href="../tokens/base.css" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../case-study.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261221i" />
+  <link rel="stylesheet" href="../case-study.css?v=20261221i" />
   <!-- Noto scripts for the keyboard mockup only: loaded without blocking the page -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" /></noscript>
@@ -1599,7 +1597,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="header-inner">
 
-      <!-- Same header as the landing page: logo, navigation, theme switch -->
+      <!-- Same header as the landing page: logo, navigation -->
       <a href="../index.html" class="logo" aria-label="Ayan — home">A<em>.</em></a>
 
       <ul class="nav" role="list" aria-label="Main navigation">
@@ -1608,13 +1606,6 @@
         <li><a href="../index.html#contact">Let's Talk</a></li>
       </ul>
 
-      <div class="header-right">
-        <button class="icon-btn theme-btn" id="themeToggle" aria-label="Switch to light theme">
-          <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
-          <svg class="px ico-moon" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M18 22H8v-2h10v2ZM8 20H6v-2h2v2Zm12 0h-2v-2h2v2ZM6 18H4v-2h2v2Zm16 0h-2v-4h-2v-2h2v-2h2v8ZM4 16H2V6h2v10Zm14 0h-6v-2h6v2Zm-6-2h-2v-2h2v2Zm-2-2H8V6h2v6ZM6 6H4V4h2v2Zm8-2h-2v2h-2V4H6V2h8v2Z"/></svg>
-        </button>
-      </div>
-
     </div>
   </header>
 
@@ -1622,27 +1613,19 @@
 
   <!-- ══════════ 01 · HERO ══════════ -->
   <section class="pr-sec" id="ik-01">
-    <div class="pr-hero">
-
-      <div class="pr-hero-l">
-        <h1 class="pr-hero-title">Indic<br />Keyboard</h1>
-        <p class="pr-hero-sub">Reimagining the typing experience in Indic languages for the next billion smartphone users.</p>
-        <hr class="pr-hr pr-hero-rule" />
-        <div class="pr-meta">
-          <span><span class="pr-meta-k">Timeline</span>Jan 2020 – May 2020</span>
-          <span><span class="pr-meta-k">Context</span>Solo · Academic</span>
-          <span><span class="pr-meta-k">With</span>Srishti Institute of Design</span>
-          <span><span class="pr-meta-k">My role</span>Research · interface design · prototyping · Android build</span>
-        </div>
+    <div class="ch-hero" style="--project: var(--brick-yellow)">
+      <div class="ch-art" aria-hidden="true"><canvas data-mosaic="indic-keyboard" data-mosaic-shape="full"></canvas></div>
+      <div class="ch-text">
+        <span class="ch-num" aria-hidden="true">04</span>
+        <h1 class="ch-title">Indic<br />Keyboard</h1>
+        <p class="ch-sub">Reimagining the typing experience in Indic languages for the next billion smartphone users.</p>
+        <dl class="ch-meta">
+          <div><dt>My role</dt><dd><span>Research<i>·</i></span> <span>Interface design<i>·</i></span> <span>Prototyping<i>·</i></span> <span>Android development</span></dd></div>
+          <div><dt>Timeline</dt><dd>Jan 2020 – May 2020</dd></div>
+          <div><dt>Context</dt><dd><span>Academic<i>·</i></span> <span>Solo project</span></dd></div>
+          <div><dt>Institution</dt><dd>Srishti Institute of Design</dd></div>
+        </dl>
       </div>
-
-      <!-- Hero: the Hindi search from videos/impact-litrit-app, with the Bengali and Gujarati keyboards from the PDF (2026/18.pdf) -->
-      <div class="pr-ph pr-hero-stage">
-        <img src="../images/projects/indic-keyboard/hero-keyboards.webp"
-             alt="A phone running a Hindi Google search typed with the Indic Keyboard, flanked by the same keyboard in Bengali and in Gujarati" width="1552" height="1067" fetchpriority="high" />
-        <span class="pr-ph-label">Hero image</span>
-      </div>
-
     </div>
   </section>
 
@@ -2457,18 +2440,6 @@
   <script>
     'use strict';
 
-    /* ── Theme ── */
-    const html        = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
-    const themeLabel = () => themeToggle.setAttribute('aria-label', html.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-    themeLabel();
-    themeToggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeLabel();
-    });
 
     /* ── Skip loader when navigating back to index ── */
     document.querySelectorAll('.header a').forEach(link => {
@@ -2487,7 +2458,11 @@
       }
     });
   </script>
-  <script src="../case-study.js"></script>
+  <script src="../case-study.js?v=20261221h"></script>
+  <script type="module">
+    import { mountThumbs } from '../components/brand/thumbMosaic.js?v=20261221';
+    mountThumbs();   // the hero's stud drawing
+  </script>
   <script>
     'use strict';
 

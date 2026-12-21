@@ -2,8 +2,6 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
-  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Powering Resilience: community batteries as a strategic asset during a 72-hour power outage." />
   <title>Powering Resilience · Ayan</title>
@@ -12,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
-  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/colors.css?v=20261221h" />
   <link rel="stylesheet" href="../tokens/typography.css" />
   <link rel="stylesheet" href="../tokens/spacing.css" />
   <link rel="stylesheet" href="../tokens/motion.css" />
   <link rel="stylesheet" href="../tokens/effects.css" />
   <link rel="stylesheet" href="../tokens/base.css" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261221i" />
 
-  <link rel="stylesheet" href="../case-study.css" />
+  <link rel="stylesheet" href="../case-study.css?v=20261221i" />
   <style>
     /* Project colours (README: Project colours). Life as Usual and Crisis,
        pointed at data-palette slots; -text steps for labels. */
@@ -73,95 +71,7 @@
     /* day / night stage */
 
     /* ── 01 Hero ───────────────────────────────────── */
-    /* the hero frame (.pr-hero, title, intro, meta) lives in case-study.css */
-
-    .pr-mode {
-      position: absolute;
-      left: 16px;
-      bottom: 16px;
-      z-index: 3;
-      display: flex;
-      gap: 2px;
-      padding: 3px;
-      border: 1px solid var(--pr-ph-bd);
-      border-radius: 999px;
-      background: var(--pr-chip);
-    }
-
-    .pr-mode { cursor: pointer; }
-
-    .pr-mode:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 3px; }
-
-    /* the knob slides under whichever icon is the current mode */
-    .pr-mode-knob {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--pr-head);
-      transition: transform 0.35s var(--spring);
-    }
-
-    .pr-mode[aria-checked="true"] .pr-mode-knob { transform: translateX(34px); }
-
-    /* every 10 s a short pink stroke runs once around the switch, then fades */
-    .pr-mode-ring {
-      position: absolute;
-      inset: -1px;
-      width: calc(100% + 2px);
-      height: calc(100% + 2px);
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    .pr-mode-ring rect {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-dasharray: 0.3 0.7;
-      stroke-dashoffset: 0;
-      opacity: 0;
-      animation: pr-mode-ring 10s linear 2s infinite;
-    }
-
-    @keyframes pr-mode-ring {
-      0%   { stroke-dashoffset: 0;  opacity: 0; }
-      2%   { opacity: 1; }
-      14%  { stroke-dashoffset: -1; opacity: 1; }
-      18%  { stroke-dashoffset: -1.15; opacity: 0; }
-      100% { stroke-dashoffset: -1.15; opacity: 0; }
-    }
-
-    .pr-mode-ico {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--pr-dim);
-      transition: color 0.3s ease;
-    }
-
-    .pr-mode[aria-checked="false"] .pr-mode-ico--day,
-    .pr-mode[aria-checked="true"]  .pr-mode-ico--night { color: var(--bg); }
-
-    .pr-mode-cap {
-      font-family: var(--font-label);
-      font-weight: var(--weight-label);
-      font-variant-numeric: tabular-nums;
-      position: absolute;
-      left: 16px;
-      bottom: 60px;
-      z-index: 3;
-      font-size: var(--cs-label);
-      letter-spacing: var(--cs-tracking-label);
-      text-transform: uppercase;
-      color: var(--pr-dim);
-    }
+    /* the hero (.ch-hero) lives in case-study.css */
 
     /* ── Context ───────────────────────────────────── */
     .pr-fig {
@@ -1931,20 +1841,6 @@
 
       .pr-impact-i { opacity: 1; transform: none; transition: none; }
       .pr-impact-frame > img { transform: none; }
-      .pr-mode-ring { display: none; }
-    }
-
-    /* phones: the day/night switch gets an invisible 44px hit area */
-    @media (max-width: 640px) {
-      .pr-mode::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: max(100%, 44px);
-        height: max(100%, 44px);
-        transform: translate(-50%, -50%);
-      }
     }
   </style>
 </head>
@@ -1958,7 +1854,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="header-inner">
 
-      <!-- Same header as the landing page: logo, navigation, theme switch -->
+      <!-- Same header as the landing page: logo, navigation -->
       <a href="../index.html" class="logo" aria-label="Ayan — home">A<em>.</em></a>
 
       <ul class="nav" role="list" aria-label="Main navigation">
@@ -1966,13 +1862,6 @@
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#contact">Let's Talk</a></li>
       </ul>
-
-      <div class="header-right">
-        <button class="icon-btn theme-btn" id="themeToggle" aria-label="Switch to light theme">
-          <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
-          <svg class="px ico-moon" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M18 22H8v-2h10v2ZM8 20H6v-2h2v2Zm12 0h-2v-2h2v2ZM6 18H4v-2h2v2Zm16 0h-2v-4h-2v-2h2v-2h2v8ZM4 16H2V6h2v10Zm14 0h-6v-2h6v2Zm-6-2h-2v-2h2v2Zm-2-2H8V6h2v6ZM6 6H4V4h2v2Zm8-2h-2v2h-2V4H6V2h8v2Z"/></svg>
-        </button>
-      </div>
 
     </div>
   </header>
@@ -1983,39 +1872,19 @@
        01 · HERO
        ══════════════════════════════════════════════════════════ -->
   <section class="pr-sec" id="pr-01">
-    <div class="pr-hero">
-
-      <div class="pr-hero-l">
-        <h1 class="pr-hero-title">Powering<br />Resilience</h1>
-        <p class="pr-hero-sub">Community batteries as a strategic asset during a 72-hour power outage.</p>
-        <hr class="pr-hr pr-hero-rule" />
-        <div class="pr-meta">
-          <span><span class="pr-meta-k">Timeline</span>Oct 2025 – Jan 2026</span>
-          <span><span class="pr-meta-k">Context</span>Group · Academic · Client</span>
-          <span><span class="pr-meta-k">With</span>AMS Institute · TU Delft</span>
-          <span><span class="pr-meta-k">My role</span>Desk research · feasibility · stakeholder mapping · concept viz · roadmap</span>
-        </div>
+    <div class="ch-hero" style="--project: var(--brick-green)">
+      <div class="ch-art" aria-hidden="true"><canvas data-mosaic="powering-resilience" data-mosaic-shape="full"></canvas></div>
+      <div class="ch-text">
+        <span class="ch-num" aria-hidden="true">01</span>
+        <h1 class="ch-title">Powering<br />Resilience</h1>
+        <p class="ch-sub">Community batteries as a strategic asset during a <span style="white-space: nowrap">72-hour</span> power outage.</p>
+        <dl class="ch-meta">
+          <div><dt>My role</dt><dd><span>Desk research<i>·</i></span> <span>Feasibility<i>·</i></span> <span>Stakeholder mapping<i>·</i></span> <span>Concept visualisation<i>·</i></span> <span>Roadmapping</span></dd></div>
+          <div><dt>Timeline</dt><dd>Oct 2025 – Jan 2026</dd></div>
+          <div><dt>Context</dt><dd><span>Academic<i>·</i></span> <span>Group<i>·</i></span> <span>Client project</span></dd></div>
+          <div><dt>Collaboration</dt><dd><span>AMS Institute<i>·</i></span> <span>TU Delft</span></dd></div>
+        </dl>
       </div>
-
-      <!-- Placeholder: ../images/projects/powering-resilience/hero-day.webp + hero-night.jpg -->
-      <div class="pr-ph pr-hero-stage pr-stage" id="heroStage">
-        <img class="pr-layer pr-layer--day"
-             src="../images/projects/powering-resilience/hero-day.webp"
-             alt="Community battery render, daylight" width="2084" height="880" fetchpriority="high" />
-        <img class="pr-layer pr-layer--night"
-             src="../images/projects/powering-resilience/hero-night.webp"
-             alt="Community battery render, crisis at night" width="1804" height="970" fetchpriority="high" />
-        <span class="pr-ph-label">Render: daylight<br />(crosses to the night render when toggled)</span>
-        <span class="pr-mode-cap">Life as usual / crisis</span>
-        <button class="pr-mode" type="button" role="switch" aria-checked="false"
-                aria-label="Crisis mode">
-          <svg class="pr-mode-ring" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="20" pathLength="1"/></svg>
-          <span class="pr-mode-knob" aria-hidden="true"></span>
-          <span class="pr-mode-ico pr-mode-ico--day" aria-hidden="true"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 13h8v6h2v2h-2v2h-2v-8H2v-4h2v2Zm12 6h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2v-2h2v2Zm-6-6h8v4h-2v-2h-8V5h-2V3h2V1h2v8Zm-8 2H4V9h2v2Zm2-2H6V7h2v2Zm2-2H8V5h2v2Z"/></svg></span>
-          <span class="pr-mode-ico pr-mode-ico--night" aria-hidden="true"><svg class="px" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 11h2v5H6zm2-2h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2zm2 2h2v5h-2zM6 16h12v2H6zm-2 4h16v2H4zm0-2h2v2H4zm14 0h2v2h-2zm-7-6h2v4h-2zm9-1h3v2h-3zM1 11h3v2H1zm5-6h2v2H6zm10 0h2v2h-2zm2-2h2v2h-2zM4 3h2v2H4zm7-1h2v3h-2z"/></svg></span>
-        </button>
-      </div>
-
     </div>
   </section>
 
@@ -3294,19 +3163,6 @@
   <script>
     'use strict';
 
-    /* ── Theme ── */
-    const html        = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
-    const themeLabel = () => themeToggle.setAttribute('aria-label', html.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-    themeLabel();
-    themeToggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeLabel();
-    });
-
     /* ── Skip loader when navigating back to index ── */
     const navLinks = document.querySelectorAll('.header a');
     navLinks.forEach(link => {
@@ -3333,22 +3189,6 @@
         img.addEventListener('error', no, { once: true });
       }
     });
-
-    /* ═══════════════════════════════════════════════════════════
-       01 · LIFE AS USUAL / CRISIS TOGGLE
-       Drives the hero render.
-       ═══════════════════════════════════════════════════════════ */
-    const stages   = document.querySelectorAll('.pr-stage');
-    const modeSwitch = document.querySelector('.pr-mode');
-
-    // one switch: a click anywhere on it flips between the two modes
-    if (modeSwitch) {
-      modeSwitch.addEventListener('click', () => {
-        const night = modeSwitch.getAttribute('aria-checked') !== 'true';
-        modeSwitch.setAttribute('aria-checked', String(night));
-        stages.forEach(s => s.classList.toggle('is-night', night));
-      });
-    }
 
     /* ═══════════════════════════════════════════════════════════
        07 · ONE BATTERY, TWO LIVES: DRAG TO COMPARE
@@ -3751,6 +3591,10 @@
     window.addEventListener('resize', fitText);
   </script>
 
-  <script src="../case-study.js"></script>
+  <script src="../case-study.js?v=20261221h"></script>
+  <script type="module">
+    import { mountThumbs } from '../components/brand/thumbMosaic.js?v=20261221';
+    mountThumbs();   // the hero's stud drawing
+  </script>
 </body>
 </html>

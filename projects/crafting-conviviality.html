@@ -2,23 +2,21 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
-  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Crafting Conviviality: transforming schools into vibrant learning centres through community-led participatory design." />
+  <meta name="description" content="Crafting Conviviality: co-creating spaces for learning and play with children in rural India." />
   <title>Crafting Conviviality · Ayan</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
-  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/colors.css?v=20261221h" />
   <link rel="stylesheet" href="../tokens/typography.css" />
   <link rel="stylesheet" href="../tokens/spacing.css" />
   <link rel="stylesheet" href="../tokens/motion.css" />
   <link rel="stylesheet" href="../tokens/effects.css" />
   <link rel="stylesheet" href="../tokens/base.css" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../case-study.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261221i" />
+  <link rel="stylesheet" href="../case-study.css?v=20261221i" />
   <!-- Built on the shared case-study layer. Add page-only styles in a <style>
        block here, using the --cs-* type roles and the colour tokens. -->
 </head>
@@ -29,7 +27,7 @@
     <div class="header-inner">
 
 
-      <!-- Same header as the landing page: logo, navigation, theme switch -->
+      <!-- Same header as the landing page: logo, navigation -->
       <a href="../index.html" class="logo" aria-label="Ayan — home">A<em>.</em></a>
 
       <ul class="nav" role="list" aria-label="Main navigation">
@@ -38,13 +36,6 @@
         <li><a href="../index.html#contact">Let's Talk</a></li>
       </ul>
 
-      <div class="header-right">
-        <button class="icon-btn theme-btn" id="themeToggle" aria-label="Switch to light theme">
-          <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
-          <svg class="px ico-moon" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M18 22H8v-2h10v2ZM8 20H6v-2h2v2Zm12 0h-2v-2h2v2ZM6 18H4v-2h2v2Zm16 0h-2v-4h-2v-2h2v-2h2v8ZM4 16H2V6h2v10Zm14 0h-6v-2h6v2Zm-6-2h-2v-2h2v2Zm-2-2H8V6h2v6ZM6 6H4V4h2v2Zm8-2h-2v2h-2V4H6V2h8v2Z"/></svg>
-        </button>
-      </div>
-
     </div>
   </header>
 
@@ -52,26 +43,19 @@
 
   <!-- ══════════ 01 · HERO ══════════ -->
   <section class="pr-sec" id="cs-hero">
-    <div class="pr-hero">
-
-      <div class="pr-hero-l">
-        <h1 class="pr-hero-title">Crafting<br />Conviviality</h1>
-        <p class="pr-hero-sub">Co-designing a rural school with the children who use it, then building it with them.</p>
-        <hr class="pr-hr pr-hero-rule" />
-        <div class="pr-meta">
-          <span><span class="pr-meta-k">Timeline</span>Mar 2019</span>
-          <span><span class="pr-meta-k">Context</span>Group · Academic</span>
-          <span><span class="pr-meta-k">With</span>Srishti Institute of Design · Project Potential</span>
-          <span><span class="pr-meta-k">My role</span>Interviews · activity design · workshop facilitation · building with the children · documentation</span>
-        </div>
+    <div class="ch-hero" style="--project: var(--brick-pink)">
+      <div class="ch-art" aria-hidden="true"><canvas data-mosaic="crafting-conviviality" data-mosaic-shape="full"></canvas></div>
+      <div class="ch-text">
+        <span class="ch-num" aria-hidden="true">05</span>
+        <h1 class="ch-title">Crafting<br />Conviviality</h1>
+        <p class="ch-sub">Co-creating spaces for learning and play with children in rural India.</p>
+        <dl class="ch-meta">
+          <div><dt>My role</dt><dd><span>Interviews<i>·</i></span> <span>Workshop design and facilitation<i>·</i></span> <span>Building with children<i>·</i></span> <span>Documentation</span></dd></div>
+          <div><dt>Timeline</dt><dd>Mar 2019</dd></div>
+          <div><dt>Context</dt><dd><span>Academic<i>·</i></span> <span>Group project</span></dd></div>
+          <div><dt>Collaboration</dt><dd><span>Project Potential<i>·</i></span> <span>Srishti Institute of Design</span></dd></div>
+        </dl>
       </div>
-
-      <!-- Placeholder: drop ../images/projects/crafting-conviviality/hero.webp in and it takes over -->
-      <div class="pr-ph pr-hero-stage">
-        <img src="../images/projects/crafting-conviviality/hero.webp" alt="Children playing on the school grounds in Bandarbadi, Bihar, around a volleyball net and swings they helped build" width="1552" height="1164" fetchpriority="high" />
-        <span class="pr-ph-label">Hero image</span>
-      </div>
-
     </div>
   </section>
 
@@ -609,19 +593,6 @@
   <script>
     'use strict';
 
-    /* ── Theme ── */
-    const html        = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
-    const themeLabel = () => themeToggle.setAttribute('aria-label', html.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-    themeLabel();
-    themeToggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeLabel();
-    });
-
     /* ── Skip loader when navigating back to index ── */
     document.querySelectorAll('.header a').forEach(link => {
       link.addEventListener('click', () => sessionStorage.setItem('skipLoader', 'true'));
@@ -639,6 +610,10 @@
       }
     });
   </script>
-  <script src="../case-study.js"></script>
+  <script src="../case-study.js?v=20261221h"></script>
+  <script type="module">
+    import { mountThumbs } from '../components/brand/thumbMosaic.js?v=20261221';
+    mountThumbs();   // the hero's stud drawing
+  </script>
 </body>
 </html>

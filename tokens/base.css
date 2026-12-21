@@ -64,9 +64,7 @@ a:hover { color: var(--accent-text); }
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .theme-btn:hover,
   .pr-next-link:hover .pr-next-v,
-  .work-card:hover .work-card-arrow,
   .shelf-all:hover .shelf-all-arrow { transform: none !important; }
 }
 /* Pixel icons: Pixelarticons (free set, MIT), inline with

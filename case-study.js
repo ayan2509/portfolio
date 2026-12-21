@@ -4,6 +4,25 @@
    --svg-k (viewBox units per screen pixel) on each diagram; the label rules
    multiply their --cs-* size by it whenever it is above 1, so a label never
    renders below its role on screen. */
+
+/* The "A" in the header goes back to the page the visitor came from, the
+   homepage or All projects, at the spot they left it (both save it as
+   lastList). Someone who opened the project directly gets the homepage. */
+(() => {
+  const logo = document.querySelector('.header .logo');
+  if (!logo) return;
+  logo.addEventListener('click', (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try {
+      const last = JSON.parse(sessionStorage.getItem('lastList'));
+      if (!last || !last.url) return;
+      sessionStorage.setItem('skipLoader', 'true');
+      sessionStorage.setItem('returnTo', String(last.y));
+      e.preventDefault();
+      location.href = last.url;
+    } catch (err) { /* no storage: the plain link home */ }
+  });
+})();
 (() => {
   const set = (svg) => {
     const vb = svg.viewBox && svg.viewBox.baseVal;

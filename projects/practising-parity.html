@@ -2,25 +2,23 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
-  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Practising Parity: Bringing frontline perspectives to the table to shape more inclusive national labour agreements." />
+  <meta name="description" content="Practising Parity: Turning individual frontline experiences into collective input for national labour negotiations." />
   <title>Practising Parity · Ayan</title>
 
   <!-- ─── Google Fonts ─────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
-  <link rel="stylesheet" href="../tokens/colors.css" />
+  <link rel="stylesheet" href="../tokens/colors.css?v=20261221h" />
   <link rel="stylesheet" href="../tokens/typography.css" />
   <link rel="stylesheet" href="../tokens/spacing.css" />
   <link rel="stylesheet" href="../tokens/motion.css" />
   <link rel="stylesheet" href="../tokens/effects.css" />
   <link rel="stylesheet" href="../tokens/base.css" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261221i" />
 
-  <link rel="stylesheet" href="../case-study.css" />
+  <link rel="stylesheet" href="../case-study.css?v=20261221i" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        DESIGN TOKENS
@@ -80,64 +78,6 @@
     /* ── 01 Hero ───────────────────────────────────── */
     /* Powering Resilience's hero, mirrored: the image takes the wider 60%
        column on the left, the title and facts the 40% on the right */
-    .fv-hero {
-      display: grid;
-      grid-template-columns: 60% 40%;
-      align-items: stretch;
-      /* clears the header at the top of the page */
-      padding: calc(var(--pr-hero-top) + clamp(24px, 4vw, 44px)) var(--pr-gut) clamp(32px, 5vw, 48px);
-    }
-
-    /* same frame as the Powering Resilience render; the portrait is
-       cropped from the top so the face and broom stay in view */
-    .fv-hero-media { aspect-ratio: 16 / 11; background: #000; }
-    .fv-hero-media > img { object-position: 50% 22%; }
-
-    .fv-hero-r {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-left: var(--pr-inner);
-      padding-left: var(--pr-inner);
-      border-left: 1px solid var(--pr-line);
-    }
-
-    /* the landing hero's plain stud field, as on Powering Resilience */
-    .fv-hero-r::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      top: -40px;
-      bottom: -24px;
-      left: 0;
-      right: calc(-1 * var(--pr-gut));
-      pointer-events: none;
-      background-image: var(--pr-studs);
-      background-size: 10px 10px;
-      -webkit-mask-image: radial-gradient(56% 60% at 45% 50%, #000 45%, rgba(0, 0, 0, 0.4) 75%, transparent 100%);
-              mask-image: radial-gradient(56% 60% at 45% 50%, #000 45%, rgba(0, 0, 0, 0.4) 75%, transparent 100%);
-    }
-
-    .fv-hero-title {
-      font-family: var(--font-h);
-      font-stretch: var(--stretch-condensed);
-      font-size: var(--cs-title);
-      font-weight: var(--weight-bold);
-      letter-spacing: var(--tracking-display);
-      line-height: 0.95;
-      color: var(--text);   /* as on Powering Resilience */
-    }
-
-    .fv-hero-sub {
-      font-size: var(--cs-intro);
-      line-height: 1.6;
-      color: var(--text);
-      max-width: 30ch;
-    }
-
-    .fv-hero-rule { margin-top: auto; }
 
     /* ── Context ───────────────────────────────────── */
     /* Powering Resilience's 40 / 60 split, in three rows: what shows above
@@ -3030,10 +2970,6 @@
       .fv-photos { grid-template-columns: 1fr; }
       .fv-who .pr-col-l { padding-right: 0; }
       .fv-who .pr-col-r { border-left: 0; padding-left: 0; margin-top: 32px; }
-      .fv-hero { grid-template-columns: minmax(0, 1fr); }   /* may shrink below the title's longest word (large browser text) */
-      .fv-hero-media { margin-bottom: 28px; }
-      .fv-hero-r { margin-left: 0; padding-left: 0; border-left: 0; }
-      .fv-hero-rule { margin-top: 6px; }
       /* stacked: the text above the surface, the tip, the waterline,
          the mass, then the text below the surface */
       .fv-ctx {
@@ -3074,7 +3010,7 @@
     <div class="header-inner">
 
 
-      <!-- Same header as the landing page: logo, navigation, theme switch -->
+      <!-- Same header as the landing page: logo, navigation -->
       <a href="../index.html" class="logo" aria-label="Ayan — home">A<em>.</em></a>
 
       <ul class="nav" role="list" aria-label="Main navigation">
@@ -3082,13 +3018,6 @@
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#contact">Let's Talk</a></li>
       </ul>
-
-      <div class="header-right">
-        <button class="icon-btn theme-btn" id="themeToggle" aria-label="Switch to light theme">
-          <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
-          <svg class="px ico-moon" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M18 22H8v-2h10v2ZM8 20H6v-2h2v2Zm12 0h-2v-2h2v2ZM6 18H4v-2h2v2Zm16 0h-2v-4h-2v-2h2v-2h2v8ZM4 16H2V6h2v10Zm14 0h-6v-2h6v2Zm-6-2h-2v-2h2v2Zm-2-2H8V6h2v6ZM6 6H4V4h2v2Zm8-2h-2v2h-2V4H6V2h8v2Z"/></svg>
-        </button>
-      </div>
 
     </div>
   </header>
@@ -3099,27 +3028,19 @@
        01 · HERO
        ══════════════════════════════════════════════════════════ -->
   <section class="pr-sec" id="fv-01">
-    <div class="fv-hero">
-
-      <!-- Placeholder: ../images/projects/frontline-voices/hero.webp -->
-      <div class="pr-ph fv-hero-media">
-        <img src="../images/projects/frontline-voices/hero.webp"
-             alt="A cleaner in a navy work uniform holding a broom up to their face, wide-eyed" width="1894" height="1065" fetchpriority="high" />
-        <span class="pr-ph-label">Portrait: hero.jpg<br />(4 : 5)</span>
+    <div class="ch-hero" style="--project: var(--brick-blue)">
+      <div class="ch-art" aria-hidden="true"><canvas data-mosaic="practising-parity" data-mosaic-shape="full"></canvas></div>
+      <div class="ch-text">
+        <span class="ch-num" aria-hidden="true">02</span>
+        <h1 class="ch-title">Practising<br />Parity</h1>
+        <p class="ch-sub">Turning individual frontline experiences into collective input for national labour negotiations.</p>
+        <dl class="ch-meta">
+          <div><dt>My role</dt><dd><span>Field research<i>·</i></span> <span>Concept visualisation<i>·</i></span> <span>Prototyping<i>·</i></span> <span>Implementation planning</span></dd></div>
+          <div><dt>Timeline</dt><dd>Feb 2026 – Jun 2026</dd></div>
+          <div><dt>Context</dt><dd><span>Academic<i>·</i></span> <span>Group<i>·</i></span> <span>Client project</span></dd></div>
+          <div><dt>Collaboration</dt><dd><span>Ministerie van BZK<i>·</i></span> <span>TU Delft</span></dd></div>
+        </dl>
       </div>
-
-      <div class="fv-hero-r">
-        <h1 class="fv-hero-title">Practising<br />Parity</h1>
-        <p class="fv-hero-sub">Bringing frontline perspectives to the table to shape more inclusive national labour agreements.</p>
-        <hr class="pr-hr fv-hero-rule" />
-        <div class="pr-meta">
-          <span><span class="pr-meta-k">Timeline</span>Feb 2026 – Jun 2026</span>
-          <span><span class="pr-meta-k">Context</span>Group · Academic · Client</span>
-          <span><span class="pr-meta-k">With</span>Ministerie van BZK · TU Delft</span>
-          <span><span class="pr-meta-k">My role</span>Field research · concept visualization · prototyping · implementation roadmap</span>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -4730,19 +4651,6 @@
   <script>
     'use strict';
 
-    /* ── Theme ── */
-    const html        = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
-    const themeLabel = () => themeToggle.setAttribute('aria-label', html.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-    themeLabel();
-    themeToggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeLabel();
-    });
-
     /* ── Skip loader when navigating back to index ── */
     document.querySelectorAll('.header a').forEach(link => {
       link.addEventListener('click', () => {
@@ -4883,6 +4791,10 @@
     /* REVEALS · each .fv-anim figure plays once in view: shared, in case-study.js */
   </script>
 
-  <script src="../case-study.js"></script>
+  <script src="../case-study.js?v=20261221h"></script>
+  <script type="module">
+    import { mountThumbs } from '../components/brand/thumbMosaic.js?v=20261221';
+    mountThumbs();   // the hero's stud drawing
+  </script>
 </body>
 </html>

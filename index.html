@@ -2,8 +2,16 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <!-- Saved theme before the CSS loads, so a light-theme visitor never sees dark first -->
-  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) {}</script>
+  <!-- The loader is for arriving at the site, not for moving around it: a click from another page of the
+       site and the browser's Back and Forward skip it (a reload plays it). Decided here, before first paint -->
+  <script>
+    try {
+      const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+      const inside = document.referrer && new URL(document.referrer).origin === location.origin;
+      if (sessionStorage.getItem('skipLoader') === 'true' || nav === 'back_forward' || (nav === 'navigate' && inside))
+        document.documentElement.classList.add('no-loader');
+    } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ayan, a strategic designer in Rotterdam." />
   <title>Portfolio - Ayan</title>
@@ -13,12 +21,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Big+Shoulders+Display:wght@900&display=swap" />
   <link rel="stylesheet" href="tokens/colors.css" />
-  <link rel="stylesheet" href="tokens/typography.css" />
+  <link rel="stylesheet" href="tokens/typography.css?v=20261221g" />
   <link rel="stylesheet" href="tokens/spacing.css" />
   <link rel="stylesheet" href="tokens/motion.css" />
   <link rel="stylesheet" href="tokens/effects.css" />
-  <link rel="stylesheet" href="tokens/base.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="tokens/base.css?v=20261221j" />
+  <link rel="stylesheet" href="styles.css?v=20261221i" />
 
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -182,16 +190,6 @@
 
     .nav a { position: relative; }
 
-    /* Theme toggle — right column */
-    .theme-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      transition: color 0.18s, border-color 0.18s, transform 0.35s var(--spring);
-    }
-    .theme-btn:hover { color: var(--text); border-color: var(--text); transform: rotate(30deg) scale(1.06); }
 
     /* ═══════════════════════════════════════════════════════════════
        HERO — scroll-driven name cube + Lego mosaic
@@ -255,6 +253,9 @@
 
     /* Loader — original behaviour, design-system colours and type */
     .loader { background: var(--bg); }
+    .no-loader .loader { display: none; }
+    /* back from a project page: the shelf shows the same card at once, without replaying its opening */
+    .is-returning .work-shelf, .is-returning .work-shelf *, .is-returning .header, .is-returning .hero-copy { transition: none !important; }
     .loader-typed, .loader-cursor { font-family: var(--font-serif); font-style: italic; font-weight: var(--weight-regular); letter-spacing: var(--tracking-display); color: var(--text); }
 
     /* ═══════════════════════════════════════════════════════════════
@@ -285,6 +286,8 @@
       background: var(--card-accent, var(--accent));
       box-shadow: inset 0 0 0 1px var(--brick-stroke);
     }
+    /* Number, title, one-liner, year: the open shelf card's order */
+    .work-card-year { display: block; margin-top: 10px; font: var(--weight-label) var(--type-caption)/1.4 var(--font-label); font-variant-numeric: tabular-nums; letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted); }
     /* Themes sit under the description, as the same chips as .shelf-chips on the open shelf card */
     .work-card-tags { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
     .work-card-tags li {
@@ -294,16 +297,15 @@
       letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted);
     }
     .work-card-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 6px 0 20px; border-bottom: var(--hairline) solid var(--border); }
-    .work-card-title { width: min-content; margin: 0; font-family: var(--font-sans); font-weight: 700; font-stretch: var(--stretch-card-title); font-size: var(--type-display-m); line-height: 1; letter-spacing: var(--tracking-display); }   /* one word a line, like the open shelf title */
+    .work-card-title { width: min-content; margin: 0; font-family: var(--font-sans); font-weight: 700; font-stretch: var(--stretch-card-title); font-size: var(--type-display-m); line-height: 1.08; letter-spacing: var(--tracking-card-title); }   /* one word a line, like the open shelf title */
     .work-card-line { margin: 12px 0 0; font-size: var(--type-body-l); line-height: 1.5; color: var(--text-muted); max-width: 640px; }
-    .work-card-arrow { font-size: 44px; /* ds-ignore: arrow glyph */ line-height: 1; color: var(--accent); transition: transform 0.45s var(--ease-spring); }
+    .shelf-all-arrow { font-size: 44px; /* ds-ignore: arrow glyph */ line-height: 1; color: var(--accent); transition: transform 0.45s var(--ease-spring); }
     .work-card-media { position: relative; flex: 1; min-height: 0; margin-top: 20px; border-radius: var(--radius-s); overflow: hidden; background: var(--surface-sunken); }
     .work-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease-spring); }
     /* Stud-mosaic thumbnail (components/brand/thumbMosaic.js): drawn live in both layouts, always on the night ground */
     .work-card-media--mosaic, .shelf-media.shelf-media--mosaic { background: var(--night-800); }
     .thumb-mosaic { --thumb-accent: var(--brick, var(--card-accent)); position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
     .work-card-dim { position: absolute; inset: 0; border-radius: inherit; background: var(--card-dim); opacity: 0; pointer-events: none; }
-    .work-card:hover .work-card-arrow { transform: translateX(8px); }
     .work-card:hover .work-card-media img { transform: scale(1.04); }
     .work-card:hover { color: var(--text); }
     .work-stack-end { height: 40vh; }
@@ -314,8 +316,7 @@
       .work-card-strip { grid-area: 1 / 1; padding: 8px 28px 0; }
       .work-card-head { grid-area: 2 / 1; align-items: stretch; gap: 16px; padding: 14px 28px 28px; border-bottom: 0; min-height: 0; }
       .work-card-head > div { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-      .work-card-line { margin-top: auto; padding-top: 16px; }
-      .work-card-arrow { align-self: flex-end; }
+      .work-card-tags { margin-top: auto; padding-top: 16px; }   /* one-liner and year under the title, themes at the foot, as on the open shelf card */
       .work-card-media { grid-area: 1 / 2 / 3 / 3; margin: 0; border-radius: 0 var(--radius-m) var(--radius-m) 0; }
     }
     /* Too short to show a whole card under the label bar (phones held sideways): the cards scroll
@@ -345,7 +346,6 @@
       .work-stack { padding: 16px var(--page-gutter) 0; }
       .work-card { position: relative; top: auto; height: auto; margin-bottom: 24px; border-bottom: var(--hairline) solid var(--border); border-radius: var(--radius-m); transform: none !important; }
       .work-card-media { flex: none; aspect-ratio: 16 / 10; }
-      .work-card-arrow { font-size: 32px; /* ds-ignore: arrow glyph */ }
       .work-stack-end { height: 0; }
       .section-label-note { display: none; }
     }
@@ -410,12 +410,14 @@
       /* the open card = the row minus the four closed spines and their gaps, inside its stroke */
       width: calc(100cqw - 4 * var(--spine-w) - 4 * var(--shelf-gap) - 2 * var(--shelf-stroke));
     }
-    /* last step: the "All projects" spine takes one more spine and gap */
-    .shelf-row[data-step="4"] .shelf-card { width: calc(100cqw - 5 * var(--spine-w) - 5 * var(--shelf-gap) - 2 * var(--shelf-stroke)); }
+    /* Project 05 always shares the row with the "All projects" spine, so it is one spine and gap
+       narrower from the start. No card ever changes width: resizing them on the last step made
+       all five drawings redraw at once, which froze the opening */
+    .shelf-item:nth-child(5) .shelf-card { width: calc(100cqw - 5 * var(--spine-w) - 5 * var(--shelf-gap) - 2 * var(--shelf-stroke)); }
     /* the text column is a size container: the open title fits its longest word to it */
     .shelf-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; container-type: inline-size; }
 
-    /* Head: number, title, year. Same elements and padding in both states */
+    /* Head: number, title, one-liner (open card only), year. Same elements and padding in both states */
     .shelf-head { margin: 0; font-size: inherit; font-weight: inherit; }
     .shelf-spine {
       display: flex; flex-direction: column; align-items: flex-start; width: 100%; box-sizing: border-box;
@@ -446,7 +448,7 @@
       transition: opacity calc(var(--shelf-dur) * 0.5) ease;
     }
     /* Closed title: one word per line (min-content breaks at every space), two lines */
-    .shelf-title-s { width: min-content; font-size: var(--type-spine-title); line-height: 1.05; letter-spacing: var(--tracking-display); }
+    .shelf-title-s { width: min-content; font-size: var(--type-spine-title); line-height: 1.3; letter-spacing: var(--tracking-card-title); }
     /* Open title: one word a line (always two lines), 85% width. Its size is
        --type-display-m, or smaller only when its longest word would not fit
        the text column: --title-word on each item is that word's width in em
@@ -454,16 +456,30 @@
        in both states, so the height measured while closed is its open height */
     .shelf-title-l {
       width: min-content;
-      font-size: min(var(--type-display-m), calc((100cqw - 2 * var(--shelf-pad-open)) / var(--title-word, 4.74)));
-      line-height: 1; letter-spacing: var(--tracking-display); opacity: 0;
+      font-size: min(var(--type-display-m), calc((100cqw - 2 * var(--shelf-pad-open)) / var(--title-word, 5.12)));
+      line-height: 1.08; letter-spacing: var(--tracking-card-title); opacity: 0;
     }
     .shelf-title > .shelf-title-l { font-stretch: var(--stretch-card-title); }   /* beats the 80% on .shelf-title > span */
     .shelf-item.is-open .shelf-title-s { opacity: 0; }
     .shelf-item.is-open .shelf-title-l { opacity: 1; }
+    /* One-liner, between the title and the year. Set at the open width, so it never rewraps;
+       its box is 0 high on the spine and grows to the measured text height as the card opens */
+    .shelf-line {
+      display: block; width: calc(100cqw - 2 * var(--shelf-pad-open)); height: 0; overflow: hidden;
+      opacity: 0; visibility: hidden;
+      transition: height var(--shelf-dur) var(--shelf-ease), margin-top var(--shelf-dur) var(--shelf-ease),
+                  opacity var(--shelf-out) linear, visibility 0s linear var(--shelf-out);
+    }
+    .shelf-line > span { display: block; max-width: 26em; font-size: var(--type-body-l); line-height: 1.5; text-wrap: balance; }
+    .shelf-item.is-open .shelf-line {
+      height: var(--line-h, auto); margin-top: 16px; opacity: 1; visibility: visible;
+      transition: height var(--shelf-dur) var(--shelf-ease), margin-top var(--shelf-dur) var(--shelf-ease),
+                  opacity 0.3s ease calc(var(--shelf-dur) * 0.4), visibility 0s;
+    }
     .shelf-year { margin-top: 10px; font-family: var(--font-label); font-weight: var(--weight-label); text-transform: uppercase; font-variant-numeric: tabular-nums; font-size: var(--type-caption); line-height: 1.4; letter-spacing: var(--cs-tracking-label); color: var(--text-muted); transition: margin-top var(--shelf-dur) var(--shelf-ease); }
     .shelf-item.is-open .shelf-year { margin-top: 16px; }
 
-    /* Body: one-liner, themes, link. Fades out quickly as the card starts
+    /* Body: themes, link. Fades out quickly as the card starts
        closing; fades in ~40% into the width change when opening */
     .shelf-body {
       margin-top: auto; padding: 24px var(--shelf-pad-open) 0;
@@ -474,9 +490,8 @@
       opacity: 1; visibility: visible;
       transition: opacity 0.3s ease calc(var(--shelf-dur) * 0.4), visibility 0s;
     }
-    .shelf-line { margin: 0; font-size: var(--type-body-l); line-height: 1.5; }
     .shelf-themes-label {
-      margin: 20px 0 0; font-family: var(--font-label);
+      margin: 0; font-family: var(--font-label);
       font-variant-numeric: tabular-nums; font-size: var(--type-caption); font-weight: var(--weight-label);
       line-height: 1.4; letter-spacing: var(--cs-tracking-label); text-transform: uppercase; color: var(--text-muted);
     }
@@ -511,8 +526,10 @@
     .shelf-col > .shelf-body { padding-bottom: var(--shelf-pad-open); }
 
     /* Image: full bleed to the card's stroke on top, right and bottom */
+    /* the picture is a plain link to the project (open in a new tab, copy the address); tabindex -1:
+       keyboard users already reach it through View project */
     .shelf-media {
-      position: relative; min-width: 0; overflow: hidden; visibility: hidden;
+      display: block; position: relative; min-width: 0; overflow: hidden; visibility: hidden;
       background-color: var(--surface-sunken);
       background-image: repeating-linear-gradient(135deg, var(--stud-line) 0 1px, transparent 1px 12px);
       transition: visibility 0s linear var(--shelf-dur);
@@ -546,26 +563,28 @@
     }
     .shelf-all-inner > .shelf-all-arrow, .shelf-all-inner > .shelf-title-s { margin-left: calc(var(--shelf-pad) + 1px); }
     /* the old work cards' arrow, in the number's box so the title lines up with the project titles */
-    .shelf-all-arrow { display: flex; align-items: center; align-self: flex-start; height: calc(var(--type-spine-num) * 0.9); }   /* flex-start: the side-by-side work cards push .work-card-arrow to the right */
+    .shelf-all-arrow { display: flex; align-items: center; align-self: flex-start; height: calc(var(--type-spine-num) * 0.9); }
     .shelf-all:hover .shelf-all-arrow { transform: translateX(8px); }
     .shelf-all-inner > .shelf-title-s { margin-top: 12px; }
     .shelf-all-inner > .shelf-studs { margin-top: auto; }
 
+    @media (max-height: 840px) { .shelf-body { padding-top: 12px; } }
     /* Short windows: a shorter stud band and a tighter card, so the text column fits */
     @media (max-height: 760px) {
-      .work-shelf { --shelf-band: 32px; }
+      .work-shelf { --shelf-band: 32px; --shelf-pad-open: 22px; }
       .shelf-body { padding-top: 12px; }
-      .shelf-line { font-size: var(--type-body); line-height: 1.45; }
-      .shelf-themes-label { margin-top: 12px; }
+      .shelf-line > span { font-size: var(--type-body); line-height: 1.45; }
+      .shelf-item.is-open .shelf-line { margin-top: 12px; }
+      .shelf-item.is-open .shelf-year { margin-top: 10px; }
       .shelf-link { margin-top: 14px; }
       .shelf-studs { margin-top: 10px; }
       /* a wider text column: the one-liner and chips wrap less */
       .shelf-card { grid-template-columns: max(50%, 380px) 1fr; }
     }
     /* Laptop viewports with browser chrome (~650–700px tall): the open title steps down one size */
-    @media (max-height: 700px) { .shelf-title-l { font-size: min(var(--type-display-s), calc((100cqw - 2 * var(--shelf-pad-open)) / var(--title-word, 4.74))); } }
+    @media (max-height: 700px) { .work-shelf { --shelf-pad-open: 18px; } .shelf-item.is-open .shelf-title { margin-top: 12px; } .shelf-link { margin-top: 10px; } .shelf-themes-label { display: none; } .shelf-title-l { font-size: min(var(--type-display-s), calc((100cqw - 2 * var(--shelf-pad-open)) / var(--title-word, 5.12))); } }
     @media (prefers-reduced-motion: reduce) {
-      .shelf-item, .shelf-title, .shelf-title > span, .shelf-body, .shelf-item.is-open .shelf-body,
+      .shelf-item, .shelf-title, .shelf-title > span, .shelf-line, .shelf-item.is-open .shelf-line, .shelf-body, .shelf-item.is-open .shelf-body,
       .shelf-media, .shelf-all, .shelf-all-arrow, .shelf-spine, .shelf-year, .shelf-col > .shelf-studs, .shelf-item.is-open .shelf-studs { transition: none; }
     }
 
@@ -744,16 +763,6 @@
         <li><a href="#contact">Let's Talk</a></li>
       </ul>
 
-      <!-- Theme toggle -->
-      <div class="header-right">
-        <button class="theme-btn" id="themeBtn" aria-label="Switch to light theme">
-          <!-- Sun icon — visible in dark mode -->
-          <svg class="px ico-sun" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M13 22h-2v-3h2v3Zm-6-3H5v-2h2v2Zm12 0h-2v-2h2v2Zm-4-2H9v-2h6v2Zm-6-2H7V9h2v6Zm8 0h-2V9h2v6ZM5 13H2v-2h3v2Zm17 0h-3v-2h3v2Zm-7-4H9V7h6v2ZM7 7H5V5h2v2Zm12 0h-2V5h2v2Zm-6-2h-2V2h2v3Z"/></svg>
-          <!-- Moon icon — visible in light mode -->
-          <svg class="px ico-moon" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M18 22H8v-2h10v2ZM8 20H6v-2h2v2Zm12 0h-2v-2h2v2ZM6 18H4v-2h2v2Zm16 0h-2v-4h-2v-2h2v-2h2v8ZM4 16H2V6h2v10Zm14 0h-6v-2h6v2Zm-6-2h-2v-2h2v2Zm-2-2H8V6h2v6ZM6 6H4V4h2v2Zm8-2h-2v2h-2V4H6V2h8v2Z"/></svg>
-        </button>
-      </div>
-
     </div>
   </header>
 
@@ -821,46 +830,41 @@
     <!-- Project content lives in both layouts; update both when projects change. -->
     <div class="work-stack" id="workStack">
       <a class="work-card" href="projects/powering-resilience.html" style="--i: 0; --card-accent: var(--brick-green)" aria-label="View Powering Resilience case study">
-        <div class="work-card-strip"><span>2025</span></div>
+        <div class="work-card-strip"><span>01</span></div>
         <div class="work-card-head">
-          <div><h3 class="work-card-title">Powering Resilience</h3><p class="work-card-line">Community batteries as a strategic asset during a 72-hour power outage.</p><ul class="work-card-tags"><li>Energy Resilience</li><li>Green Energy Transition</li><li>Crisis Preparedness</li></ul></div>
-          <span class="work-card-arrow" aria-hidden="true">→</span>
+          <div><h3 class="work-card-title">Powering Resilience</h3><p class="work-card-line">Community batteries as a strategic asset during a 72-hour power outage.</p><span class="work-card-year">2025</span><ul class="work-card-tags"><li>Energy Resilience</li><li>Green Energy Transition</li><li>Crisis Preparedness</li></ul></div>
         </div>
         <div class="work-card-media work-card-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="powering-resilience" role="img" aria-label="Powering Resilience: one community battery shared by a sunny street and the same street in a blackout, where neighbours gather in a lit doorway"></canvas></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/practising-parity.html" style="--i: 1; --card-accent: var(--brick-blue)" aria-label="View Practising Parity case study">
-        <div class="work-card-strip"><span>2026</span></div>
+        <div class="work-card-strip"><span>02</span></div>
         <div class="work-card-head">
-          <div><h3 class="work-card-title">Practising Parity</h3><p class="work-card-line">Turning frontline experiences into collective input for national labour agreements.</p><ul class="work-card-tags"><li>Public-sector</li><li>Inclusive Participation</li><li>Design for Trust</li></ul></div>
-          <span class="work-card-arrow" aria-hidden="true">→</span>
+          <div><h3 class="work-card-title">Practising Parity</h3><p class="work-card-line">Turning individual frontline experiences into collective input for national labour negotiations.</p><span class="work-card-year">2026</span><ul class="work-card-tags"><li>Public-sector</li><li>Inclusive Participation</li><li>Design for Trust</li></ul></div>
         </div>
         <div class="work-card-media work-card-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="practising-parity" role="img" aria-label="Practising Parity: a government building with two voices rippling from opposite corners inside it, fading before they reach each other"></canvas></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/everyday-allies.html" style="--i: 2; --card-accent: var(--brick-orange)" aria-label="View Everyday Allies case study">
-        <div class="work-card-strip"><span>2025</span></div>
+        <div class="work-card-strip"><span>03</span></div>
         <div class="work-card-head">
-          <div><h3 class="work-card-title">Everyday Allies</h3><p class="work-card-line">Reimagining how citizens contribute to national resilience beyond military training.</p><ul class="work-card-tags"><li>Strategic Foresight</li><li>Civic Engagement</li><li>Service Ecosystems</li></ul></div>
-          <span class="work-card-arrow" aria-hidden="true">→</span>
+          <div><h3 class="work-card-title">Everyday Allies</h3><p class="work-card-line">Reimagining how citizens contribute to national resilience beyond military training.</p><span class="work-card-year">2025</span><ul class="work-card-tags"><li>Strategic Foresight</li><li>Civic Engagement</li><li>Service Ecosystems</li></ul></div>
         </div>
         <div class="work-card-media work-card-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="everyday-allies" role="img" aria-label="Everyday Allies: two hands gripping each other&#39;s arms, one in an orange camouflage sleeve, one in a knitted jumper"></canvas></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/indic-keyboard.html" style="--i: 3; --card-accent: var(--brick-yellow)" aria-label="View Indic Keyboard case study">
-        <div class="work-card-strip"><span>2020</span></div>
+        <div class="work-card-strip"><span>04</span></div>
         <div class="work-card-head">
-          <div><h3 class="work-card-title">Indic Keyboard</h3><p class="work-card-line">Reimagining the typing experience in Indic languages for the next billion smartphone users.</p><ul class="work-card-tags"><li>Next-billion Users</li><li>Language Accessibility</li><li>Interface Design</li></ul></div>
-          <span class="work-card-arrow" aria-hidden="true">→</span>
+          <div><h3 class="work-card-title">Indic Keyboard</h3><p class="work-card-line">Reimagining the typing experience in Indic languages for the next billion smartphone users.</p><span class="work-card-year">2020</span><ul class="work-card-tags"><li>Next-billion Users</li><li>Language Accessibility</li><li>Interface Design</li></ul></div>
         </div>
         <div class="work-card-media work-card-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="indic-keyboard" role="img" aria-label="Indic Keyboard: a phone with two messages, the Bengali and Hindi words for hello in yellow, and a third being typed, above keys in Bengali, Hindi and Telugu"></canvas></div>
         <div class="work-card-dim" aria-hidden="true"></div>
       </a>
       <a class="work-card" href="projects/crafting-conviviality.html" style="--i: 4; --card-accent: var(--brick-pink)" aria-label="View Crafting Conviviality case study">
-        <div class="work-card-strip"><span>2019</span></div>
+        <div class="work-card-strip"><span>05</span></div>
         <div class="work-card-head">
-          <div><h3 class="work-card-title">Crafting Conviviality</h3><p class="work-card-line">Transforming schools into vibrant learning centres through community-led participatory design.</p><ul class="work-card-tags"><li>Participatory Design</li><li>Sustainability</li><li>Rural Infrastructure</li></ul></div>
-          <span class="work-card-arrow" aria-hidden="true">→</span>
+          <div><h3 class="work-card-title">Crafting Conviviality</h3><p class="work-card-line">Co-creating spaces for learning and play with children in rural India.</p><span class="work-card-year">2019</span><ul class="work-card-tags"><li>Participatory Design</li><li>Sustainability</li><li>Rural Infrastructure</li></ul></div>
         </div>
         <div class="work-card-media work-card-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="crafting-conviviality" role="img" aria-label="Crafting Conviviality: hands working on one tyre together, painting it pink and drawing on it with a pencil"></canvas></div>
         <div class="work-card-dim" aria-hidden="true"></div>
@@ -871,114 +875,114 @@
     <div class="work-shelf" id="workShelf">
       <div class="shelf-pin">
         <div class="shelf-row" data-step="0">
-          <div class="shelf-item is-open" style="--brick: var(--brick-green); --title-word: 4.10">
+          <div class="shelf-item is-open" style="--brick: var(--brick-green); --title-word: 4.41">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
-                  <button class="shelf-spine" type="button" aria-label="Powering Resilience" aria-controls="shelfBody1" aria-expanded="true">
+                  <button class="shelf-spine" type="button" aria-label="Powering Resilience" aria-describedby="shelfLine1" aria-controls="shelfBody1" aria-expanded="true">
                     <span class="shelf-num">01</span>
                     <span class="shelf-title"><span class="shelf-title-s">Powering Resilience</span><span class="shelf-title-l" aria-hidden="true">Powering Resilience</span></span>
+                    <span class="shelf-line" id="shelfLine1"><span>Community batteries as a strategic asset during a 72-hour power outage.</span></span>
                     <span class="shelf-year">2025</span>
                   </button>
                 </h3>
                 <div class="shelf-body" id="shelfBody1">
-                  <p class="shelf-line">Community batteries as a strategic asset during a 72-hour power outage.</p>
                   <p class="shelf-themes-label">Project themes</p>
                   <ul class="shelf-chips"><li>Energy Resilience</li><li>Green Energy Transition</li><li>Crisis Preparedness</li></ul>
                   <a class="work-all shelf-link" href="projects/powering-resilience.html">View project</a>
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media shelf-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="powering-resilience" role="img" aria-label="Powering Resilience: one community battery shared by a sunny street and the same street in a blackout, where neighbours gather in a lit doorway"></canvas></div>
+              <a class="shelf-media shelf-media--mosaic" href="projects/powering-resilience.html" tabindex="-1"><canvas class="thumb-mosaic" data-mosaic="powering-resilience" role="img" aria-label="Powering Resilience: one community battery shared by a sunny street and the same street in a blackout, where neighbours gather in a lit doorway"></canvas></a>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-blue); --title-word: 4.09">
+          <div class="shelf-item" style="--brick: var(--brick-blue); --title-word: 4.40">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
-                  <button class="shelf-spine" type="button" aria-label="Practising Parity" aria-controls="shelfBody2" aria-expanded="false">
+                  <button class="shelf-spine" type="button" aria-label="Practising Parity" aria-describedby="shelfLine2" aria-controls="shelfBody2" aria-expanded="false">
                     <span class="shelf-num">02</span>
                     <span class="shelf-title"><span class="shelf-title-s">Practising Parity</span><span class="shelf-title-l" aria-hidden="true">Practising Parity</span></span>
+                    <span class="shelf-line" id="shelfLine2"><span>Turning individual frontline experiences into collective input for national labour negotiations.</span></span>
                     <span class="shelf-year">2026</span>
                   </button>
                 </h3>
                 <div class="shelf-body" id="shelfBody2">
-                  <p class="shelf-line">Turning frontline experiences into collective input for national labour agreements.</p>
                   <p class="shelf-themes-label">Project themes</p>
                   <ul class="shelf-chips"><li>Public-sector</li><li>Inclusive Participation</li><li>Design for Trust</li></ul>
                   <a class="work-all shelf-link" href="projects/practising-parity.html">View project</a>
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media shelf-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="practising-parity" role="img" aria-label="Practising Parity: a government building with two voices rippling from opposite corners inside it, fading before they reach each other"></canvas></div>
+              <a class="shelf-media shelf-media--mosaic" href="projects/practising-parity.html" tabindex="-1"><canvas class="thumb-mosaic" data-mosaic="practising-parity" role="img" aria-label="Practising Parity: a government building with two voices rippling from opposite corners inside it, fading before they reach each other"></canvas></a>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-orange); --title-word: 3.66">
+          <div class="shelf-item" style="--brick: var(--brick-orange); --title-word: 3.91">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
-                  <button class="shelf-spine" type="button" aria-label="Everyday Allies" aria-controls="shelfBody3" aria-expanded="false">
+                  <button class="shelf-spine" type="button" aria-label="Everyday Allies" aria-describedby="shelfLine3" aria-controls="shelfBody3" aria-expanded="false">
                     <span class="shelf-num">03</span>
                     <span class="shelf-title"><span class="shelf-title-s">Everyday Allies</span><span class="shelf-title-l" aria-hidden="true">Everyday Allies</span></span>
+                    <span class="shelf-line" id="shelfLine3"><span>Reimagining how citizens contribute to national resilience beyond military training.</span></span>
                     <span class="shelf-year">2025</span>
                   </button>
                 </h3>
                 <div class="shelf-body" id="shelfBody3">
-                  <p class="shelf-line">Reimagining how citizens contribute to national resilience beyond military training.</p>
                   <p class="shelf-themes-label">Project themes</p>
                   <ul class="shelf-chips"><li>Strategic Foresight</li><li>Civic Engagement</li><li>Service Ecosystems</li></ul>
                   <a class="work-all shelf-link" href="projects/everyday-allies.html">View project</a>
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media shelf-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="everyday-allies" role="img" aria-label="Everyday Allies: two hands gripping each other&#39;s arms, one in an orange camouflage sleeve, one in a knitted jumper"></canvas></div>
+              <a class="shelf-media shelf-media--mosaic" href="projects/everyday-allies.html" tabindex="-1"><canvas class="thumb-mosaic" data-mosaic="everyday-allies" role="img" aria-label="Everyday Allies: two hands gripping each other&#39;s arms, one in an orange camouflage sleeve, one in a knitted jumper"></canvas></a>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-yellow); --title-word: 3.88">
+          <div class="shelf-item" style="--brick: var(--brick-yellow); --title-word: 4.13">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
-                  <button class="shelf-spine" type="button" aria-label="Indic Keyboard" aria-controls="shelfBody4" aria-expanded="false">
+                  <button class="shelf-spine" type="button" aria-label="Indic Keyboard" aria-describedby="shelfLine4" aria-controls="shelfBody4" aria-expanded="false">
                     <span class="shelf-num">04</span>
                     <span class="shelf-title"><span class="shelf-title-s">Indic Keyboard</span><span class="shelf-title-l" aria-hidden="true">Indic Keyboard</span></span>
+                    <span class="shelf-line" id="shelfLine4"><span>Reimagining the typing experience in Indic languages for the next billion smartphone users.</span></span>
                     <span class="shelf-year">2020</span>
                   </button>
                 </h3>
                 <div class="shelf-body" id="shelfBody4">
-                  <p class="shelf-line">Reimagining the typing experience in Indic languages for the next billion smartphone users.</p>
                   <p class="shelf-themes-label">Project themes</p>
                   <ul class="shelf-chips"><li>Next-billion Users</li><li>Language Accessibility</li><li>Interface Design</li></ul>
                   <a class="work-all shelf-link" href="projects/indic-keyboard.html">View project</a>
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media shelf-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="indic-keyboard" role="img" aria-label="Indic Keyboard: a phone with two messages, the Bengali and Hindi words for hello in yellow, and a third being typed, above keys in Bengali, Hindi and Telugu"></canvas></div>
+              <a class="shelf-media shelf-media--mosaic" href="projects/indic-keyboard.html" tabindex="-1"><canvas class="thumb-mosaic" data-mosaic="indic-keyboard" role="img" aria-label="Indic Keyboard: a phone with two messages, the Bengali and Hindi words for hello in yellow, and a third being typed, above keys in Bengali, Hindi and Telugu"></canvas></a>
             </div>
           </div>
-          <div class="shelf-item" style="--brick: var(--brick-pink); --title-word: 4.74">
+          <div class="shelf-item" style="--brick: var(--brick-pink); --title-word: 5.12">
             <div class="shelf-card">
               <div class="shelf-col">
                 <h3 class="shelf-head">
-                  <button class="shelf-spine" type="button" aria-label="Crafting Conviviality" aria-controls="shelfBody5" aria-expanded="false">
+                  <button class="shelf-spine" type="button" aria-label="Crafting Conviviality" aria-describedby="shelfLine5" aria-controls="shelfBody5" aria-expanded="false">
                     <span class="shelf-num">05</span>
                     <span class="shelf-title"><span class="shelf-title-s">Crafting Conviviality</span><span class="shelf-title-l" aria-hidden="true">Crafting Conviviality</span></span>
+                    <span class="shelf-line" id="shelfLine5"><span>Co-creating spaces for learning and play with children in rural India.</span></span>
                     <span class="shelf-year">2019</span>
                   </button>
                 </h3>
                 <div class="shelf-body" id="shelfBody5">
-                  <p class="shelf-line">Transforming schools into vibrant learning centres through community-led participatory design.</p>
                   <p class="shelf-themes-label">Project themes</p>
                   <ul class="shelf-chips"><li>Participatory Design</li><li>Sustainability</li><li>Rural Infrastructure</li></ul>
                   <a class="work-all shelf-link" href="projects/crafting-conviviality.html">View project</a>
                 </div>
                 <span class="shelf-studs" aria-hidden="true"></span>
               </div>
-              <div class="shelf-media shelf-media--mosaic"><canvas class="thumb-mosaic" data-mosaic="crafting-conviviality" role="img" aria-label="Crafting Conviviality: hands working on one tyre together, painting it pink and drawing on it with a pencil"></canvas></div>
+              <a class="shelf-media shelf-media--mosaic" href="projects/crafting-conviviality.html" tabindex="-1"><canvas class="thumb-mosaic" data-mosaic="crafting-conviviality" role="img" aria-label="Crafting Conviviality: hands working on one tyre together, painting it pink and drawing on it with a pencil"></canvas></a>
             </div>
           </div>
           <a class="shelf-all" href="work.html">
             <span class="shelf-all-inner">
-              <span class="work-card-arrow shelf-all-arrow" aria-hidden="true">→</span>
+              <span class="shelf-all-arrow" aria-hidden="true">→</span>
               <span class="shelf-title-s">All projects</span>
               <span class="shelf-studs" aria-hidden="true"></span>
             </span>
@@ -1112,9 +1116,12 @@
        progress(): px travelled into the pinned range (negative before
        it); stepAt(p), isPinned(p), last, goTo(n) jump the page to step
        n; lockKeys: key presses during the lock are swallowed too.
+       endLock (ms, the shelf): stepping onto the last step locks for at
+       least this long, and leaving it then takes a pause of twice
+       quietGap, so the scroll that opened it can't also scroll past it.
        Returns [type, handler, options] listeners for window, plus reset().
        ───────────────────────────────────────────────────────── */
-    function createStepGestures({ progress, stepAt, isPinned, last, goTo, minLock, lockKeys = false, quietGap = 0 }) {
+    function createStepGestures({ progress, stepAt, isPinned, last, goTo, minLock, lockKeys = false, quietGap = 0, endLock = 0 }) {
       const WHEEL_STEP = 30;      // px of wheel travel within a gesture that takes a step
       const SWIPE_STEP = 40;      // px of finger travel that takes a step
       const NEW_GAP    = 80;      // ms between wheel events that starts a new gesture
@@ -1127,7 +1134,7 @@
       // and at least RISE_MIN px above it. A tail only falls (with small wobbles), and a mouse spin
       // holds steady, so neither passes; the NEW_RISE rule is off
       const RISE_MIN = 6, FLOOR_N = 6;
-      let lockEnd = 0, spent = false, acc = 0, lastWheel = -Infinity, lastPinned = false;
+      let lockEnd = 0, holding = false, spent = false, acc = 0, lastWheel = -Infinity, lastPinned = false;
       let peak = 0, rises = 0, prevMag = 0, tailDir = 0;
       let dirOf = 0;
       const floorHist = [];   // |deltaY| of the last FLOOR_N wheel events (quietGap rule)
@@ -1138,15 +1145,17 @@
       const timeOf = e => e.timeStamp || performance.now();
 
       function take(dir, now) {
-        goTo(stepAt(progress()) + dir);
-        lockEnd = now + minLock();
+        const to = stepAt(progress()) + dir;
+        goTo(to);
+        holding = endLock > 0 && dir > 0 && to === last;
+        lockEnd = now + (holding ? Math.max(minLock(), endLock) : minLock());
         spent = true; acc = 0; peak = 0; tailDir = dir;
       }
 
       function isNewGesture(now, mag) {
         if (quietGap) {
           if (now < lockEnd) return false;
-          if (now - lastWheel >= quietGap) return true;
+          if (now - lastWheel >= (holding ? 2 * quietGap : quietGap)) return true;
           if (!spent) return false;
           if (tailDir && dirOf && dirOf !== tailDir) return true;
           // mouse-wheel notches (multiples of 100, 120 or 16 px) never count as a rise: a fast spin
@@ -1183,7 +1192,7 @@
         lastPinned = pinned;
         if (!pinned) { spent = false; acc = 0; return; }
         if (!dy) return;
-        if (fresh) { spent = false; acc = 0; }
+        if (fresh) { spent = false; holding = false; acc = 0; }
         else if (entered) { spent = true; peak = 0; tailDir = Math.sign(dy); }   // momentum that carried the page in
 
         if (spent || now < lockEnd) { e.preventDefault(); return; }
@@ -1248,14 +1257,15 @@
         ['touchmove', onTouchMove, { passive: false }],
         ['touchend', onTouchEnd, { passive: true }],
         ['touchcancel', onTouchEnd, { passive: true }],
-      ], { reset() { lastPinned = false; spent = false; acc = 0; touchY = null; } });
+      ], { reset() { lastPinned = false; holding = false; spent = false; acc = 0; touchY = null; } });
     }
 
     /* ─────────────────────────────────────────────────────────
-       0. SKIP LOADER — arriving from a project page
+       0. SKIP LOADER — arriving from another page of the site, or Back / Forward
+       (html.no-loader, set in the head)
        ───────────────────────────────────────────────────────── */
     (function () {
-      if (sessionStorage.getItem('skipLoader') === 'true') {
+      if (document.documentElement.classList.contains('no-loader')) {
         sessionStorage.removeItem('skipLoader');
 
         /* Hide loader immediately */
@@ -1293,23 +1303,6 @@
       }
     })();
 
-    /* ─────────────────────────────────────────────────────────
-       1. THEME
-       ───────────────────────────────────────────────────────── */
-    const html     = document.documentElement;
-    const themeBtn = document.getElementById('themeBtn');
-
-    // Apply saved preference immediately (before paint)
-    html.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
-    const themeLabel = () => themeBtn.setAttribute('aria-label', html.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-    themeLabel();
-
-    themeBtn.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeLabel();
-    });
 
 
     /* ─────────────────────────────────────────────────────────
@@ -1442,6 +1435,7 @@
     // The whole loader takes about 2.5 s: the 1.6 s clock, a 0.2 s pause,
     // the 0.7 s slide. Under reduced motion it is skipped: the page shows at once
     async function runLoader() {
+      if (document.documentElement.classList.contains('no-loader')) return;   // the skip block has shown the page
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         loaderEl.style.display = 'none';
         document.body.classList.remove('no-scroll');
@@ -1717,14 +1711,12 @@
 
       function setStep(n) {
         if (n === step) return;
-        const widthChanges = (n === last) !== (step === last);
         step = n;
         row.dataset.step = n;
         items.forEach((it, i) => {
           it.classList.toggle('is-open', i === n);
           spines[i].setAttribute('aria-expanded', i === n ? 'true' : 'false');
         });
-        if (widthChanges) measureTitles();   // the card is one spine narrower at the last step
       }
 
       function update() {
@@ -1739,6 +1731,7 @@
           const s = it.querySelector('.shelf-title-s'), l = it.querySelector('.shelf-title-l');
           it.style.setProperty('--title-s-h', s.offsetHeight + 'px');
           it.style.setProperty('--title-l-h', l.offsetHeight + 'px');
+          it.style.setProperty('--line-h', it.querySelector('.shelf-line > span').offsetHeight + 'px');
         });
       }
 
@@ -1766,7 +1759,7 @@
       // One gesture = one project (STEP GESTURES), with the same new-gesture rule as the hero
       // (quietGap) but a short lock: the width transitions retarget smoothly if the next step starts mid-way
       const gestures = createStepGestures({
-        progress, stepAt, isPinned, last, goTo, quietGap: 150,
+        progress, stepAt, isPinned, last, goTo, quietGap: 150, endLock: 900,
         minLock: () => reduceMQ.matches ? 200 : 350,
       });
 
@@ -1789,11 +1782,31 @@
       sync();
       if (document.fonts) document.fonts.ready.then(() => { if (active) measureTitles(); });
     })();
+
+    /* ─────────────────────────────────────────────────────────
+       RETURN — the "A" on a project page comes back to the spot the
+       visitor left (case-study.js). The position is saved on leaving
+       and restored here, after the shelf is set up and before paint
+       ───────────────────────────────────────────────────────── */
+    window.addEventListener('pagehide', () => {
+      try { sessionStorage.setItem('lastList', JSON.stringify({ url: location.pathname, y: window.scrollY })); } catch (e) {}
+    });
+    (function () {
+      let y = null;
+      try { y = sessionStorage.getItem('returnTo'); sessionStorage.removeItem('returnTo'); } catch (e) {}
+      if (y === null || !document.documentElement.classList.contains('no-loader')) return;
+      const root = document.documentElement;
+      root.classList.add('is-returning');
+      if (heroTrack && +y > heroTrack.offsetHeight - 68) root.classList.add('header-away');
+      void root.offsetHeight;
+      window.scrollTo({ top: +y, behavior: 'instant' });
+      setTimeout(() => root.classList.remove('is-returning'), 250);
+    })();
   </script>
 
   <script type="module">
     import { mountMosaic } from './components/brand/mosaic.js';
-    import { mountThumbs } from './components/brand/thumbMosaic.js';
+    import { mountThumbs } from './components/brand/thumbMosaic.js?v=20261221';
 
     // Work section: stud-mosaic thumbnails, each built once as its card comes into view
     mountThumbs();

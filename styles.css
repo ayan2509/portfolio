@@ -2,8 +2,7 @@
    <head>, ahead of this file, so they load in parallel. */
 
 /* ── Header: the parts every page shares ─────────────────────
-   Logo left, nav centred, theme switch right; on phones the logo hides
-   and the nav moves left. Each page keeps its own behaviour: position,
+   Logo left, nav right. Each page keeps its own behaviour: position,
    hairline and transitions (landing page: fixed, fades in after the
    loader, slides away past the hero; work page: fixed; case studies:
    scrolls away with its hairline showing). DESIGN.md, Navigation. */
@@ -17,21 +16,20 @@
 .header-inner {
   width: 100%; max-width: var(--page-max);
   padding: 0 var(--page-gutter);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 .logo {
   font-family: var(--font-h);
   font-size: var(--type-logo); font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--heading);
-  justify-self: start;
   transition: color 0.2s;
 }
 .logo em { font-style: normal; color: var(--accent); }
 .logo:hover { color: var(--accent-text); }
-.nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0 -18px 0 0; padding: 0; }   /* -18px: the last link's text, not its hover pill, meets the page margin */
 .nav a {
   font-family: var(--font-b);
   font-size: var(--type-body); font-weight: 400;
@@ -43,15 +41,9 @@
 }
 .nav a:hover { color: var(--text); background: var(--border); }
 .nav a.active { color: var(--text); }
-.header-right { justify-self: end; }
-.ico-sun  { display: none; }
-.ico-moon { display: block; }
-[data-theme="dark"] .ico-sun  { display: block; }
-[data-theme="dark"] .ico-moon { display: none;  }
 @media (max-width: 640px) {
-  .header-inner { grid-template-columns: auto 1fr; }
-  .header .logo { display: none; }
-  .nav { justify-self: start; }
+  .nav { gap: 0; margin-right: -12px; }
+  .nav a { padding-inline: 12px; }
 }
 
 /* ── Footer (landing page and work page) ─────────────────────
@@ -82,11 +74,11 @@
 .footer-top:hover { color: var(--accent-text); }
 
 /* ── Touch targets on phones ─────────────────────────────────
-   The header links, the theme button and the footer's back-to-top link get
+   The logo, the header links and the footer's back-to-top link get
    an invisible hit area of at least 44 × 44px; how they look doesn't change. */
 @media (max-width: 640px) {
-  .nav a, .theme-btn, .footer-top { position: relative; }
-  .nav a::after, .theme-btn::after, .footer-top::after {
+  .logo, .nav a, .footer-top { position: relative; }
+  .logo::after, .nav a::after, .footer-top::after {
     content: '';
     position: absolute;
     top: 50%;
